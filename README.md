@@ -10,13 +10,14 @@ Referat von Simon Bruder, Modul «Weltmacht USA» (Dozent: Stephan Schwarz), 10.
   Rote «S. ?» markieren Seitenzahlen, die noch nachzutragen sind.
 - `Handout_Stromkrieg_Overleaf.zip` – dasselbe Handout als LaTeX-Projekt. In Overleaf: «Neues Projekt → Projekt
   hochladen». Der Text steht in `main.tex`, die Quellen in `quellen.bib`.
-- `Praesentation_Stromkrieg_Bruder.pptx` / `.pdf` – Präsentation für 10 Minuten: 12 Folien und 5 Folien Anhang
+- `Praesentation_Stromkrieg_Bruder.pptx` / `.pdf` – Präsentation für 10 Minuten (geplant 8:30, also 1:30 Reserve):
+  12 Folien und 5 Folien Anhang
   (Quellen, Bildnachweis) auf der Slidesgo-Vorlage «Reconstruction Era and the Gilded Age», mit Sprechernotizen und
   Animationen. Folie 1 zeigt den Stich von 1889 bildfüllend als Video, am Ende erscheint der Titel. Jede Überschrift
   ist eine Kernaussage. Übergänge: aus Schwarz ins Titelbild, Morph (Titelbild → These, Porträts → Systeme,
   Zeitstrahl), Galerie, Schwenken, Aufdecken; das Fazit steht wieder vor der leuchtenden Stadt
-- `Praesentation_Stromkrieg_Bruder_mit_Diskussion.pptx` / `.pdf` – dieselben Folien; auf Folie 12 stehen drei
-  Diskussionsfragen statt einer, die möglichen Antworten in den Notizen
+- `Praesentation_Stromkrieg_Bruder_mit_Diskussion.pptx` / `.pdf` – nur vorbereitet, eine Diskussion ist nicht
+  geplant: dieselben Folien und nach dem Fazit eine Folie mit drei Fragen (18 Folien)
 - `Ausarbeitung_Stromkrieg_lang.docx` – ausführliche Ausarbeitung (34 Quellen) zur eigenen Vorbereitung
 
 Handout und Folien verwenden dieselben Quellennummern (IEEE nach dem FHNW-Leitfaden, 26 Quellen, darunter
@@ -78,8 +79,8 @@ Handout fehlt, lässt den Lauf der Folien abbrechen. So bleiben die Nummern übe
 nach Europa», eine vierte Quellenfolie und den Bildnachweis, lässt die übrigen weg und legt die Reihenfolge fest:
 1 Titelbild (Video), 2 Kernthese und Leitfrage, 3 Weltindustrie, 4 Erfinder und Geldgeber, 5 Schaubild Gleichstrom
 gegen Wechselstrom, 6–7 Verlauf, 8 Gründe, 9 Europa, 10 Mythen (mit der Karikatur von 1880), 11 «Und heute?»,
-12 Fazit und Diskussion, danach Quellen (4 Folien) und Bildnachweis. Die Fassung mit Diskussion unterscheidet sich
-nur auf Folie 12. Für den Morph im Zeitstrahl enthält Folie 6 auch die Stationen von Folie 7 (rechts ausserhalb des
+12 Fazit, danach Quellen (4 Folien) und Bildnachweis. Die Fassung mit Diskussion hat nach dem Fazit eine zusätzliche
+Folie mit drei Fragen. Für den Morph im Zeitstrahl enthält Folie 6 auch die Stationen von Folie 7 (rechts ausserhalb des
 Bildes) und umgekehrt.
 
 Die drei historischen Bilder stammen aus National Geographic History; die Bildnachweise stehen am Bild. Sie sind nur

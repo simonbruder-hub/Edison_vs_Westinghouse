@@ -18,81 +18,82 @@ KARTEN = {
         'These in eigenen Worten: nicht der berühmtere Erfinder, sondern das billigere System mit dem stärkeren '
         'Geldgeber',
     ], weiter='«Warum ist das für die Weltmacht USA wichtig?»'),
-    'erfinder': dict(folie='Erfinder und Geldgeber', zeit='1:40–2:25', punkte=[
+    'erfinder': dict(folie='Erfinder und Geldgeber', zeit='1:35–2:15', punkte=[
         'Edison: Erfinder und Unternehmer, Glühlampe, Gleichstromnetz {jonnes}',
         'Tesla: aus Smiljan (heute Kroatien), 1884 sechs Monate bei Edison, dann getrennt {kaick}; 1931: zu viel '
         'Probieren, zu wenig Theorie {nyt31}',
         'Klick: Morgan finanziert Edison {jonnes}; Westinghouse kauft 1888 Teslas Patente {kaick}',
         'Westinghouse Electric baut mit Teslas Patenten die Netze (Schriftzug) {kaick}',
     ], weiter='«Was konnten die beiden Systeme?»'),
-    'grafik': dict(folie='USA überholen Grossbritannien', zeit='0:55–1:40', punkte=[
+    'grafik': dict(folie='USA überholen Grossbritannien', zeit='0:55–1:35', punkte=[
         '1880: Grossbritannien 22,9 %, USA 14,7 % {bairoch}',
         '1913: USA 32 %, mehr als Grossbritannien und Deutschland zusammen',
         'Klick: Elektromotoren 5 % (1899), 78 % (1929) der Antriebsleistung {devine}',
         'Vorsicht: Zusammenhang, kein Beweis; auch Stahl, Bahn, Binnenmarkt',
     ], weiter='«Wer stand hinter den beiden Systemen?»'),
-    'systeme': dict(folie='Sicherer gegen billiger', zeit='2:25–3:25', punkte=[
+    'systeme': dict(folie='Sicherer gegen billiger', zeit='2:15–3:10', punkte=[
         'Gleichstrom: rund 110 V, gilt als sicher; aber ein Kraftwerk pro Quartier, viel Kupfer {pearl}',
         'Klick: Wechselstrom: Trafo hoch, 40 km, Trafo tief; wenig Verlust, auch Wasserkraft {jonnes,kaick}',
         'Edison 1889: nichts rechtfertige Hochspannung {edison89}; im Oktober 1889 stirbt John Feeks in den '
         'Leitungen über Manhattan {essig}',
         'Klick: Merksatz. Fair bleiben: Edisons Sorge war echt und passte zu seinem Geschäft',
     ], weiter='«Wie lief der Streit ab?»'),
-    'verlauf1': dict(folie='1882–1890', zeit='3:25–4:20', punkte=[
+    'verlauf1': dict(folie='1882–1890', zeit='3:10–3:55', punkte=[
         '1882 Pearl Street: 85 Kunden, 400 Lampen {pearl}',
         '1884 Tesla bei Edison, nach sechs Monaten getrennt {kaick}',
         '1888 Westinghouse kauft Teslas Patente {kaick}; Brown tötet öffentlich Hunde {hughes58}',
         '1890 Auburn: William Kemmler, erste Hinrichtung; den Generator von Westinghouse hatte Brown gegen dessen '
         'Willen beschafft {essig,hughes58}',
     ], weiter='«Entschieden hat die Kampagne aber nichts.»'),
-    'verlauf2': dict(folie='1891–1896 (der Zeitstrahl rollt weiter)', zeit='4:20–5:10', punkte=[
+    'verlauf2': dict(folie='1891–1896 (der Zeitstrahl rollt weiter)', zeit='3:55–4:35', punkte=[
         '1891 Westinghouse in Geldnot; Tesla verzichtet auf Lizenzgebühren {carlson}',
         '1892 Edisons Firma und Thomson-Houston werden General Electric, mit Morgan {jonnes}',
         '1893 Weltausstellung Chicago mit Teslas System {kaick}',
         '1896 Niagara–Buffalo, rund 40 km {jonnes}',
     ], weiter='«Warum also Teslas System?»'),
-    'warum': dict(folie='Kosten und Kapital', zeit='5:10–5:55', punkte=[
+    'warum': dict(folie='Kosten und Kapital', zeit='4:35–5:15', punkte=[
         'Kosten: wenige grosse Kraftwerke statt eines pro Quartier {jonnes}',
         'Kapital: Gilded Age, kaum Regeln; Bankiers wie Morgan («Robber Barons»); Westinghouse investiert '
         '{jonnes,kaick}',
         'Kampagne verpufft: ignorieren, bestreiten, mit Technik widerlegen {cole}',
     ], weiter='«Typisch amerikanisch? Ein Blick nach Europa.»'),
-    'europa': dict(folie='Blick nach Europa', zeit='5:55–6:45', punkte=[
+    'europa': dict(folie='Blick nach Europa', zeit='5:15–5:55', punkte=[
         '1891: Maschinenfabrik Oerlikon und AEG übertragen Drehstrom 175 km von Lauffen nach Frankfurt {steig}',
         'Fünf Jahre vor Niagara–Buffalo mit 40 km {jonnes}',
         'Klick: Transformator von Gaulard und Gibbs; Westinghouse kauft die US-Rechte {jonnes}',
         'Drehfeld: Galileo Ferraris in Turin, zur selben Zeit wie Tesla {carlson}',
     ], weiter='«Trotzdem erzählt man den Stromkrieg als Duell.»'),
-    'mythen': dict(folie='Drei Mythen', zeit='6:45–7:45', punkte=[
+    'mythen': dict(folie='Drei Mythen', zeit='5:55–6:45', punkte=[
         'Bild von 1880: Edison gegen Charles Brush (Bogenlampe); 1892 landen beide Firmen in GE {met,ech}',
         'Klick: Elefant: Tierversuche machte Brown; Topsy starb 1903, ohne Edison {hughes58,topsy}',
         'Klick: 50’000 Dollar: Tesla selbst (1919) nennt «den Manager» {tesla19}',
         'Klick: Tesla allein: Transformator aus Europa, Ferraris zeitgleich {jonnes,carlson}',
     ], weiter='«Was bleibt bis heute?»'),
-    'heute': dict(folie='Und heute', zeit='7:45–8:35', punkte=[
+    'heute': dict(folie='Und heute', zeit='6:45–7:30', punkte=[
         'Steckdose: Wechselstrom; USA 120 V / 60 Hz, Schweiz 230 V / 50 Hz {iec}',
         'Gleichstrom kehrt zurück: Akkus, E-Autos, HGÜ seit 1954; SuedLink ab 2028 {gotland,bnetza}',
         'Tesla: Einheit, Autohersteller, Ladestecker-Norm {kaick,nacs}',
         'Pointe: Edisons Gleichstrom floss in Manhattan bis 2007 (Con Edison) {lee}',
     ], weiter='«Zurück zur Leitfrage.»'),
-    'fazit': dict(folie='Fazit und Diskussion', zeit='8:35–10:00', punkte=[
-        'Teslas System gewann: billiger über weite Strecken',
-        'Edisons Sorge war echt; entschieden haben Kosten und Kapital',
-        'USA: billiger Strom und Grosskonzerne, Aufstieg zur Industriemacht; Standards bleiben lange {david92}',
-        'Klick: Frage ans Publikum. Schlusssatz: «Edison hatte den Namen, Tesla die Technik. Gewonnen hat das System '
-        'mit dem Geld dahinter.»',
-    ], weiter='«Danke – Fragen?»'),
-    'frage1': dict(folie='Diskussion 1: Angst als Werbung', zeit='nur mit Diskussion', punkte=[
+    'fazit': dict(folie='Fazit', zeit='7:30–8:30', punkte=[
+        'Warum Teslas System gewann: billiger über weite Strecken; Edisons Sorge war echt, entschieden haben Kosten '
+        'und Kapital',
+        'Klick: Was das über die USA zeigt: billiger Strom und Grosskonzerne trugen den Aufstieg; Standards bleiben '
+        'lange {david92}',
+        'Schlusssatz: «Edison hatte den Namen, Tesla die Technik. Gewonnen hat das System mit dem Geld dahinter.»',
+        'Kurze Pause, dann: «Danke – gibt es Fragen?» Bis hier rund 8:30, also 1:30 Reserve',
+    ], weiter=''),
+    'frage1': dict(folie='Diskussion 1: Angst als Werbung', zeit='nur Fassung mit Diskussion', punkte=[
         'Nur, wenn Zeit bleibt; pro Frage zwei, drei Stimmen sammeln',
         'Beispiele: Werbung gegen die Konkurrenz, Wahlkampf',
         'Angst wirkt kurz; Nutzen und Kosten entscheiden {cole}',
     ], weiter=''),
-    'frage2': dict(folie='Diskussion 2: Tesla als Kultfigur', zeit='nur mit Diskussion', punkte=[
+    'frage2': dict(folie='Diskussion 2: Tesla als Kultfigur', zeit='nur Fassung mit Diskussion', punkte=[
         'Armes Genie gegen reichen Unternehmer: die Geschichte bleibt hängen',
         'Filme, Internet, Autohersteller machen den Namen bekannt {kaick}',
         'Quellen sind nüchterner, z. B. bei den 50’000 Dollar {tesla19}',
     ], weiter=''),
-    'frage3': dict(folie='Diskussion 3: Standardkriege heute', zeit='nur mit Diskussion', punkte=[
+    'frage3': dict(folie='Diskussion 3: Standardkriege heute', zeit='nur Fassung mit Diskussion', punkte=[
         'VHS gegen Betamax, Blu-ray gegen HD DVD, Ladestecker {nacs}',
         'Oft gewinnt, wer Partner, tiefe Kosten und Kapital hat; Standards bleiben lange {david92}',
     ], weiter=''),

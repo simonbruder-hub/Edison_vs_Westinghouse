@@ -21,7 +21,7 @@ def punkte(lst, letters=False):
 
 b = []
 b.append(para('Der Stromkrieg – Playbook für die Präsentation', b=True, sz=36, jc='center', after=60))
-b.append(para('10 Minuten · 12 Folien und Anhang · 10. Dezember 2026', jc='center', after=240))
+b.append(para('10 Minuten (geplant 8:30, also 1:30 Reserve) · 12 Folien und Anhang · 10. Dezember 2026', jc='center', after=240))
 
 b.append(heading('Deine Kernbotschaft'))
 b.append(para('Edison gegen Tesla: Nicht der berühmtere Erfinder gewann, sondern das billigere System mit dem stärkeren '
@@ -76,17 +76,19 @@ b.append(punkte([
 b.append(para('', after=100))
 
 b.append(heading('Version mit Diskussion'))
-b.append(para('Datei «…_mit_Diskussion»: dieselben Folien. Auf Folie 12 stehen unter «Zur Diskussion» drei Fragen '
-              'statt einer (Angst als Werbung, Tesla als Kultfigur, Standardkriege heute). Mögliche Antworten stehen auf '
-              'den Karteikarten «Diskussion 1–3» und in den Notizen von Folie 12: zuerst Stimmen sammeln, dann ergänzen.',
-              after=200))
+b.append(para('Eine Diskussion ist nicht geplant; die Hauptfassung endet mit dem Fazit. Die Datei «…_mit_Diskussion» '
+              'ist nur vorbereitet: Nach dem Fazit folgt eine Folie mit drei Fragen (Angst als Werbung, Tesla als '
+              'Kultfigur, Standardkriege heute). Die möglichen Antworten erscheinen per Klick und stehen auf den '
+              'Karteikarten «Diskussion 1–3».', after=200))
 
 b.append(heading('Checkliste'))
 b.append(punkte([
     'Lerne pro Folie nur den Satz aus «Das sagst du», nicht die ganzen Notizen. Lies die Folien nicht vor.',
-    'Übe dreimal laut mit Stoppuhr. Wirst du zu lang, sprich bei Folie 3 nur über 1913 und lass die Fabrikzahlen weg.',
+    'Übe dreimal laut mit Stoppuhr. Ziel: rund 8:30, dann bleiben 1:30 Reserve für Pausen, Klicks und Fragen. Wirst '
+    'du zu lang, kürzt du zuerst bei Folie 3 (nur 1913, ohne Fabrikzahlen), bei Folie 9 (nur Lauffen–Frankfurt) und '
+    'bei Folie 11 (nur Steckdose und Con Edison).',
     'Klicks: Video (Folie 1; der Titel erscheint von selbst), Kennzahl (3), Geldgeber (4), Wechselstrom und Merksatz '
-    '(5), Europa (9), Mythen (10), Diskussion (12). Alles andere läuft von selbst. Morph, Animationen und Video '
+    '(5), Europa (9), Mythen (10), Fazit (12). Alles andere läuft von selbst. Morph, Animationen und Video '
     'funktionieren nur in PowerPoint 2019 oder Microsoft 365; einmal am Präsentationsrechner durchklicken.',
     'Diese Zahlen müssen sitzen: 1882, 1884, 1888, 1890, 1892, 1893, 1896 · 32 % · 5 % → 78 % · 2007.',
     'Aussprache der englischen Namen: Liste unten und auf den letzten drei Karteikarten. Einmal laut durchgehen.',

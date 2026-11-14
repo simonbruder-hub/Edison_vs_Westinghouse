@@ -7,8 +7,8 @@ Aufruf:   python3 scripts/praesentation_vorlage.py
 Sprechernotizen: die Karteikarten aus scripts/karten.py.
 Aufbau (Geschichte, kein technischer Vortrag): 12 Folien mit Kernaussagen als Überschriften, danach der Anhang.
 Folie 1 zeigt den Stich von 1889 bildfüllend als Video; Morph, Galerie, Schwenken und Aufdecken führen durch den
-Vortrag, das Fazit steht wieder vor der leuchtenden Stadt. Beide Fassungen haben dieselben Folien; in der Fassung
-mit Diskussion stehen auf Folie 12 drei Fragen statt einer.
+Vortrag, das Fazit steht wieder vor der leuchtenden Stadt. Die Hauptfassung endet mit dem Fazit; die Fassung mit
+Diskussion (nur vorbereitet) hat danach eine Folie mit drei Fragen.
 
 Quellen: Markup {schluessel} wird zu [n]. Die Nummern folgen der ersten Nennung im Handout
 (latex/handout/main.tex). Eine Quelle, die im Handout fehlt, bricht den Lauf ab.
@@ -329,6 +329,7 @@ for slide in S:
 F_EUROPA = kopie(prs, S[I_Q2])      # Blick nach Europa (Balken)
 F_Q4 = kopie(prs, S[I_Q3])          # vierte Quellenfolie
 F_BILD = kopie(prs, S[I_Q3])        # Bildnachweis
+F_DISKUSSION = kopie(prs, S[I_Q2])  # nur Fassung mit Diskussion: drei Fragen nach dem Fazit
 TITEL_PT = 24                       # Überschriften sind Kernaussagen und dürfen zweizeilig sein
 
 
@@ -788,18 +789,16 @@ fill(s, {
 }, K('heute'))
 staggered(s, vier_felder(s, [('AC', 18), ('DC', 18), ('T', 22), ('NY', 18)]), kind='fade', step=400, dur=400)
 
-# ---------- 11 Fazit und Diskussion (Fassung mit Diskussion: drei Fragen, sonst eine) ----------
+# ---------- 12 Fazit: beide Teile der Leitfrage, vor der leuchtenden Stadt ----------
 FAZIT_FOLIE = s = S[I_FAZIT]
-FAZIT = ['1  Wechselstrom war über weite Strecken billiger.',
-         '2  Edisons Sorge war echt, aber Kosten und Kapital entschieden.',
-         '3  Billiger Strom und Grosskonzerne trugen den Aufstieg der USA.']
-FRAGEN_MIT = ['1  Angst als Werbung: Wo wird heute mit Angst geworben?',
-              '2  Tesla als Kultfigur: Woher kommt das Bild vom verkannten Genie?',
-              '3  Standardkriege heute: Gewinnt die bessere Technik oder die stärkere Firma?']
-FRAGEN_OHNE = ['Welcher Standardkrieg läuft heute – und entscheidet wieder das Geld?',
-               'Zum Beispiel: Ladestecker für E-Autos {nacs}']
-zweispalter(s, (['Gewonnen hat das billigere System', 'mit dem stärkeren Geldgeber'], TITEL_PT), 'Fazit', FAZIT,
-            'Zur Diskussion', FRAGEN_MIT, K('fazit'), l_size=15, r_size=14, label_size=14)
+zweispalter(s, (['Gewonnen hat das billigere System', 'mit dem stärkeren Geldgeber'], TITEL_PT),
+            'Warum Teslas System gewann',
+            ['Wechselstrom war über weite Strecken billiger.',
+             'Edisons Sorge war echt, aber Kosten und Kapital entschieden.'],
+            'Was das über die USA zeigt',
+            ['Billiger Strom und Grosskonzerne trugen den Aufstieg zur Industriemacht.',
+             'Standards bleiben lange: 230 V und 120 V bis heute {david92}.'],
+            K('fazit'), l_size=15, r_size=15, label_size=14)
 danke = textbox(s, 'Danke', 1.25, 4.55, 7.5, 0.3, [('Danke – Fragen?', SERIF, 13, False, True)])
 # Der Rahmen schliesst sich: die leuchtende Stadt von 1889 als abgedunkelter Hintergrund, helle Schrift
 nach_hinten(s, bildfuellend(s, 'Stadt 1889', ENDBILD), abdunkeln(s, 'Abdunklung', deckkraft=80000))
@@ -811,20 +810,25 @@ for form in s.shapes:
         farbe(form, PAPER)
     elif form.name == 'Trennlinie':
         form.line.color.rgb = PAPER
+set_timing(s, Timeline().auto().add('fade', 2342, dur=500, para=0).add('fade', 2342, at=500, dur=500, para=1)
+           .click().add('fade', 2341, dur=500, para=0).add('fade', 2341, at=400, dur=500, para=1)
+           .add('fade', danke.shape_id, at=1200, dur=600))
 
-
-def fazit_fragen(fragen, notizen):
-    """Setzt die rechte Spalte, die Zeitleiste und die Notizen der Fazitfolie."""
-    set_paras(shapes_by_id(FAZIT_FOLIE)[2341].text_frame, fragen, 14)
-    tl = Timeline().auto()
-    for k in range(len(FAZIT)):
-        tl.add('fade', 2342, at=k * 500, dur=500, para=k)
-    tl.click()
-    for k in range(len(fragen)):
-        tl.add('fade', 2341, at=k * 300, dur=500, para=k)
-    tl.add('fade', danke.shape_id, at=len(fragen) * 300, dur=500)
-    set_timing(FAZIT_FOLIE, tl)
-    FAZIT_FOLIE.notes_slide.notes_text_frame.text = notizen
+# ---------- Nur in der Fassung mit Diskussion (vorbereitet, nicht geplant): drei Fragen nach dem Fazit ----------
+s = F_DISKUSSION
+zweispalter(s, ('Was lehrt der Stromkrieg heute?', TITEL_PT), 'Drei Fragen',
+            ['1  Angst als Werbung: Wo wird heute mit Angst geworben?',
+             '2  Tesla als Kultfigur: Woher kommt das Bild vom verkannten Genie?',
+             '3  Standardkriege heute: Gewinnt die bessere Technik oder die stärkere Firma?'],
+            'Mögliche Antworten',
+            ['1  Angst wirkt kurz; Nutzen und Kosten entscheiden {cole}.',
+             '2  Die Heldengeschichte bleibt hängen; die Quellen sind nüchterner {tesla19}.',
+             '3  Oft gewinnt, wer Partner und Kapital hat; Standards bleiben lange {david92}.'],
+            '\n\n'.join(K(k) for k in ('frage1', 'frage2', 'frage3')), l_size=14, r_size=14, label_size=14)
+tl = Timeline().auto().add('fade', 2342, dur=600)
+for k in range(3):
+    tl.click().add('fade', 2341, dur=500, para=k)
+set_timing(s, tl)
 
 
 # ---------- Anhang: Quellen (Nummern wie im Handout) und Bildnachweis ----------
@@ -884,7 +888,8 @@ for folie, art, dauer in (
         (S[I_INTRO], 'fade_schwarz', 1500), (S[I_LEITFRAGE], 'morph', 1500), (S[I_CHART], 'fade', 700),
         (S[I_FIRMEN], 'galerie', 1200), (S[I_SPANNUNG], 'morph', 1200), (S[I_V1], 'schwenken', 1000),
         (S[I_V2], 'morph', 1400), (S[I_WARUM], 'fade', 700), (F_EUROPA, 'schwenken', 1000),
-        (S[I_MYTHEN], 'aufdecken', 1000), (S[I_HEUTE], 'fade', 700), (FAZIT_FOLIE, 'fade_schwarz', 1000)):
+        (S[I_MYTHEN], 'aufdecken', 1000), (S[I_HEUTE], 'fade', 700), (FAZIT_FOLIE, 'fade_schwarz', 1000),
+        (F_DISKUSSION, 'fade_schwarz', 1000)):
     set_transition(folie, art, dauer)
 for folie in (*QUELLENFOLIEN, F_BILD):
     set_transition(folie, 'fade', 400)
@@ -898,11 +903,14 @@ prs.core_properties.title = 'Der Stromkrieg – Edison vs. Tesla und die Rolle v
 prs.core_properties.author = 'Simon Bruder'
 
 FOLIEN = [S[I_INTRO], S[I_LEITFRAGE], S[I_CHART], S[I_FIRMEN], S[I_SPANNUNG], S[I_V1], S[I_V2], S[I_WARUM],
-          F_EUROPA, S[I_MYTHEN], S[I_HEUTE], FAZIT_FOLIE, *QUELLENFOLIEN, F_BILD]
+          F_EUROPA, S[I_MYTHEN], S[I_HEUTE], FAZIT_FOLIE, F_DISKUSSION, *QUELLENFOLIEN, F_BILD]
 ordne(prs, FOLIEN)
-fazit_fragen(FRAGEN_MIT, '\n\n'.join(K(k) for k in ('fazit', 'frage1', 'frage2', 'frage3')))
 prs.save(OUT_MIT)
 print('OK', OUT_MIT, len(prs.slides), 'Folien')
-fazit_fragen(FRAGEN_OHNE, K('fazit'))
+# Hauptfassung: ohne die Diskussionsfolie
+liste = prs.slides._sldIdLst
+weg = next(el for el in liste if prs.part.related_part(el.rId) is F_DISKUSSION.part)
+prs.part.drop_rel(weg.rId)
+liste.remove(weg)
 prs.save(OUT_OHNE)
 print('OK', OUT_OHNE, len(prs.slides), 'Folien')

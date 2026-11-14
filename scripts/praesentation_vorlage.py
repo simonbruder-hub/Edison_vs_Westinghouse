@@ -47,7 +47,8 @@ VIDEO, POSTER = ROOT / 'assets' / 'titelvideo.mp4', ROOT / 'assets' / 'titelvide
 ENDBILD = ROOT / 'assets' / 'titelvideo_ende.jpg'  # letztes Bild des Videos: die leuchtende Stadt
 # Onlinevideo (YouTube) auf Folie 6; läuft nur mit Internet, darunter steht der Link als Ersatz
 YOUTUBE_ID = 'nQBeuDoOgL8'
-YOUTUBE_EMBED = f'https://www.youtube.com/embed/{YOUTUBE_ID}?feature=oembed'
+VIDEO_BIS = 35  # Ausschnitt 0:00–0:35; der YouTube-Player hält danach von selbst an
+YOUTUBE_EMBED = f'https://www.youtube.com/embed/{YOUTUBE_ID}?feature=oembed&start=0&end={VIDEO_BIS}&rel=0'
 YOUTUBE_LINK = f'https://youtu.be/{YOUTUBE_ID}'
 VIDEO_VORSCHAU = ROOT / 'assets' / 'video_poster.jpg'
 SCHRIFTZUG = ROOT / 'assets' / 'westinghouse_schriftzug.png'  # Schriftzug der Firma, Ende 19. Jahrhundert
@@ -654,7 +655,8 @@ VW = 5.9
 online_video(s, 'Video Tesla', (SW - VW) / 2, 1.32, VW, VW * 9 / 16, YOUTUBE_EMBED, VIDEO_VORSCHAU,
              'Tesla: Gegen den Strom')
 unterschrift = textbox(s, 'Videonachweis', (SW - VW) / 2, 1.32 + VW * 9 / 16 + 0.05, VW, 0.25,
-                       [('Video: «Tesla: Gegen den Strom», YouTube · läuft nur mit Internet · ', SANS, 9, False, True)])
+                       [('Video: «Tesla: Gegen den Strom», YouTube, Ausschnitt 0:00–0:35 · läuft nur mit Internet · ', SANS, 9,
+                         False, True)])
 link = unterschrift.text_frame.paragraphs[0].add_run()
 link.text = YOUTUBE_LINK.replace('https://', '')
 style_run(link, SANS, 9, italic=True)

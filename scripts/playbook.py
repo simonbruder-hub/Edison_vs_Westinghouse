@@ -58,8 +58,9 @@ b.append(punkte([
     'das Bild bleibt stehen. Im PDF ist nur das Standbild zu sehen.',
     '**YouTube-Video auf Folie 6:** «Tesla: Gegen den Strom» ist als Onlinevideo eingebunden '
     '(https://youtu.be/nQBeuDoOgL8). Es läuft nur mit Internet im Raum. Klick direkt auf das Video, nicht auf die '
-    'Leertaste, und zeig höchstens 40 Sekunden; dann anhalten und weiter. Läuft es nicht, klickst du den Link unter '
-    'dem Video oder gehst einfach weiter, die Zeit steckt in der Reserve.',
+    'Leertaste. Der Link ist auf den Ausschnitt 0:00–0:35 eingestellt; der Film hält danach von selbst an. Läuft er '
+    'nicht, klickst du den Link unter dem Video oder gehst einfach weiter, die Zeit steckt in der Reserve. Einen '
+    'zweiten Clip (etwa das Blitz-Foto von 1899) zeigst du nicht: Er kostet Zeit und braucht noch einmal Internet.',
     '**Falls PowerPoint das Video nicht anzeigt:** Vorschaubild löschen und neu einfügen: Einfügen → Video → '
     '«Onlinevideo» → Adresse oben. Ohne Internet geht es nur mit einer MP4-Datei (Einfügen → Video → «Dieses '
     'Gerät») und nur, wenn du das Video legal herunterladen darfst.',

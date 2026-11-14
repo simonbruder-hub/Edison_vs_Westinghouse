@@ -39,11 +39,12 @@ KARTEN = {
         'Klick: Merksatz. Fair bleiben: Edisons Sorge war echt und passte zu seinem Geschäft',
     ], weiter='«Was Tesla dazu beitrug, zeigt ein kurzer Film.»'),
     'video': dict(folie='Video: Tesla – Gegen den Strom', zeit='2:55–3:45', punkte=[
-        '«Was Tesla beigetragen hat, zeigt ein kurzer Film.» Klick auf das Video (Internet nötig)',
-        'Nur den Ausschnitt zeigen, höchstens 40 Sekunden; dann anhalten',
-        'Ein Satz dazu: Teslas Drehfeldmotor brachte den Wechselstrom in die Fabrik {kaick}',
-        'Läuft es nicht: Link unter dem Video anklicken oder weitergehen; die Zeit steckt in der Reserve',
-    ], weiter='«Wie lief der Streit ab?»'),
+        '«Teslas Drehfeldmotor von 1888 machte Wechselstrom auch für Fabriken brauchbar {kaick}. Was daraus '
+        'wurde, zeigen 35 Sekunden Film.»',
+        'Klick direkt auf das Video (nicht Leertaste): 0:00–0:35, es hält von selbst an; Internet nötig',
+        'Danach: «Filme machen aus Tesla gern einen Helden. Was die Quellen sagen, sehen wir gleich.»',
+        'Läuft es nicht: Link unter dem Video oder einfach weiter; die Zeit steckt in der Reserve',
+    ], weiter='«Zurück zu den Fakten: Wie lief der Streit ab?»'),
     'verlauf1': dict(folie='1882–1890', zeit='3:45–4:30', punkte=[
         '1882 Pearl Street: 85 Kunden, 400 Lampen {pearl}',
         '1884 Tesla bei Edison, nach sechs Monaten getrennt {kaick}',

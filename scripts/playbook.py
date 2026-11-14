@@ -21,7 +21,7 @@ def punkte(lst, letters=False):
 
 b = []
 b.append(para('Der Stromkrieg – Playbook für die Präsentation', b=True, sz=36, jc='center', after=60))
-b.append(para('10 Minuten (geplant 8:30, also 1:30 Reserve) · 12 Folien und Anhang · 10. Dezember 2026', jc='center', after=240))
+b.append(para('10 Minuten (geplant 8:50, gut 1 Minute Reserve) · 13 Folien und Anhang · 10. Dezember 2026', jc='center', after=240))
 
 b.append(heading('Deine Kernbotschaft'))
 b.append(para('Edison gegen Tesla: Nicht der berühmtere Erfinder gewann, sondern das billigere System mit dem stärkeren '
@@ -34,11 +34,12 @@ ablauf = []
 for nr, key in enumerate(HAUPTTEIL, 1):
     k = KARTEN[key]
     ablauf.append([k['zeit'], f'{nr} {k["folie"]}', ' · '.join(T(x) for x in k['punkte'][:2]), k['weiter']])
-ablauf.append(['–', '13–17 Anhang', 'Quellen und Bildnachweis. Nur zeigen, wenn jemand danach fragt.', ''])
+ablauf.append(['–', '14–18 Anhang', 'Quellen und Bildnachweis. Nur zeigen, wenn jemand danach fragt.', ''])
 b.append(table(ablauf, [1050, 1700, 4452, 2050], head=['Zeit', 'Folie', 'Kern (ausführlich: Karteikarte)', 'Überleitung'],
                sz=18))
 b.append(para('Aufbau: Jede Überschrift ist eine Kernaussage. 1 Titelbild, 2 Kernthese und Leitfrage, 3 Relevanz, '
-              '4 Erfinder und Geldgeber, 5–9 Hauptteil, 10–11 Belege und Auswirkungen, 12 Fazit und Diskussion. '
+              '4 Erfinder und Geldgeber, 5–10 Hauptteil mit dem Video auf Folie 6, 11–12 Belege und Auswirkungen, '
+              '13 Fazit. '
               'Übergänge mit Bedeutung: aus Schwarz ins Titelbild; Morph, wo etwas weitergeht (das Titelbild schrumpft '
               'zur These, Edison und Tesla wandern zu ihren Systemen, der Zeitstrahl rollt weiter); Galerie zu den '
               'Porträts, Schwenken zum Zeitstrahl und nach Europa, Aufdecken zu den Mythen; zum Fazit wieder durch '
@@ -55,13 +56,13 @@ b.append(punkte([
     'und stehen so im Bildnachweis.',
     '**Vorher testen:** Spiele die Folie einmal am Präsentationsrechner ab. Startet das Video nicht, klickst du weiter; '
     'das Bild bleibt stehen. Im PDF ist nur das Standbild zu sehen.',
-    '**Echten Filmclip einbauen:** Von meiner Umgebung aus konnte ich keine Videos herunterladen. So geht es in '
-    'PowerPoint: Einfügen → Video → «Dieses Gerät» (eine MP4-Datei, läuft ohne Internet) oder «Onlinevideo» '
-    '(YouTube-Adresse, braucht Internet im Raum). Danach im Register «Wiedergabe»: Start «In Klickreihenfolge», '
-    '«Video kürzen» auf 10 bis 20 Sekunden, Lautstärke «Stumm».',
-    '**Vorschlag für einen Clip:** Edisons Film «Pan-American Exposition by Night» (1901, Library of Congress). Er zeigt '
-    'die Weltausstellung in Buffalo bei Nacht, beleuchtet mit Strom von den Niagarafällen. Passende Stelle: nach '
-    'Folie 7. Titel, Jahr und Rechte bitte selbst nachsehen, bevor du ihn zeigst.',
+    '**YouTube-Video auf Folie 6:** «Tesla: Gegen den Strom» ist als Onlinevideo eingebunden '
+    '(https://youtu.be/nQBeuDoOgL8). Es läuft nur mit Internet im Raum. Klick direkt auf das Video, nicht auf die '
+    'Leertaste, und zeig höchstens 40 Sekunden; dann anhalten und weiter. Läuft es nicht, klickst du den Link unter '
+    'dem Video oder gehst einfach weiter, die Zeit steckt in der Reserve.',
+    '**Falls PowerPoint das Video nicht anzeigt:** Vorschaubild löschen und neu einfügen: Einfügen → Video → '
+    '«Onlinevideo» → Adresse oben. Ohne Internet geht es nur mit einer MP4-Datei (Einfügen → Video → «Dieses '
+    'Gerät») und nur, wenn du das Video legal herunterladen darfst.',
     '**Bilder:** Die drei Bilder stammen aus dem Artikel von National Geographic {natgeo}; die Bildnachweise stehen '
     'direkt am Bild und auf der letzten Folie. Im Handout stehen nur Karikatur und Hinrichtung; das Nachtbild von 1889 '
     'ist auf Folie 1. Für Vortrag und Handout im Unterricht ist das mit Quellenangabe üblich. '
@@ -84,11 +85,12 @@ b.append(para('Eine Diskussion ist nicht geplant; die Hauptfassung endet mit dem
 b.append(heading('Checkliste'))
 b.append(punkte([
     'Lerne pro Folie nur den Satz aus «Das sagst du», nicht die ganzen Notizen. Lies die Folien nicht vor.',
-    'Übe dreimal laut mit Stoppuhr. Ziel: rund 8:30, dann bleiben 1:30 Reserve für Pausen, Klicks und Fragen. Wirst '
-    'du zu lang, kürzt du zuerst bei Folie 3 (nur 1913, ohne Fabrikzahlen), bei Folie 9 (nur Lauffen–Frankfurt) und '
-    'bei Folie 11 (nur Steckdose und Con Edison).',
+    'Übe dreimal laut mit Stoppuhr. Ziel: rund 8:50, dann bleibt gut eine Minute Reserve. Wirst du zu lang, kürzt '
+    'du zuerst das Video, dann bei Folie 3 (nur 1913, ohne Fabrikzahlen), bei Folie 10 (nur Lauffen–Frankfurt) und bei '
+    'Folie 12 (nur Steckdose und Con Edison).',
     'Klicks: Video (Folie 1; der Titel erscheint von selbst), Kennzahl (3), Geldgeber (4), Wechselstrom und Merksatz '
-    '(5), Europa (9), Mythen (10), Fazit (12). Alles andere läuft von selbst. Morph, Animationen und Video '
+    '(5), YouTube-Video (6, direkt auf das Video klicken), Europa (10), Mythen (11), Fazit (13). Alles andere läuft '
+    'von selbst. Morph, Animationen und Video '
     'funktionieren nur in PowerPoint 2019 oder Microsoft 365; einmal am Präsentationsrechner durchklicken.',
     'Diese Zahlen müssen sitzen: 1882, 1884, 1888, 1890, 1892, 1893, 1896 · 32 % · 5 % → 78 % · 2007.',
     'Aussprache der englischen Namen: Liste unten und auf den letzten drei Karteikarten. Einmal laut durchgehen.',
@@ -272,15 +274,15 @@ b.append(heading('1. Zuerst lesen (zusammen etwa 4 Stunden)'))
 b.append(table([
     ['van Kaick und Bachert (2016), Der Radiologe', 'Hast du als PDF. Vier Seiten auf Deutsch: Tesla, Westinghouse, '
      'die Einheit Tesla. Ca. 15 Min.'],
-    ['Edison Papers: «The Current Wars»', 'Kurzer Überblick der Rutgers University. Hintergrund für Folien 4–8. '
+    ['Edison Papers: «The Current Wars»', 'Kurzer Überblick der Rutgers University. Hintergrund für Folien 4–9. '
      'Online, ca. 15 Min.'],
     ['Tesla: «My Inventions», Teil IV (1919)', 'Teslas eigene Erinnerung an seine Zeit bei Edison, mit der Stelle zu '
      'den 50’000 Dollar. Frei im Netz, englisch, ca. 20 Min.'],
     ['Edison Papers, digitale Edition (edisondigital.rutgers.edu)', 'Originaldokumente auf Englisch, z. B. '
      'Zeitungsausschnitte zum Tod von John Feeks (Oktober 1889) und Briefe von Harold P. Brown. Ca. 30 Min.'],
-    ['Edison Papers: «Myth Buster: Topsy the Elephant»', 'Für die Mythen-Folie (10). Online, ca. 10 Min.'],
+    ['Edison Papers: «Myth Buster: Topsy the Elephant»', 'Für die Mythen-Folie (11). Online, ca. 10 Min.'],
     ['Cole & Chandler (2019)', 'Hast du als PDF. Nur Einleitung und Schluss lesen (ca. 1 Std.): Warum Edisons '
-     'Kampagne scheiterte. Für Folie 8.'],
+     'Kampagne scheiterte. Für Folie 9.'],
     ['Jonnes: *Empires of Light* (2003)', 'Das Standardbuch zu Edison, Tesla und Westinghouse, gut lesbar. Nicht alles '
      'lesen: im Inhaltsverzeichnis die Kapitel zu 1884–1896 suchen (Tesla bei Edison, elektrischer Stuhl, Chicago, Niagara). '
      'Ca. 2 Std. Dabei gleich die Seitenzahlen notieren.'],

@@ -10,14 +10,15 @@ Referat von Simon Bruder, Modul «Weltmacht USA» (Dozent: Stephan Schwarz), 10.
   Rote «S. ?» markieren Seitenzahlen, die noch nachzutragen sind.
 - `Handout_Stromkrieg_Overleaf.zip` – dasselbe Handout als LaTeX-Projekt. In Overleaf: «Neues Projekt → Projekt
   hochladen». Der Text steht in `main.tex`, die Quellen in `quellen.bib`.
-- `Praesentation_Stromkrieg_Bruder.pptx` / `.pdf` – Präsentation für 10 Minuten (geplant 8:30, also 1:30 Reserve):
-  12 Folien und 5 Folien Anhang
+- `Praesentation_Stromkrieg_Bruder.pptx` / `.pdf` – Präsentation für 10 Minuten (geplant 8:50, gut 1 Minute Reserve):
+  13 Folien und 5 Folien Anhang
   (Quellen, Bildnachweis) auf der Slidesgo-Vorlage «Reconstruction Era and the Gilded Age», mit Sprechernotizen und
   Animationen. Folie 1 zeigt den Stich von 1889 bildfüllend als Video, am Ende erscheint der Titel. Jede Überschrift
   ist eine Kernaussage. Übergänge: aus Schwarz ins Titelbild, Morph (Titelbild → These, Porträts → Systeme,
-  Zeitstrahl), Galerie, Schwenken, Aufdecken; das Fazit steht wieder vor der leuchtenden Stadt
+  Zeitstrahl), Galerie, Schwenken, Aufdecken; das Fazit steht wieder vor der leuchtenden Stadt. Folie 6 bindet das
+  YouTube-Video «Tesla: Gegen den Strom» als Onlinevideo ein (braucht Internet; darunter der Link als Ersatz)
 - `Praesentation_Stromkrieg_Bruder_mit_Diskussion.pptx` / `.pdf` – nur vorbereitet, eine Diskussion ist nicht
-  geplant: dieselben Folien und nach dem Fazit eine Folie mit drei Fragen (18 Folien)
+  geplant: dieselben Folien und nach dem Fazit eine Folie mit drei Fragen (19 Folien)
 - `Ausarbeitung_Stromkrieg_lang.docx` – ausführliche Ausarbeitung (34 Quellen) zur eigenen Vorbereitung
 
 Handout und Folien verwenden dieselben Quellennummern (IEEE nach dem FHNW-Leitfaden, 26 Quellen, darunter
@@ -29,7 +30,7 @@ Morph, Animationen und Video laufen in PowerPoint 2019 oder Microsoft 365. Die P
 
 ## Vorbereitung (`vorbereitung/`)
 
-- `Karteikarten_Stromkrieg.pdf` – 18 Karteikarten (A6, vier pro A4-Seite): Stichpunkte für die 12 Folien, drei Karten
+- `Karteikarten_Stromkrieg.pdf` – 19 Karteikarten (A6, vier pro A4-Seite): Stichpunkte für die 13 Folien, drei Karten
   zur Diskussion und drei zur Aussprache der englischen Namen; dieselben Stichpunkte stehen als Sprechernotizen in der
   PowerPoint
 - `Playbook_und_Vorbereitung_Stromkrieg.docx` – Ablauf Folie für Folie, Hinweise zu Video und Bildern, Checkliste,
@@ -63,6 +64,7 @@ das Video), die beiden Schriften und für die PDFs der Folien LibreOffice.
 | `scripts/quellen.json` | alle Quellen im IEEE-Format für Folien, Playbook und Ausarbeitung (dieselben Schlüssel wie in `quellen.bib`) |
 | `scripts/quellen.py` | liest die Reihenfolge aus `main.tex`; `python3 scripts/quellen.py` prüft, ob alle Schlüssel übereinstimmen |
 | `assets/portraets/` | optional: `edison.jpg`, `tesla.jpg` (gemeinfreie Fotos) und `nachweis.json` (`{"edison": "…", "tesla": "…"}`: Fotograf, Jahr, Lizenz, Fundort). Liegen sie vor, erscheinen die Fotos auf Folie 4 und 5 und im Bildnachweis; sonst stehen dort Buchstaben |
+| `assets/video_poster.jpg` | Vorschaubild für das YouTube-Video auf Folie 6 (abgedunkelter Stich von 1889 mit Wiedergabe-Symbol) |
 | `assets/westinghouse_schriftzug.png` | Schriftzug «The Westinghouse Electric Company» (spätes 19. Jahrhundert, aus logos-world.net) neben George Westinghouse auf Folie 4 |
 | `scripts/titelvideo.py` | erzeugt aus dem Stich von 1889 `assets/titelvideo.mp4` (16:9, bildfüllend, mit Kamerafahrt), das erste Bild (`titelvideo_poster.jpg`) und das letzte (`titelvideo_ende.jpg`, für Folie 2 und das Fazit) |
 | `scripts/praesentation_vorlage.py`, `animation.py` | füllt `assets/folien_struktur.pptx` und erzeugt beide Foliensätze samt Animationen und Video |
@@ -78,9 +80,9 @@ Handout fehlt, lässt den Lauf der Folien abbrechen. So bleiben die Nummern übe
 `assets/folien_struktur.pptx` enthält 25 Folien der Vorlage. Das Skript füllt zwölf davon, ergänzt die Folie «Blick
 nach Europa», eine vierte Quellenfolie und den Bildnachweis, lässt die übrigen weg und legt die Reihenfolge fest:
 1 Titelbild (Video), 2 Kernthese und Leitfrage, 3 Weltindustrie, 4 Erfinder und Geldgeber, 5 Schaubild Gleichstrom
-gegen Wechselstrom, 6–7 Verlauf, 8 Gründe, 9 Europa, 10 Mythen (mit der Karikatur von 1880), 11 «Und heute?»,
-12 Fazit, danach Quellen (4 Folien) und Bildnachweis. Die Fassung mit Diskussion hat nach dem Fazit eine zusätzliche
-Folie mit drei Fragen. Für den Morph im Zeitstrahl enthält Folie 6 auch die Stationen von Folie 7 (rechts ausserhalb des
+gegen Wechselstrom, 6 YouTube-Video «Tesla: Gegen den Strom», 7–8 Verlauf, 9 Gründe, 10 Europa, 11 Mythen (mit der
+Karikatur von 1880), 12 «Und heute?», 13 Fazit, danach Quellen (4 Folien) und Bildnachweis. Die Fassung mit Diskussion hat nach dem Fazit eine zusätzliche
+Folie mit drei Fragen. Für den Morph im Zeitstrahl enthält Folie 7 auch die Stationen von Folie 8 (rechts ausserhalb des
 Bildes) und umgekehrt.
 
 Die drei historischen Bilder stammen aus National Geographic History; die Bildnachweise stehen am Bild. Sie sind nur

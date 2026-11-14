@@ -5,7 +5,8 @@ Eingabe:  assets/folien_struktur.pptx (25 Folien aus der Slidesgo-Vorlage «Reco
 Ausgabe:  abgabe/Praesentation_Stromkrieg_Bruder.pptx und …_mit_Diskussion.pptx
 Aufruf:   python3 scripts/praesentation_vorlage.py
 Sprechernotizen: die Karteikarten aus scripts/karten.py.
-Aufbau (Geschichte, kein technischer Vortrag): 12 Folien mit Kernaussagen als Überschriften, danach der Anhang.
+Aufbau (Geschichte, kein technischer Vortrag): 13 Folien mit Kernaussagen als Überschriften, danach der Anhang.
+Folie 6 bindet das YouTube-Video «Tesla: Gegen den Strom» als Onlinevideo ein (braucht Internet).
 Folie 1 zeigt den Stich von 1889 bildfüllend als Video; Morph, Galerie, Schwenken und Aufdecken führen durch den
 Vortrag, das Fazit steht wieder vor der leuchtenden Stadt. Die Hauptfassung endet mit dem Fazit; die Fassung mit
 Diskussion (nur vorbereitet) hat danach eine Folie mit drei Fragen.
@@ -16,12 +17,14 @@ Quellen: Markup {schluessel} wird zu [n]. Die Nummern folgen der ersten Nennung 
 import copy
 import json
 import re
+from xml.sax.saxutils import escape
 
 from lxml import etree
 from pptx import Presentation
 from pptx.dml.color import RGBColor
 from pptx.enum.shapes import MSO_CONNECTOR, MSO_SHAPE
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
+from pptx.opc.constants import RELATIONSHIP_TYPE as RT
 from pptx.oxml.ns import qn
 from pptx.util import Inches, Pt
 
@@ -42,6 +45,11 @@ BILDER = ROOT / 'latex' / 'handout' / 'bilder'
 PORTRAETS = ROOT / 'assets' / 'portraets'  # edison.jpg, tesla.jpg und nachweis.json (gemeinfreie Fotos)
 VIDEO, POSTER = ROOT / 'assets' / 'titelvideo.mp4', ROOT / 'assets' / 'titelvideo_poster.jpg'
 ENDBILD = ROOT / 'assets' / 'titelvideo_ende.jpg'  # letztes Bild des Videos: die leuchtende Stadt
+# Onlinevideo (YouTube) auf Folie 6; läuft nur mit Internet, darunter steht der Link als Ersatz
+YOUTUBE_ID = 'nQBeuDoOgL8'
+YOUTUBE_EMBED = f'https://www.youtube.com/embed/{YOUTUBE_ID}?feature=oembed'
+YOUTUBE_LINK = f'https://youtu.be/{YOUTUBE_ID}'
+VIDEO_VORSCHAU = ROOT / 'assets' / 'video_poster.jpg'
 SCHRIFTZUG = ROOT / 'assets' / 'westinghouse_schriftzug.png'  # Schriftzug der Firma, Ende 19. Jahrhundert
 
 (I_INTRO, I_TITEL, I_AUBURN, I_LEITFRAGE, I_SPANNUNG, I_FIRMEN, I_V1, I_V2, I_WARUM, I_CHART, I_ZAHLEN, I_MYTHEN,
@@ -330,6 +338,7 @@ F_EUROPA = kopie(prs, S[I_Q2])      # Blick nach Europa (Balken)
 F_Q4 = kopie(prs, S[I_Q3])          # vierte Quellenfolie
 F_BILD = kopie(prs, S[I_Q3])        # Bildnachweis
 F_DISKUSSION = kopie(prs, S[I_Q2])  # nur Fassung mit Diskussion: drei Fragen nach dem Fazit
+F_VIDEO = kopie(prs, S[I_Q1])       # Onlinevideo «Tesla: Gegen den Strom»
 TITEL_PT = 24                       # Überschriften sind Kernaussagen und dürfen zweizeilig sein
 
 
@@ -613,7 +622,46 @@ tl.click().add('fade', merksatz.shape_id, dur=500)
 set_timing(s, tl)
 
 
-# ---------- 5 und 6 Hauptteil: Verlauf (Zeitstrahl; Jahreszahlen stehen in den Rahmenfeldern) ----------
+# ---------- 6 Video: «Tesla: Gegen den Strom» (YouTube, als Onlinevideo eingebunden) ----------
+def online_video(slide, name, x, y, w, h, url, vorschau, titel):
+    """YouTube-Video wie in PowerPoint mit Einfügen → Video → Onlinevideo; spielt nur mit Internetverbindung."""
+    _, rid_bild = slide.part.get_or_add_image_part(str(vorschau))
+    rid_video = slide.part.relate_to(url, RT.VIDEO, is_external=True)
+    html = (f'<iframe width="560" height="315" src="{url}" frameborder="0" allow="accelerometer; autoplay; '
+            f'clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>')
+    xml = (f'<p:pic xmlns:p="{P[1:-1]}" xmlns:a="{A[1:-1]}" '
+           f'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
+           f'<p:nvPicPr><p:cNvPr id="{max(shapes_by_id(slide)) + 1}" name="{name}" title="{escape(titel)}">'
+           f'<a:hlinkClick r:id="" action="ppaction://media"/></p:cNvPr>'
+           f'<p:cNvPicPr><a:picLocks noRot="1" noChangeAspect="1"/></p:cNvPicPr>'
+           f'<p:nvPr><a:videoFile r:link="{rid_video}"/><p:extLst>'
+           f'<p:ext uri="{{C809E66F-F1BF-436E-b5F7-EEA9579F0CBA}}">'
+           f'<p15:webVideoPr xmlns:p15="http://schemas.microsoft.com/office/powerpoint/2012/main" '
+           f'embeddedHtml="{escape(html, {chr(34): "&quot;"})}" h="315" w="560"/></p:ext></p:extLst></p:nvPr>'
+           f'</p:nvPicPr><p:blipFill><a:blip r:embed="{rid_bild}"/><a:stretch><a:fillRect/></a:stretch></p:blipFill>'
+           f'<p:spPr><a:xfrm><a:off x="{Inches(x)}" y="{Inches(y)}"/><a:ext cx="{Inches(w)}" cy="{Inches(h)}"/></a:xfrm>'
+           f'<a:prstGeom prst="rect"><a:avLst/></a:prstGeom>'
+           f'<a:ln w="19050"><a:solidFill><a:srgbClr val="0A1A35"/></a:solidFill></a:ln></p:spPr></p:pic>')
+    slide.shapes._spTree.append(etree.fromstring(xml))
+
+
+s = F_VIDEO
+fill(s, {2340: ('Teslas Motor: Wechselstrom für die Fabrik', TITEL_PT)}, K('video'))
+remove_ids(s, (2341, 2342))
+sh = shapes_by_id(s)
+place(sh[2340], 0.8, sh[2340].top / 914400, SW - 1.6)
+VW = 5.9
+online_video(s, 'Video Tesla', (SW - VW) / 2, 1.32, VW, VW * 9 / 16, YOUTUBE_EMBED, VIDEO_VORSCHAU,
+             'Tesla: Gegen den Strom')
+unterschrift = textbox(s, 'Videonachweis', (SW - VW) / 2, 1.32 + VW * 9 / 16 + 0.05, VW, 0.25,
+                       [('Video: «Tesla: Gegen den Strom», YouTube · läuft nur mit Internet · ', SANS, 9, False, True)])
+link = unterschrift.text_frame.paragraphs[0].add_run()
+link.text = YOUTUBE_LINK.replace('https://', '')
+style_run(link, SANS, 9, italic=True)
+link.hyperlink.address = YOUTUBE_LINK
+
+
+# ---------- 7 und 8 Hauptteil: Verlauf (Zeitstrahl; Jahreszahlen stehen in den Rahmenfeldern) ----------
 def zeitstrahl(slide, title, spalten, notes, dy=0.25):
     """Vier Stationen; dy schiebt den Zeitstrahl nach unten (Platz für ein Bild über einer Station)."""
     remove_ids(slide, (4403, 4386, 4394, 4391))  # Symbolbilder der Vorlage
@@ -866,13 +914,15 @@ if portraet('edison') or portraet('tesla'):  # Fotos nur mit Nachweis (Fotograf,
 fill(s, {2340: ('Bildnachweis: Herkunft aller Bilder', TITEL_PT)}, 'Anhang – nur bei Nachfragen zeigen.')
 sh = shapes_by_id(s)
 for sid, x, zeilen in (
-    (2342, 1.25, ['Folien 1, 2 und 12: William Allen Rogers, Stich für «Harper’s Weekly», 1889; De Agostini/Getty '
-                  'Images, aus {natgeo}. Kamerafahrt, Abdunkeln und Aufleuchten im Video: eigene Bearbeitung.',
+    (2342, 1.25, ['Folien 1, 2, 6 und 13: William Allen Rogers, Stich für «Harper’s Weekly», 1889; De Agostini/Getty '
+                  'Images, aus {natgeo}. Kamerafahrt, Abdunkeln und Aufleuchten im Video sowie das Vorschaubild auf '
+                  'Folie 6: eigene Bearbeitung.',
                   'Folie 3: Grafik zur Weltindustrie, eigene Darstellung nach {bairoch}.',
                   'Folien 4 und 5:' + PORTRAETS_TEXT + ' Schriftzug der Westinghouse Electric Company (spätes '
                   '19. Jahrhundert): logos-world.net.']),
-    (2341, 5.28, ['Folie 6: Auburn 1890, kolorierte Illustration; Granger/Cordon Press, aus {natgeo}.',
-                  'Folie 10: Currier & Ives, «The Electric Light», Lithografie, 1880 {met}; MPI/Getty Images, aus '
+    (2341, 5.28, ['Folie 6: Video «Tesla: Gegen den Strom», YouTube: ' + YOUTUBE_LINK + '.',
+                  'Folie 7: Auburn 1890, kolorierte Illustration; Granger/Cordon Press, aus {natgeo}.',
+                  'Folie 11: Currier & Ives, «The Electric Light», Lithografie, 1880 {met}; MPI/Getty Images, aus '
                   '{natgeo}.']),
 ):
     set_paras(sh[sid].text_frame, zeilen, 11, rich=True)
@@ -886,7 +936,8 @@ textbox(s, 'Hinweis', 1.25, 1.24, 7.5, 0.3,
 # Galerie für die Porträts, Schwenken für Ortswechsel, Aufdecken für die Mythen; zum Fazit wieder durch Schwarz.
 for folie, art, dauer in (
         (S[I_INTRO], 'fade_schwarz', 1500), (S[I_LEITFRAGE], 'morph', 1500), (S[I_CHART], 'fade', 700),
-        (S[I_FIRMEN], 'galerie', 1200), (S[I_SPANNUNG], 'morph', 1200), (S[I_V1], 'schwenken', 1000),
+        (S[I_FIRMEN], 'galerie', 1200), (S[I_SPANNUNG], 'morph', 1200), (F_VIDEO, 'fade_schwarz', 1000),
+        (S[I_V1], 'schwenken', 1000),
         (S[I_V2], 'morph', 1400), (S[I_WARUM], 'fade', 700), (F_EUROPA, 'schwenken', 1000),
         (S[I_MYTHEN], 'aufdecken', 1000), (S[I_HEUTE], 'fade', 700), (FAZIT_FOLIE, 'fade_schwarz', 1000),
         (F_DISKUSSION, 'fade_schwarz', 1000)):
@@ -902,7 +953,7 @@ for slide in S:  # Die Vorlage nennt an einzelnen Stellen die ältere Schrift «
 prs.core_properties.title = 'Der Stromkrieg – Edison vs. Tesla und die Rolle von George Westinghouse'
 prs.core_properties.author = 'Simon Bruder'
 
-FOLIEN = [S[I_INTRO], S[I_LEITFRAGE], S[I_CHART], S[I_FIRMEN], S[I_SPANNUNG], S[I_V1], S[I_V2], S[I_WARUM],
+FOLIEN = [S[I_INTRO], S[I_LEITFRAGE], S[I_CHART], S[I_FIRMEN], S[I_SPANNUNG], F_VIDEO, S[I_V1], S[I_V2], S[I_WARUM],
           F_EUROPA, S[I_MYTHEN], S[I_HEUTE], FAZIT_FOLIE, F_DISKUSSION, *QUELLENFOLIEN, F_BILD]
 ordne(prs, FOLIEN)
 prs.save(OUT_MIT)

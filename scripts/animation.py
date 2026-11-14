@@ -1,4 +1,4 @@
-"""PowerPoint-Animationen (p:timing) und Folienübergänge (Morph, Verblassen) als XML für python-pptx.
+"""PowerPoint-Animationen (p:timing) und Folienübergänge (Verblassen, Schieben) als XML für python-pptx.
 
 Eine Folie bekommt eine Zeitleiste aus Klickgruppen. Jede Gruppe startet per Klick oder – nur die erste –
 automatisch mit der Folie. Effekte in einer Gruppe haben einen Startversatz `at` in Millisekunden.
@@ -174,25 +174,35 @@ def set_timing(slide, tl):
     _insert(slide, timing_xml(tl, slide))
 
 
-def set_transition(slide, kind='fade', dur=700):
+def set_transition(slide, kind='fade', dur=500, richtung='l'):
+    """Folienübergang mit fester Dauer in Millisekunden (p14:dur; ältere Versionen nutzen spd).
+
+    kind: 'fade' (Verblassen), 'push' (Schieben) oder None (kein Übergang).
+    richtung beim Schieben: 'l' = der Inhalt wandert nach links (in PowerPoint «Von rechts»),
+    'r' = nach rechts («Von links»).
+    """
     sld = slide._element
     for old in list(sld):
         if old.tag == f'{{{P}}}transition' or old.tag.endswith('}AlternateContent'):
             sld.remove(old)
+    if kind is None:
+        return
     if kind == 'fade':
-        xml = f'<p:transition {NSDECL} spd="med"><p:fade/></p:transition>'
-    elif kind == 'morph':
-        xml = (f'<mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" {NSDECL}>'
-               f'<mc:Choice xmlns:p159="http://schemas.microsoft.com/office/powerpoint/2015/09/main" Requires="p159">'
-               f'<p:transition xmlns:p14="http://schemas.microsoft.com/office/powerpoint/2010/main" spd="slow" p14:dur="{dur}">'
-               f'<p159:morph option="byObject"/></p:transition></mc:Choice>'
-               f'<mc:Fallback><p:transition spd="slow"><p:fade/></p:transition></mc:Fallback></mc:AlternateContent>')
+        effekt = '<p:fade/>'
+    elif kind == 'push':
+        assert richtung in ('l', 'r', 'u', 'd'), richtung
+        effekt = f'<p:push dir="{richtung}"/>'
     else:
         raise ValueError(kind)
+    spd = 'fast' if dur <= 500 else 'med'
+    xml = (f'<mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" {NSDECL}>'
+           f'<mc:Choice xmlns:p14="http://schemas.microsoft.com/office/powerpoint/2010/main" Requires="p14">'
+           f'<p:transition spd="{spd}" p14:dur="{dur}">{effekt}</p:transition></mc:Choice>'
+           f'<mc:Fallback><p:transition spd="{spd}">{effekt}</p:transition></mc:Fallback></mc:AlternateContent>')
     _insert(slide, xml)
 
 
 def rename(shape, name):
-    """Morph ordnet Objekte mit gleichem Namen einander zu; «!!» erzwingt die Zuordnung."""
+    """Name im Auswahlbereich von PowerPoint."""
     shape._element.xpath('./*[1]/p:cNvPr')[0].set('name', name)
 

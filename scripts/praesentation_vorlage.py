@@ -1,10 +1,13 @@
-"""Füllt die Folienstruktur mit dem Referat und erzeugt zwei Fassungen: mit und ohne Diskussionsblock.
+"""Füllt die Folienstruktur mit dem Referat und erzeugt zwei Fassungen: mit und ohne Diskussionsfragen.
 
 Eingabe:  assets/folien_struktur.pptx (25 Folien aus der Slidesgo-Vorlage «Reconstruction Era and the Gilded Age»),
           die Bilder aus latex/handout/bilder und das Titelvideo (scripts/titelvideo.py)
 Ausgabe:  abgabe/Praesentation_Stromkrieg_Bruder.pptx und …_mit_Diskussion.pptx
 Aufruf:   python3 scripts/praesentation_vorlage.py
 Sprechernotizen: die Karteikarten aus scripts/karten.py.
+Aufbau nach Typ B (Geschichte): 11 Folien mit Kernaussagen als Überschriften, danach der Anhang. Übergänge nur
+Verblassen (Themenwechsel) und Schieben (Abfolgen), 0,4–0,6 Sekunden. Beide Fassungen haben dieselben Folien;
+in der Fassung mit Diskussion stehen auf Folie 11 drei Fragen statt einer.
 
 Quellen: Markup {schluessel} wird zu [n]. Die Nummern folgen der ersten Nennung im Handout
 (latex/handout/main.tex). Eine Quelle, die im Handout fehlt, bricht den Lauf ab.
@@ -37,6 +40,7 @@ OUT_MIT = ROOT / 'abgabe' / 'Praesentation_Stromkrieg_Bruder_mit_Diskussion.pptx
 BILDER = ROOT / 'latex' / 'handout' / 'bilder'
 PORTRAETS = ROOT / 'assets' / 'portraets'  # edison.jpg, tesla.jpg und nachweis.json (gemeinfreie Fotos)
 VIDEO, POSTER = ROOT / 'assets' / 'titelvideo.mp4', ROOT / 'assets' / 'titelvideo_poster.jpg'
+SCHRIFTZUG = ROOT / 'assets' / 'westinghouse_schriftzug.png'  # Schriftzug der Firma, Ende 19. Jahrhundert
 
 (I_INTRO, I_TITEL, I_AUBURN, I_LEITFRAGE, I_SPANNUNG, I_FIRMEN, I_V1, I_V2, I_WARUM, I_CHART, I_ZAHLEN, I_MYTHEN,
  I_HEUTE, I_FAZIT, I_KAPITEL, I_S1, I_S2, I_GRUPPEN, I_G1, I_G2, I_G3, I_DANKE, I_Q1, I_Q2, I_Q3) = range(25)
@@ -263,31 +267,6 @@ def rund_portraet(slide, name, x, y, foto, d=0.66):
     return shp
 
 
-def medallion(slide, name, x, y, w, h, letter, bg=None, letter_color=NAVY, size=40, foto=None):
-    """Ovaler Bilderrahmen mit doppelter Linie: mit Foto, falls eines vorliegt, sonst mit Buchstabe."""
-    shp = slide.shapes.add_shape(MSO_SHAPE.OVAL, Inches(x), Inches(y), Inches(w), Inches(h))
-    rename(shp, name)
-    shp.shadow.inherit = False
-    shp.fill.solid()
-    if bg is None:  # halbtransparentes Weiss auf dem Papierhintergrund
-        shp.fill.fore_color.rgb = WEISS
-        etree.SubElement(shp.fill._xPr.find(qn('a:solidFill')).find(qn('a:srgbClr')), qn('a:alpha')).set('val', '45000')
-    else:
-        shp.fill.fore_color.rgb = bg
-    shp.line.color.rgb = NAVY if bg is None else PAPER
-    shp.line.width = Pt(4.5 if bg is None else 3)
-    shp.line._get_or_add_ln().set('cmpd', 'dbl')
-    if foto:
-        bildfuellung(shp, foto)
-        return shp
-    tf = shp.text_frame
-    tf.vertical_anchor = MSO_ANCHOR.MIDDLE
-    p = tf.paragraphs[0]
-    p.alignment = PP_ALIGN.CENTER
-    r = p.add_run()
-    r.text = letter
-    style_run(r, SERIF, size, color=letter_color, bold=bg is not None)
-    return shp
 
 
 def space_after(tf, pts):
@@ -323,16 +302,9 @@ def zweispalter(slide, title, l_label, links, r_label, rechts, notes, l_size=14,
     line.line.color.rgb, line.line.width = NAVY, Pt(1)
 
 
-def qa_slide(slide, title, l_label, fragen, r_label, antworten, notes):
-    """Frage links (sichtbar), Antwort rechts: Jeder Absatz erscheint per Klick."""
-    zweispalter(slide, title, l_label, fragen, r_label, antworten, notes)
-    tl = Timeline()
-    for k in range(len(antworten)):
-        tl.click().add('float', 2341, dur=700, para=k)
-    set_timing(slide, tl)
 
 
-def staggered(slide, columns, kind='float', step=400, dur=600):
+def staggered(slide, columns, kind='fade', step=400, dur=500):
     tl = Timeline().auto()
     for k, col in enumerate(columns):
         for spid in col:
@@ -340,12 +312,6 @@ def staggered(slide, columns, kind='float', step=400, dur=600):
     set_timing(slide, tl)
 
 
-def drop_slides(prs, idxs):
-    lst = prs.slides._sldIdLst
-    ids = list(lst)
-    for i in sorted(idxs, reverse=True):
-        prs.part.drop_rel(ids[i].rId)
-        lst.remove(ids[i])
 
 
 prs = Presentation(STRUKTUR)
@@ -354,11 +320,10 @@ assert len(S) == 25, 'assets/folien_struktur.pptx muss 25 Folien haben.'
 for slide in S:
     reset(slide)
 # Zusätzliche Folien als Kopien von Vorlagenfolien (vor dem Füllen anlegen)
-F_ARGUMENTE = kopie(prs, S[I_Q2])   # Zwei Argumente (zwei Spalten)
-F_EUROPA = kopie(prs, S[I_WARUM])   # USA und Europa (drei Spalten)
-F_PRESSE = kopie(prs, S[I_Q1])      # Karikatur
+F_EUROPA = kopie(prs, S[I_Q2])      # Blick nach Europa (Balken)
 F_Q4 = kopie(prs, S[I_Q3])          # vierte Quellenfolie
 F_BILD = kopie(prs, S[I_Q3])        # Bildnachweis
+TITEL_PT = 24                       # Überschriften sind Kernaussagen und dürfen zweizeilig sein
 
 
 def K(key):
@@ -366,12 +331,22 @@ def K(key):
     return notiz(key, T)
 
 
-# ---------- 1 Frontfolie: Bild von 1889 als kurzes Video, darüber der Titel ----------
+def farbe(shape, rgb):
+    for para in shape.text_frame.paragraphs:
+        for run in para.runs:
+            run.font.color.rgb = rgb
+
+
+# Aufbau nach Typ B (Geschichte): 1 Einstieg · 2–3 Ausgangslage und Relevanz · 4–8 Hauptteil ·
+# 9–10 Belege und Auswirkungen · 11 Fazit und Diskussion · Anhang (Quellen, Bildnachweis).
+
+# ---------- 1 Einstieg: Bild von 1889 als kurzes Video, darunter Kernthese und Leitfrage ----------
 s = S[I_INTRO]
 remove_ids(s, (896,))  # Ornamente der Vorlage; das Bild füllt den inneren Rahmen
-fill(s, {890: ('Der Stromkrieg', 40), 891: ('Edison vs. Tesla – und die Rolle von George Westinghouse', 16)}, K('front'))
+fill(s, {891: ('Der Stromkrieg · Edison vs. Tesla – und die Rolle von George Westinghouse', 13),
+         890: ('Nicht der berühmtere Erfinder gewann, sondern das billigere System', TITEL_PT)}, K('einstieg'))
 BX, BY, BW, BH = 0.52, 0.489, 8.96, 4.647  # Bildfläche im inneren Rahmen (Seitenverhältnis des Videos)
-BAND = 3.70
+BAND = 3.22
 film = s.shapes.add_movie(str(VIDEO), Inches(BX), Inches(BY), Inches(BW), Inches(BH),
                           poster_frame_image=str(POSTER), mime_type='video/mp4')
 rename(film, 'Titelvideo')
@@ -387,67 +362,30 @@ for k, el in enumerate((film._element, band._element)):  # nach hinten: Video, B
     tree.remove(el)
     tree.insert(2 + k, el)
 sh = shapes_by_id(s)
-place(sh[890], 0.9, BAND + 0.04, 8.2, 0.78, anchor='ctr')
-place(sh[891], 0.9, BAND + 0.80, 8.2, 0.36, anchor='ctr')
-for sid, farbe in ((890, WEISS), (891, PAPER)):
-    for para in sh[sid].text_frame.paragraphs:
-        for run in para.runs:
-            run.font.color.rgb = farbe
+rename(sh[890], 'Kernthese')
+rename(sh[891], 'Dachzeile')
+place(sh[891], 0.9, BAND + 0.08, 8.2, 0.3, anchor='ctr')
+place(sh[890], 0.9, BAND + 0.38, 8.2, 0.84, anchor='ctr')
+farbe(sh[890], WEISS)
+farbe(sh[891], PAPER)
+leitfrage = textbox(s, 'Leitfrage', 0.9, BAND + 1.22, 8.2, 0.28,
+                    [('Leitfrage: Warum setzte sich Teslas Wechselstrom durch – und was zeigt das über den Aufstieg '
+                      'der USA?', SANS, 11, False, True)])
+farbe(leitfrage, PAPER)
+name = textbox(s, 'Name', 0.9, BAND + 1.56, 4.9, 0.24,
+               [('Simon Bruder · Modul «Weltmacht USA» · Dozent: Stephan Schwarz · 10.12.2026', SANS, 10, False, False)],
+               align=PP_ALIGN.LEFT)
+farbe(name, PAPER)
 nachweis(s, 'Bildnachweis', 'Bild: W. A. Rogers, «Harper’s Weekly», 1889 · De Agostini/Getty Images {natgeo}',
-         5.2, BAND + 1.17, 4.2, PP_ALIGN.RIGHT, PAPER)
-set_timing(s, Timeline().click().add('video', film.shape_id, dur=11040))
-
-# ---------- 2 Titel: Edison gegen Tesla, Westinghouse als Teslas Partner ----------
-s = S[I_TITEL]
-fill(s, {895: ('Modul «Weltmacht USA»', 13), 890: ['Der Stromkrieg', 'Edison vs. Tesla'],
-         891: ('Simon Bruder · Dozent: Stephan Schwarz · 10.12.2026', 13)}, K('titel'))
-sh = shapes_by_id(s)
-place(sh[895], 3.6, 1.11, 2.8)
-for slide in (S[I_INTRO], S[I_TITEL]):
-    t = shapes_by_id(slide)
-    rename(t[890], '!!Titel')
-    rename(t[891], '!!Untertitel')
-edison = medallion(s, '!!Edison', 1.42, 1.62, 1.05, 1.35, 'E', size=36, foto=portraet('edison'))
-edison_name = textbox(s, 'Edison Name', 0.995, 3.02, 1.9, 0.5,
-                      [('Thomas A. Edison', SERIF, 11, True, False), ('Gleichstrom', SANS, 11, False, True)])
-tesla = medallion(s, '!!Tesla', 7.53, 1.62, 1.05, 1.35, 'T', size=36, foto=portraet('tesla'))
-tesla_name = textbox(s, 'Tesla Name', 6.955, 3.02, 2.2, 0.5,
-                     [('Nikola Tesla', SERIF, 11, True, False), ('Wechselstrom · mit Westinghouse', SANS, 11, False, True)])
-westinghouse = medallion(s, '!!Westinghouse', 8.24, 1.48, 0.55, 0.55, 'W', bg=NAVY2, letter_color=WEISS, size=20)
-set_timing(s, Timeline().auto()
-           .add('fly_left', edison.shape_id, at=0, dur=900).add('fade', edison_name.shape_id, at=500, dur=500)
-           .add('fly_right', tesla.shape_id, at=1000, dur=900).add('fade', tesla_name.shape_id, at=1500, dur=500)
-           .add('grow_turn', westinghouse.shape_id, at=2100, dur=800))
-
-# ---------- 3 Einstieg: Auburn 1890 ----------
-s = S[I_AUBURN]
-remove_ids(s, (1407,))  # Ornamente der Vorlage; links steht das Bild
-fill(s, {1864: ('- Auburn, 1890 -', 48),
-         1865: ('6. August: erste Hinrichtung auf dem elektrischen Stuhl – mit einem Generator von Westinghouse {essig}', 14)},
-     K('auburn'))
-sh = shapes_by_id(s)
-stuhl = bild(s, 'Bild Stuhl', 'elektrischer_stuhl_1890.jpg', 1.0, 0.95, h=3.6)
-nachweis(s, 'Bildnachweis', 'Bild: Granger/Cordon Press {natgeo}', 1.0, 4.58, 2.6)
-place(sh[1864], 4.0, 1.5, 5.0)
-place(sh[1865], 4.0, 3.08, 5.0)
-sh[1866].left, sh[1866].width = Inches(3.86), Inches(5.28)
-set_timing(s, Timeline().auto().add('fade', stuhl.shape_id, dur=800).add('zoom', 1864, at=400, dur=900)
-           .add('float', 1865, at=1200, dur=700))
-
-# ---------- 4 Leitfrage und These (kurz; die Langfassung steht im Handout) ----------
-s = S[I_LEITFRAGE]
-zweispalter(s, 'Leitfrage und These', 'Leitfrage',
-            ['Warum setzte sich Teslas Wechselstrom gegen Edisons Gleichstrom durch – und was zeigt das über den '
-             'Aufstieg der USA?'],
-            'These',
-            ['Nicht der berühmtere Erfinder gewann, sondern das billigere System mit dem stärkeren Geldgeber.'],
-            K('leitfrage'), l_size=17, r_size=17)
-set_timing(s, Timeline().auto().add('fade', 2342, dur=700).click().add('float', 2341, dur=700, para=0))
+         5.6, BAND + 1.57, 3.8, PP_ALIGN.RIGHT, PAPER)
+set_timing(s, Timeline().click().add('video', film.shape_id, dur=11040)
+           .click().add('fade', 890, dur=500).add('fade', leitfrage.shape_id, at=200, dur=500))
 
 
-# ---------- 5 Zwei Erfinder und ihre Geldgeber (vier Felder) ----------
+# ---------- 2 Ausgangslage: Erfinder und Geldgeber (vier Felder) ----------
 def vier_felder(slide, zeichen):
-    """Verbreitert die Textfelder des Vier-Felder-Layouts und setzt Zeichen oder Porträts in die Rahmenfelder."""
+    """Verbreitert die Textfelder des Vier-Felder-Layouts und setzt Zeichen oder Porträts in die Rahmenfelder.
+    Gibt pro Feld (Zeichen, Name, Text) die Form-IDs zurück; die Animation setzt der Aufrufer."""
     sh = shapes_by_id(slide)
     for sid in (2434, 2430, 2435, 2432):  # linke Spalte
         place(sh[sid], 2.31, sh[sid].top / 914400, 2.7)
@@ -461,92 +399,193 @@ def vier_felder(slide, zeichen):
         else:
             form = slot(slide, f'Zeichen {z}', x, y, z, size)
         spalten.append((form.shape_id, titel, text))
-    staggered(slide, spalten)
+    return spalten
+
+
+def senkrecht(slide, name, x, y1, y2):
+    """Feine senkrechte Linie zwischen zwei Rahmenfeldern (Erfinder → Geldgeber)."""
+    ln = slide.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, Inches(x), Inches(y1), Inches(x), Inches(y2))
+    rename(ln, name)
+    ln.line.color.rgb, ln.line.width = NAVY, Pt(1)
+    return ln
 
 
 s = S[I_FIRMEN]
 remove_ids(s, (2450, 2455, 2458, 2467))  # Symbolbilder der Vorlage
 fill(s, {
-    2429: 'Zwei Erfinder und ihre Geldgeber',
+    2429: (['Hinter Edison stand Morgan,', 'hinter Tesla Westinghouse'], TITEL_PT),
     2434: ('Thomas A. Edison', 15), 2430: ('Erfinder und Unternehmer, setzt auf Gleichstrom {jonnes}', 13),
     2436: ('Nikola Tesla', 15), 2431: ('1884 sechs Monate bei Edison, dann eigener Weg mit Wechselstrom {kaick}', 13),
     2435: ('J. P. Morgan', 15), 2432: ('Bankier, finanziert Edison {jonnes}', 13),
     2437: ('George Westinghouse', 15), 2433: ('Unternehmer, kauft 1888 Teslas Patente {kaick}', 13),
 }, K('erfinder'))
-vier_felder(s, [('E', 22, portraet('edison')), ('T', 22, portraet('tesla')), ('M', 22), ('W', 22)])
+felder = vier_felder(s, [('E', 22, portraet('edison')), ('T', 22, portraet('tesla')), ('M', 22), ('W', 22)])
+linien = [senkrecht(s, 'Linie Edison Morgan', 1.735, 2.62, 3.36), senkrecht(s, 'Linie Tesla Westinghouse', 8.265, 2.62, 3.36)]
+logo = s.shapes.add_picture(str(SCHRIFTZUG), Inches(5.39), Inches(4.36), Inches(2.3))
+rename(logo, 'Schriftzug Westinghouse')
+tl = Timeline().auto()
+for k, spalte in enumerate(felder[:2]):  # die Erfinder
+    for spid in spalte:
+        tl.add('fade', spid, at=k * 400, dur=500)
+tl.click()                              # per Klick die Geldgeber
+for ln in linien:
+    tl.add('fade', ln.shape_id, dur=400)
+for k, spalte in enumerate(felder[2:]):
+    for spid in spalte:
+        tl.add('fade', spid, at=200 + k * 400, dur=500)
+tl.add('fade', logo.shape_id, at=800, dur=500)
+set_timing(s, tl)
 
-# ---------- 6 Zwei Systeme: Stärken und Schwächen (Tabelle) ----------
+# ---------- 3 Relevanz: Grafik Weltindustrie und Kennzahl Elektromotoren ----------
+s = S[I_CHART]
+remove_ids(s, (4458, 4459, 4460, 4461, 4462, 4463))  # Legende der Vorlage; die Grafik beschriftet die Linien direkt
+fill(s, {4456: (['Zur Zeit des Stromkriegs überholten', 'die USA Grossbritannien'], TITEL_PT),
+         4457: ('Anteil an der Weltindustrieproduktion in %. Linien verbinden Stichjahre (Schätzwerte). '
+                'Eigene Darstellung nach {bairoch}.', 11)}, K('grafik'))
+sh = shapes_by_id(s)
+pic = sh[4464]
+s.part.related_part(pic._element.blipFill.find(A + 'blip').get(R_EMBED))._blob = \
+    (ROOT / 'assets' / 'chart_weltindustrie_folie.png').read_bytes()
+place(pic, 0.85, 1.42, 6.3, 6.3 / 7.6 * 3.0)
+place(sh[4457], 0.85, 3.98, 6.3, 0.5)
+zahl = textbox(s, 'Kennzahl', 7.3, 1.85, 1.9, 0.5, [('5 % → 78 %', SERIF, 24, True, False)])
+zahl_text = textbox(s, 'Kennzahl Text', 7.3, 2.42, 1.9, 1.3,
+                    [('Anteil der Elektromotoren an der Antriebsleistung der US-Industrie, 1899 und 1929 {devine}',
+                      SANS, 11, False, False)])
+set_timing(s, Timeline().auto().add('wipe_left', 4464, dur=700).add('fade', 4457, at=500, dur=500)
+           .click().add('fade', zahl.shape_id, dur=500).add('fade', zahl_text.shape_id, at=200, dur=500))
+
+
+# ---------- 4 Hauptteil: Schaubild Gleichstrom gegen Wechselstrom ----------
+def kasten(slide, name, x, y, w, h, text, size=11):
+    """Kasten im Schaubild (Kraftwerk, Trafo, Quartier, Stadt): halbtransparentes Weiss, feine Linie."""
+    shp = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(x), Inches(y), Inches(w), Inches(h))
+    rename(shp, name)
+    shp.shadow.inherit = False
+    shp.adjustments[0] = 0.18
+    shp.fill.solid()
+    shp.fill.fore_color.rgb = WEISS
+    etree.SubElement(shp.fill._xPr.find(qn('a:solidFill')).find(qn('a:srgbClr')), qn('a:alpha')).set('val', '60000')
+    shp.line.color.rgb, shp.line.width = NAVY, Pt(1.25)
+    tf = shp.text_frame
+    tf.word_wrap, tf.vertical_anchor = True, MSO_ANCHOR.MIDDLE
+    tf.margin_left = tf.margin_right = Inches(0.03)
+    tf.margin_top = tf.margin_bottom = Inches(0.01)
+    p = tf.paragraphs[0]
+    p.alignment = PP_ALIGN.CENTER
+    r = p.add_run()
+    r.text = T(text)
+    style_run(r, SANS, size, bold=True)
+    return shp
+
+
+def pfeil(slide, name, x1, y, x2, breite=1.5):
+    """Waagrechte Leitung mit Pfeilspitze."""
+    ln = slide.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, Inches(x1), Inches(y), Inches(x2), Inches(y))
+    rename(ln, name)
+    ln.line.color.rgb, ln.line.width = NAVY, Pt(breite)
+    spitze = etree.SubElement(ln.line._get_or_add_ln(), qn('a:tailEnd'))
+    spitze.set('type', 'triangle')
+    return ln
+
+
 s = S[I_SPANNUNG]
-fill(s, {3480: 'Zwei Systeme: Stärken und Schwächen'}, K('systeme'))
-frame = shapes_by_id(s)[3481]
-tbl = frame.table
-for tr in tbl._tbl.tr_lst[5:]:  # Kopfzeile und vier Zeilen bleiben
-    tbl._tbl.remove(tr)
-fill_table(tbl, [
-    ['', 'Gleichstrom (DC) – Edison', 'Wechselstrom (AC) – Tesla'],
-    ['Umspannen', 'damals nicht möglich (rund 110 V)', 'Transformator: hoch im Netz, tief im Haus'],
-    ['Reichweite', 'ein Quartier (Pearl Street) {pearl}', 'weit: Niagara–Buffalo, rund 40 km {jonnes}'],
-    ['Sicherheit', 'niedrige Spannung, gilt als sicher', 'Hochspannung: tödliche Unfälle 1889 {essig}'],
-    ['Motor, Speicher', 'erprobte Motoren, Akkus', 'Teslas Drehfeldmotor erst ab 1888 {kaick}'],
-], size=13)
-for col, breite in zip(tbl.columns, (1.57, 3.43, 3.43)):  # jede Zelle bleibt einzeilig
-    col.width = Inches(breite)
-for k, row in enumerate(tbl.rows):
-    row.height = Inches(0.46 if k == 0 else 0.56)
-frame.height = Inches(0.46 + 4 * 0.56)
-merksatz = textbox(s, 'Merksatz', 0.79, 4.4, 8.43, 0.45,
-                   [('Merksatz: 10-fache Spannung → 1/10 des Stroms → 1/100 des Verlusts (I² · R)', SANS, 14, True, False)])
-set_timing(s, Timeline().auto().add('float', merksatz.shape_id, at=600, dur=700))
-
-# ---------- 7 Zwei Argumente: Sicherheit gegen Kosten ----------
-s = F_ARGUMENTE
-zweispalter(s, 'Sicherheit gegen Kosten', 'Edison: Sicherheit',
-            ['1889: Nichts rechtfertige Hochspannung und Wechselstrom {edison89}.',
-             'Anlass: tödliche Unfälle an Leitungen über New York {essig}.'],
-            'Westinghouse und Tesla: Kosten',
-            ['Hohe Spannung spart Kupfer und Kraftwerke.',
-             'Strom reist verlustarm über weite Strecken, auch von Wasserkraftwerken wie Niagara {kaick}.'],
-            K('argumente'), l_size=16, r_size=16, label_size=13)
-textbox(s, 'Hinweis', 1.25, 4.62, 7.5, 0.25, [('Edison sinngemäss übersetzt', SANS, 9, False, True)])
-set_timing(s, Timeline().auto().add('fade', 2342, dur=700)
-           .click().add('float', 2341, dur=700, para=0).add('float', 2341, at=600, dur=700, para=1))
+remove_ids(s, (3481,))  # Tabelle der Vorlage; an ihrer Stelle steht das Schaubild
+fill(s, {3480: ('Gleichstrom war sicherer, Wechselstrom billiger', TITEL_PT)}, K('systeme'))
 
 
-# ---------- 8 und 9 Verlauf (Zeitstrahl; Jahreszahlen stehen in den Rahmenfeldern) ----------
-def zeitstrahl(slide, title, spalten, notes):
+def bahn(name, y, titel, unter):
+    return textbox(s, name, 0.95, y, 1.6, 0.6, [(titel, SERIF, 14, True, False), (unter, SANS, 11, False, True)],
+                   align=PP_ALIGN.LEFT)
+
+
+def klein(name, x, y, w, text):
+    return textbox(s, name, x, y, w, 0.22, [(text, SANS, 9, False, True)])
+
+
+def plusminus(name, x, y, text):
+    return textbox(s, name, x, y, 3.25, 0.3, [(text, SANS, 12, False, False)], align=PP_ALIGN.LEFT)
+
+
+DC_Y, AC_Y = 1.62, 2.92  # Oberkante der Kästen
+dc = [bahn('Gleichstrom', DC_Y - 0.06, 'Gleichstrom', 'Edison'),
+      kasten(s, 'DC Kraftwerk', 2.6, DC_Y, 0.9, 0.42, 'Kraftwerk'),
+      pfeil(s, 'DC Leitung', 3.5, DC_Y + 0.21, 4.35),
+      klein('DC Spannung', 3.5, DC_Y - 0.22, 0.85, 'rund 110 V'),
+      kasten(s, 'DC Quartier', 4.35, DC_Y, 1.05, 0.42, 'ein Quartier')]
+dc_pm = [plusminus('DC Plus', 2.6, DC_Y + 0.52, '+ niedrige Spannung, gilt als sicher'),
+         plusminus('DC Minus', 5.85, DC_Y + 0.52, '– ein Kraftwerk pro Quartier, viel Kupfer {pearl}')]
+ac = [bahn('Wechselstrom', AC_Y - 0.06, 'Wechselstrom', 'Tesla und Westinghouse'),
+      kasten(s, 'AC Kraftwerk', 2.6, AC_Y, 0.9, 0.42, 'Kraftwerk'),
+      pfeil(s, 'AC Leitung 1', 3.5, AC_Y + 0.21, 3.75),
+      kasten(s, 'AC Trafo hoch', 3.75, AC_Y, 0.85, 0.42, 'Trafo hoch'),
+      pfeil(s, 'AC Leitung 2', 4.6, AC_Y + 0.21, 6.75, breite=2.25),
+      klein('AC Spannung', 4.6, AC_Y - 0.22, 2.15, 'Hochspannung · rund 40 km {jonnes}'),
+      kasten(s, 'AC Trafo tief', 6.75, AC_Y, 0.85, 0.42, 'Trafo tief'),
+      pfeil(s, 'AC Leitung 3', 7.6, AC_Y + 0.21, 7.85),
+      kasten(s, 'AC Stadt', 7.85, AC_Y, 1.05, 0.42, 'Stadt')]
+ac_pm = [plusminus('AC Plus', 2.6, AC_Y + 0.52, '+ wenig Verlust, grosse Kraftwerke {kaick}'),
+         plusminus('AC Minus', 5.85, AC_Y + 0.52, '– Hochspannung lebensgefährlich (1889) {essig}')]
+merksatz = textbox(s, 'Merksatz', 0.95, 4.2, 8.1, 0.4,
+                   [('Merksatz: 10-fache Spannung → 1/10 des Stroms → 1/100 des Verlusts (P = I² · R)',
+                     SANS, 13, True, False)])
+tl = Timeline().auto()
+for k, form in enumerate(dc):
+    tl.add('wipe_left', form.shape_id, at=k * 250, dur=500)
+for form in dc_pm:
+    tl.add('fade', form.shape_id, at=len(dc) * 250, dur=500)
+tl.click()
+for k, form in enumerate(ac):
+    tl.add('wipe_left', form.shape_id, at=k * 200, dur=500)
+for form in ac_pm:
+    tl.add('fade', form.shape_id, at=len(ac) * 200, dur=500)
+tl.click().add('fade', merksatz.shape_id, dur=500)
+set_timing(s, tl)
+
+
+# ---------- 5 und 6 Hauptteil: Verlauf (Zeitstrahl; Jahreszahlen stehen in den Rahmenfeldern) ----------
+def zeitstrahl(slide, title, spalten, notes, dy=0.25):
+    """Vier Stationen; dy schiebt den Zeitstrahl nach unten (Platz für ein Bild über einer Station)."""
     remove_ids(slide, (4403, 4386, 4394, 4391))  # Symbolbilder der Vorlage
     ids = [(4368, 4361, 4362, 4371), (4370, 4365, 4366, 4374), (4367, 4359, 4360, 4377), (4369, 4363, 4364, 4380)]
-    mapping = {4358: (title, 25)}
+    mapping = {4358: (title, TITEL_PT)}
     for (jahr, label, text, _), (j, l, t) in zip(ids, spalten):
         mapping.update({jahr: (j, 17), label: (l, 13), text: (t, 13)})
     fill(slide, mapping, notes)
     sh = shapes_by_id(slide)
     for jahr, label, text, rahmen in ids:
-        place(sh[rahmen], sh[rahmen].left / 914400, 2.0)
-        place(sh[jahr], sh[jahr].left / 914400, 2.135, anchor='ctr')
-        place(sh[label], sh[label].left / 914400, 2.92)
-        place(sh[text], sh[text].left / 914400, 3.36, h=1.2, anchor='t')
-    for pfeil in (4383, 4384, 4385):
-        sh[pfeil].top = Inches(2.34)
-    return [(j, l, t) for j, l, t, _ in ids]
+        place(sh[rahmen], sh[rahmen].left / 914400, 2.0 + dy)
+        place(sh[jahr], sh[jahr].left / 914400, 2.135 + dy, anchor='ctr')
+        place(sh[label], sh[label].left / 914400, 2.92 + dy)
+        place(sh[text], sh[text].left / 914400, 3.36 + dy, h=1.05, anchor='t')
+    for p_id in (4383, 4384, 4385):
+        sh[p_id].top = Inches(2.34 + dy)
+    return [[j, l, t] for j, l, t, _ in ids], sh[ids[-1][3]]
 
 
-spalten = zeitstrahl(S[I_V1], '1882–1890: Vom Mitarbeiter zum Rivalen', [
+spalten, rahmen_1890 = zeitstrahl(S[I_V1], ['1882–1890: Aus Edisons Mitarbeiter', 'wurde ein Rivale'], [
     ('1882', 'Pearl Street', 'Edisons Gleichstrom-Kraftwerk in New York: 85 Kunden, 400 Lampen {pearl}'),
     ('1884', 'Tesla bei Edison', 'sechs Monate in Edisons Firma, dann trennen sie sich {kaick}'),
-    ('1888', 'Teslas Patente', 'Westinghouse kauft im Juli Teslas Wechselstrompatente {kaick}'),
-    ('1890', 'Elektrischer Stuhl', 'Edisons Lager will zeigen: Wechselstrom tötet {hughes58,essig}'),
+    ('1888', 'Teslas Patente', 'Westinghouse kauft Teslas Patente; Brown startet die Kampagne {kaick,hughes58}'),
+    ('1890', 'Elektrischer Stuhl', 'erste Hinrichtung in Auburn: «Wechselstrom tötet» {essig,hughes58}'),
 ], K('verlauf1'))
-staggered(S[I_V1], spalten, step=350)
-zeitstrahl(S[I_V2], '1891–1896: Teslas System setzt sich durch', [
+mitte = (rahmen_1890.left + rahmen_1890.width / 2) / 914400
+STUHL_H = 0.98
+stuhl = bild(S[I_V1], 'Bild Stuhl', 'elektrischer_stuhl_1890.jpg', mitte - STUHL_H * 515 / 720 / 2, 2.25 - STUHL_H - 0.06,
+             h=STUHL_H)
+nachweis(S[I_V1], 'Bildnachweis', 'Bild 1890: Granger/Cordon Press {natgeo}', 5.3, 4.72, 3.75, PP_ALIGN.RIGHT)
+spalten[-1].append(stuhl.shape_id)
+staggered(S[I_V1], spalten, kind='wipe_left', step=350, dur=500)
+spalten, _ = zeitstrahl(S[I_V2], ['1891–1896: Teslas Wechselstrom', 'setzte sich durch'], [
     ('1891', 'Lizenzverzicht', 'Westinghouse in Finanznot; Tesla verzichtet auf seine Gebühren {carlson}'),
     ('1892', 'General Electric', 'Edisons Firma geht in GE auf; auch GE setzt auf Wechselstrom {jonnes}'),
     ('1893', 'Chicago', 'Teslas System versorgt die Weltausstellung {kaick}'),
     ('1896', 'Niagara–Buffalo', 'Teslas System bringt Strom über rund 40 km {kaick,jonnes}'),
 ], K('verlauf2'))
+staggered(S[I_V2], spalten, kind='wipe_left', step=350, dur=500)
 
 
-# ---------- 10 Warum Teslas System gewann, 11 USA und Europa (drei Spalten) ----------
+# ---------- 7 Hauptteil: Gründe (drei Spalten) ----------
 def drei_spalten(slide, title, spalten, notes, zeichen=('1', '2', '3'), groesse=24, text_size=14):
     """Drei Spalten mit Zeichen (Ziffern oder Kürzel) in den Rahmenfeldern."""
     remove_ids(slide, (2394, 2399, 2400))  # Symbolbilder der Vorlage
@@ -557,132 +596,121 @@ def drei_spalten(slide, title, spalten, notes, zeichen=('1', '2', '3'), groesse=
     cols = []
     for k, (x, titel, text) in enumerate(((1.81, 2382, 2379), (4.59, 2383, 2380), (7.38, 2384, 2381))):
         cols.append((slot(slide, f'Zeichen {zeichen[k]}', x, 2.0, zeichen[k], groesse).shape_id, titel, text))
-    staggered(slide, cols, step=450)
+    staggered(slide, cols, kind='fade', step=450, dur=400)
 
 
-drei_spalten(S[I_WARUM], 'Warum Teslas System gewann', [
-    ('Kosten', 'Hohe Spannung, wenig Verlust: wenige grosse Kraftwerke statt eines pro Quartier {jonnes}'),
-    ('Kapital', 'Westinghouse bringt Teslas System auf den Markt; 1892 geht Edisons Firma in GE auf {kaick,jonnes}'),
-    ('Kampagne verpufft', 'Westinghouse ignoriert die Kampagne, bestreitet sie und entkräftet sie mit Technik {cole}'),
+drei_spalten(S[I_WARUM], (['Kosten und Kapital entschieden –', 'die Kampagne verpuffte'], TITEL_PT), [
+    ('Kosten', 'Hohe Spannung, wenig Verlust: wenige grosse Kraftwerke {jonnes}'),
+    ('Kapital', 'Gilded Age: Westinghouse und Morgan investieren; 1892 entsteht GE {kaick,jonnes}'),
+    ('Kampagne', 'Ignoriert, bestritten, mit besserer Technik widerlegt {cole}'),
 ], K('warum'))
-drei_spalten(F_EUROPA, 'USA und Europa', [
-    ('Gilded Age', 'Kaum Regeln, Bankiers wie Morgan, Patentprozesse vor Gericht {jonnes}'),
-    ('Pioniere in Europa', 'Transformator: Gaulard und Gibbs; Drehfeld: Ferraris; 1891 Lauffen–Frankfurt (MFO) '
-                           '{jonnes,carlson,steig}'),
-    ('Zwei Normen', 'USA 120 V / 60 Hz, Schweiz 230 V / 50 Hz {iec}'),
-], K('europa'), zeichen=('USA', 'EU', 'Hz'), groesse=18, text_size=13)
 
-# ---------- 12 Grafik Weltindustrie ----------
-s = S[I_CHART]
-remove_ids(s, (4458, 4459, 4460, 4461, 4462, 4463))  # Legende der Vorlage; die Grafik beschriftet die Linien direkt
-fill(s, {4456: 'Die USA überholen Grossbritannien',
-         4457: ('Anteil an der Weltindustrieproduktion in %. Linien verbinden Stichjahre (Schätzwerte). '
-                'Eigene Darstellung nach {bairoch}.', 11)}, K('grafik'))
+# ---------- 8 Hauptteil: Blick nach Europa (Länge der Übertragung als Balken) ----------
+s = F_EUROPA
+fill(s, {2340: (['Wechselstrom war keine rein', 'amerikanische Erfindung'], TITEL_PT),
+         2342: (['Transformator: Gaulard und Gibbs; Westinghouse kauft die US-Rechte {jonnes}.',
+                 'Drehfeld: Galileo Ferraris in Turin, zur selben Zeit wie Tesla {carlson}.'], 13)}, K('europa'))
+remove_ids(s, (2341,))
 sh = shapes_by_id(s)
-pic = sh[4464]
-s.part.related_part(pic._element.blipFill.find(A + 'blip').get(R_EMBED))._blob = \
-    (ROOT / 'assets' / 'chart_weltindustrie_folie.png').read_bytes()
-place(pic, 1.2, 1.36, 7.6, 3.0)
-place(sh[4457], 0.79, 4.4, 8.43, 0.36)
-set_timing(s, Timeline().auto().add('wipe_left', 4464, dur=2000).add('fade', 4457, at=1800, dur=600))
+place(sh[2342], 1.0, 3.88, 8.0, 0.7, anchor='t')
+space_after(sh[2342].text_frame, 4)
+X0, PRO_KM = 3.6, 4.4 / 175  # Balken beginnen bei X0; 175 km = 4,4 Zoll
+reihen = []
+for k, (jahr_ort, art, km, wert) in enumerate((
+        ('1882 · Pearl Street', 'Gleichstrom, Edison', None, 'ein Quartier {pearl}'),
+        ('1891 · Lauffen–Frankfurt', 'Drehstrom, Oerlikon und AEG', 175, '175 km {steig}'),
+        ('1896 · Niagara–Buffalo', 'Wechselstrom, Westinghouse', 40, '40 km {jonnes}'))):
+    y = 1.55 + k * 0.7
+    marke = textbox(s, f'Ort {k + 1}', 0.95, y, 2.55, 0.55,
+                    [(jahr_ort, SERIF, 12, True, False), (art, SANS, 10, False, True)], align=PP_ALIGN.LEFT)
+    breite = km * PRO_KM if km else 0.06
+    balken = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(X0), Inches(y + 0.1), Inches(breite), Inches(0.32))
+    rename(balken, f'Balken {k + 1}')
+    balken.shadow.inherit = False
+    balken.fill.solid()
+    balken.fill.fore_color.rgb = NAVY
+    balken.line.fill.background()
+    zahl = textbox(s, f'Wert {k + 1}', X0 + breite + 0.08, y + 0.1, 1.6, 0.32, [(wert, SANS, 12, True, False)],
+                   align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.MIDDLE)
+    reihen.append([marke.shape_id, balken.shape_id, zahl.shape_id])
+textbox(s, 'Achse', X0, 3.55, 4.4, 0.22, [('Länge der Leitung', SANS, 9, False, True)], align=PP_ALIGN.LEFT)
+tl = Timeline().auto()
+for k, (marke, balken, zahl) in enumerate(reihen):
+    tl.add('fade', marke, at=k * 500, dur=400).add('wipe_left', balken, at=k * 500, dur=600)
+    tl.add('fade', zahl, at=k * 500 + 400, dur=400)
+tl.click().add('fade', 2342, dur=500)
+set_timing(s, tl)
 
-# ---------- 13 Bildquelle: Karikatur von Currier & Ives ----------
-s = F_PRESSE
-remove_ids(s, (2342,))
-fill(s, {2340: 'Vor Tesla: Edison gegen Brush',
-         2341: (['1880, Jahre vor Tesla: Edison (links) gegen Charles Brush, den Erfinder der Bogenlampe {natgeo}.',
-                 '1892 landen beide Firmen in General Electric {ech}.',
-                 'Erzählt wird ein Duell, heute Edison gegen Tesla. Entschieden haben Firmen und Kapital.'],
-                15)}, K('karikatur'))
-sh = shapes_by_id(s)
-place(sh[2341], 5.45, 1.95, 3.55, 2.6, anchor='t')
-space_after(sh[2341].text_frame, 12)
-karikatur = bild(s, 'Bild Karikatur', 'karikatur_edison_brush.jpg', 1.0, 1.72, w=4.1)
-nachweis(s, 'Bildnachweis', 'Bild: Currier & Ives, «The Electric Light», 1880 {met} · MPI/Getty Images {natgeo}',
-         1.0, 4.81, 4.1)
-set_timing(s, Timeline().auto().add('fade', karikatur.shape_id, dur=700).add('float', 2341, at=500, dur=700, para=0)
-           .click().add('float', 2341, dur=700, para=1).click().add('float', 2341, dur=700, para=2))
-
-# ---------- 14 Mythen (drei Tabellen: Mythos / Befund) ----------
+# ---------- 9 Belege: Mythen, links die Karikatur von 1880 ----------
 s = S[I_MYTHEN]
-fill(s, {4469: 'Drei Mythen – und was die Quellen sagen'}, K('mythen'))
+fill(s, {4469: ('Mythen machen den Stromkrieg zum Duell', TITEL_PT)}, K('mythen'))
 sh = shapes_by_id(s)
+place(sh[4469], 0.8, sh[4469].top / 914400, 8.4)  # Titelfeld der Vorlage ist schmaler als auf den anderen Folien
+karikatur = bild(s, 'Bild Karikatur', 'karikatur_edison_brush.jpg', 0.95, 1.5, w=3.0)
+legende = textbox(s, 'Legende', 0.95, 3.82, 3.0, 0.5,
+                  [('1880: Edison (links) gegen Brush. 1892 landen beide Firmen in General Electric {ech}.',
+                    SANS, 11, False, False)], align=PP_ALIGN.LEFT)
+nachweis(s, 'Bildnachweis', 'Bild: Currier & Ives, 1880 {met} · MPI/Getty Images {natgeo}', 0.95, 4.36, 3.0)
 for sid, y, rows in (
-    (4470, 1.45, [['Mythos: Edisons «Experimente mit Hunden, Pferden und sogar einem Elefanten» {abb}'],
-                  ['Befund: Die Tiere tötete Harold P. Brown; Topsy starb erst 1903, ohne Edison {hughes58,topsy}']]),
+    (4470, 1.45, [['Mythos: Edison tötete einen Elefanten {abb}'],
+                  ['Befund: Tierversuche machte Brown; Topsy starb 1903, ohne Edison {hughes58,topsy}']]),
     (4471, 2.6, [['Mythos: Edison prellte Tesla um 50’000 Dollar'],
-                 ['Befund: Teslas eigener Bericht (1919) nennt «den Manager», nicht Edison {tesla19}']]),
-    (4472, 3.75, [['Mythos: Tesla erfand den Wechselstrom allein'],
-                  ['Befund: Den Transformator gab es schon in Europa; das Drehfeld fand Ferraris gleichzeitig {jonnes,carlson}']]),
+                 ['Befund: Tesla selbst nennt 1919 «den Manager», nicht Edison {tesla19}']]),
+    (4472, 3.7, [['Mythos: Tesla erfand den Wechselstrom allein'],
+                 ['Befund: Transformator aus Europa, Drehfeld zeitgleich bei Ferraris {jonnes,carlson}']]),
 ):
-    fill_table(sh[sid].table, rows, size=[12, 13])
-    for row in sh[sid].table.rows:
-        row.height = Inches(0.42)
-    sh[sid].top, sh[sid].height = Inches(y), Inches(0.84)
-set_timing(s, Timeline().auto().add('fade', 4470, dur=600).add('fade', 4471, at=500, dur=600).add('fade', 4472, at=1000, dur=600))
+    tbl = sh[sid].table
+    fill_table(tbl, rows, size=[11, 11])
+    for col in tbl.columns:
+        col.width = Inches(4.85 / len(tbl.columns))
+    for row, hoehe in zip(tbl.rows, (0.32, 0.5)):  # Mythos einzeilig, Befund bis zu zwei Zeilen
+        row.height = Inches(hoehe)
+    sh[sid].left, sh[sid].top, sh[sid].width, sh[sid].height = Inches(4.2), Inches(y), Inches(4.85), Inches(0.82)
+set_timing(s, Timeline().auto().add('fade', karikatur.shape_id, dur=500).add('fade', legende.shape_id, at=300, dur=500)
+           .click().add('fade', 4470, dur=500).click().add('fade', 4471, dur=500).click().add('fade', 4472, dur=500))
 
-# ---------- 15 Und heute? ----------
+# ---------- 10 Auswirkungen: Und heute? ----------
 s = S[I_HEUTE]
 remove_ids(s, (2450, 2455, 2458, 2467))
 fill(s, {
-    2429: 'Und heute?',
-    2434: ('Teslas Wechselstrom', 14), 2430: ('aus jeder Steckdose: Schweiz 230 V, USA 120 V {iec}', 13),
+    2429: (['Wechselstrom prägt die Steckdose,', 'Gleichstrom kehrt zurück'], TITEL_PT),
+    2434: ('Steckdose', 14), 2430: ('USA 120 V / 60 Hz, Schweiz 230 V / 50 Hz {iec}', 13),
     2436: ('Gleichstrom zurück', 14), 2431: ('Akkus, E-Autos, HGÜ-Leitungen; SuedLink ab 2028 {gotland,bnetza}', 13),
     2435: ('Tesla als Name', 14), 2432: ('Einheit seit 1960, Autohersteller, Ladestecker-Norm {kaick,nacs}', 13),
     2437: ('Edison bis 2007', 14), 2433: ('Con Edison schaltet in Manhattan den letzten Gleichstrom ab {lee}', 13),
 }, K('heute'))
-vier_felder(s, [('AC', 18), ('DC', 18), ('T', 22), ('NY', 18)])
+staggered(s, vier_felder(s, [('AC', 18), ('DC', 18), ('T', 22), ('NY', 18)]), kind='fade', step=400, dur=400)
 
-# ---------- 16 Fazit: beide Teile der Leitfrage ----------
-s = S[I_FAZIT]
-zweispalter(s, 'Fazit: Edison gegen Tesla', 'Warum Teslas System?',
-            ['Es war billiger: weite Strecken, wenige grosse Kraftwerke.',
-             'Edisons Sorge war echt; entschieden haben Kosten und Kapital.'],
-            'Was zeigt das über die USA?',
-            ['Billiger Strom und Grosskonzerne trugen den Aufstieg zur Industriemacht.',
-             'Standards bleiben lange: Pfadabhängigkeit {david92}.'],
-            K('fazit'), l_size=16, r_size=16, label_size=14)
-set_timing(s, Timeline().auto().add('float', 2342, dur=800).add('float', 2341, at=700, dur=800))
+# ---------- 11 Fazit und Diskussion (Fassung mit Diskussion: drei Fragen, sonst eine) ----------
+FAZIT_FOLIE = s = S[I_FAZIT]
+FAZIT = ['1  Wechselstrom war über weite Strecken billiger.',
+         '2  Edisons Sorge war echt, aber Kosten und Kapital entschieden.',
+         '3  Billiger Strom und Grosskonzerne trugen den Aufstieg der USA.']
+FRAGEN_MIT = ['1  Angst als Werbung: Wo wird heute mit Angst geworben?',
+              '2  Tesla als Kultfigur: Woher kommt das Bild vom verkannten Genie?',
+              '3  Standardkriege heute: Gewinnt die bessere Technik oder die stärkere Firma?']
+FRAGEN_OHNE = ['Welcher Standardkrieg läuft heute – und entscheidet wieder das Geld?',
+               'Zum Beispiel: Ladestecker für E-Autos {nacs}']
+zweispalter(s, (['Gewonnen hat das billigere System', 'mit dem stärkeren Geldgeber'], TITEL_PT), 'Fazit', FAZIT,
+            'Zur Diskussion', FRAGEN_MIT, K('fazit'), l_size=15, r_size=14, label_size=14)
+danke = textbox(s, 'Danke', 1.25, 4.55, 7.5, 0.3, [('Danke – Fragen?', SERIF, 13, False, True)])
 
-# ---------- Diskussionsblock (nur Fassung «mit Diskussion»): drei Fragen ans Plenum ----------
-s = S[I_KAPITEL]
-fill(s, {1874: '?', 1873: 'Diskussion', 1875: 'Drei Fragen ans Plenum'}, K('diskussion'))
-set_timing(s, Timeline().auto().add('grow_turn', 1874, dur=800).add('fade', 1873, at=600, dur=600)
-           .add('float', 1875, at=1000, dur=600))
-qa_slide(S[I_G1], 'Frage 1: Angst als Werbung', 'Frage',
-         ['Harold P. Brown tötete öffentlich Tiere, um Wechselstrom gefährlich wirken zu lassen. Wo gibt es heute '
-          'Werbung oder Kampagnen, die mit Angst arbeiten?'],
-         'Mögliche Antworten',
-         ['Beispiele: Werbung, die ein Konkurrenzprodukt schlechtmacht; Angstkampagnen im Wahlkampf.',
-          'Angst wirkt kurzfristig, setzt sich aber selten gegen klaren Nutzen und tiefere Kosten durch.',
-          'So auch im Stromkrieg: Westinghouse entkräftete die Vorwürfe mit besserer Technik {cole}.'],
-         K('frage1'))
-qa_slide(S[I_G2], 'Frage 2: Tesla als Kultfigur', 'Frage',
-         ['Lange galt Edison als der grosse Erfinder. Heute gilt Tesla oft als verkanntes Genie. Woher kommt '
-          'dieses Bild?'],
-         'Mögliche Antworten',
-         ['Die Geschichte vom armen Genie gegen den reichen Unternehmer bleibt hängen.',
-          'Filme, Internet und der Autohersteller Tesla machen den Namen bekannt {kaick}.',
-          'Die Quellen zeigen ein nüchterneres Bild, etwa bei den 50’000 Dollar {tesla19}. Lehre: Primärquellen prüfen.'],
-         K('frage2'))
-qa_slide(S[I_G3], 'Frage 3: Standardkriege heute', 'Frage',
-         ['Welche Standardkriege kennt ihr heute (Ladestecker, Streaming, Betriebssysteme)? Wer gewinnt meistens: '
-          'die bessere Technik oder die stärkere Firma?'],
-         'Mögliche Antworten',
-         ['Beispiele: VHS gegen Betamax, Blu-ray gegen HD DVD, Ladestecker für E-Autos {nacs}.',
-          'Oft gewinnt, wer mehr Partner, tiefere Kosten und mehr Kapital hat.',
-          'Ein gesetzter Standard bleibt lange: Pfadabhängigkeit {david92}. Beim Stromkrieg sprachen Technik und '
-          'Kosten für den Wechselstrom.'],
-         K('frage3'))
 
-# ---------- Danke ----------
-s = S[I_DANKE]
-fill(s, {4515: 'Danke!', 4516: ['Fragen?', 'Simon Bruder · Modul «Weltmacht USA» (FHNW)', 'Dozent: Stephan Schwarz · 10.12.2026']},
-     K('danke'))
-remove_ids(s, (4845, 4848, 4851, 4854, 4855, 4860))  # Social-Media-Symbole der Vorlage
-set_timing(s, Timeline().auto().add('zoom', 4515, dur=800).add('float', 4516, at=600, dur=700))
+def fazit_fragen(fragen, notizen):
+    """Setzt die rechte Spalte, die Zeitleiste und die Notizen der Fazitfolie."""
+    set_paras(shapes_by_id(FAZIT_FOLIE)[2341].text_frame, fragen, 14)
+    tl = Timeline().auto()
+    for k in range(len(FAZIT)):
+        tl.add('fade', 2342, at=k * 500, dur=500, para=k)
+    tl.click()
+    for k in range(len(fragen)):
+        tl.add('fade', 2341, at=k * 300, dur=500, para=k)
+    tl.add('fade', danke.shape_id, at=len(fragen) * 300, dur=500)
+    set_timing(FAZIT_FOLIE, tl)
+    FAZIT_FOLIE.notes_slide.notes_text_frame.text = notizen
 
-# ---------- Quellen: vollständige Liste, Nummern wie im Handout; danach der Bildnachweis ----------
+
+# ---------- Anhang: Quellen (Nummern wie im Handout) und Bildnachweis ----------
 eintraege = [f'[{nr}] {text}' for nr, text in Z.eintraege()]
 QUELLENFOLIEN = (S[I_Q1], S[I_Q2], S[I_Q3], F_Q4)
 PRO_FOLIE = -(-len(eintraege) // len(QUELLENFOLIEN))  # 26 Quellen: 7 pro Folie
@@ -700,40 +728,47 @@ def spalten_teilen(teil):
 for k, s in enumerate(QUELLENFOLIEN):
     teil = eintraege[PRO_FOLIE * k:PRO_FOLIE * (k + 1)]
     links = spalten_teilen(teil)
-    fill(s, {2340: f'Quellen ({k + 1}/{len(QUELLENFOLIEN)})'},
+    fill(s, {2340: (f'Alle {len(eintraege)} Belege im IEEE-Format ({k + 1}/{len(QUELLENFOLIEN)})', TITEL_PT)},
          'Anhang – nur bei Nachfragen zeigen. Vollständige Liste im IEEE-Format; die Nummern sind dieselben wie im Handout.')
     sh = shapes_by_id(s)
     for sid, x, zeilen in ((2342, 1.25, teil[:links]), (2341, 5.28, teil[links:])):
         set_paras(sh[sid].text_frame, zeilen or [''], 9.5 if PRO_FOLIE <= 6 else 9, rich=True)
         place(sh[sid], x, 1.6, 3.47, 3.3, anchor='t')
         space_after(sh[sid].text_frame, 5)
-    textbox(s, 'Hinweis', 1.25, 1.24, 7.5, 0.3, [('IEEE-Format · Nummern wie im Handout', SANS, 11, False, True)])
+    textbox(s, 'Hinweis', 1.25, 1.24, 7.5, 0.3, [('Nummern wie im Handout', SANS, 11, False, True)])
 s = F_BILD
-PORTRAET_NACHWEIS = []
-if portraet('edison') or portraet('tesla'):  # Fotos nur mit Nachweis (Fotograf, Jahr, Lizenz, Fundort)
+PORTRAETS_TEXT = ''
+if portraet('edison') or portraet('tesla'):  # Fotos nur mit Nachweis (Fotograf, Jahr, Fundort)
     nachweis_datei = PORTRAETS / 'nachweis.json'
     assert nachweis_datei.exists(), 'Porträts ohne assets/portraets/nachweis.json: Bildnachweis ergänzen.'
-    PORTRAET_NACHWEIS = ['Porträts: ' + '; '.join(json.loads(nachweis_datei.read_text(encoding='utf-8')).values()) + '.']
-fill(s, {2340: 'Bildnachweis'}, 'Anhang – nur bei Nachfragen zeigen.')
+    PORTRAETS_TEXT = ' Porträts: ' + '; '.join(json.loads(nachweis_datei.read_text(encoding='utf-8')).values()) + '.'
+fill(s, {2340: ('Bildnachweis: Herkunft aller Bilder', TITEL_PT)}, 'Anhang – nur bei Nachfragen zeigen.')
 sh = shapes_by_id(s)
 for sid, x, zeilen in (
-    (2342, 1.25, ['Frontfolie: William Allen Rogers, Stich für «Harper’s Weekly», 1889; De Agostini/Getty Images, '
-                  'aus {natgeo}. Abdunkeln und Aufleuchten im Video: eigene Bearbeitung.',
-                  'Auburn 1890: kolorierte Illustration; Granger/Cordon Press, aus {natgeo}.']),
-    (2341, 5.28, ['Karikatur: Currier & Ives, «The Electric Light», Lithografie, 1880 {met}; MPI/Getty Images, aus {natgeo}.',
-                  'Grafik zur Weltindustrie: eigene Darstellung nach {bairoch}.'] + PORTRAET_NACHWEIS),
+    (2342, 1.25, ['Folie 1: William Allen Rogers, Stich für «Harper’s Weekly», 1889; De Agostini/Getty Images, aus '
+                  '{natgeo}. Abdunkeln und Aufleuchten im Video: eigene Bearbeitung.',
+                  'Folie 2:' + PORTRAETS_TEXT + ' Schriftzug der Westinghouse Electric Company, Ende 19. Jahrhundert.',
+                  'Folie 3: Grafik zur Weltindustrie, eigene Darstellung nach {bairoch}.']),
+    (2341, 5.28, ['Folie 5: Auburn 1890, kolorierte Illustration; Granger/Cordon Press, aus {natgeo}.',
+                  'Folie 9: Currier & Ives, «The Electric Light», Lithografie, 1880 {met}; MPI/Getty Images, aus {natgeo}.']),
 ):
-    set_paras(sh[sid].text_frame, zeilen, 12, rich=True)
+    set_paras(sh[sid].text_frame, zeilen, 11, rich=True)
     place(sh[sid], x, 1.64, 3.47, 3.2, anchor='t')
-    space_after(sh[sid].text_frame, 10)
-textbox(s, 'Hinweis', 1.25, 1.24, 7.5, 0.3, [('Bilder nur für den Unterricht; die Rechte liegen bei den Agenturen', SANS, 11, False, True)])
+    space_after(sh[sid].text_frame, 8)
+textbox(s, 'Hinweis', 1.25, 1.24, 7.5, 0.3,
+        [('Bilder nur für den Unterricht; die Rechte liegen bei Agenturen, Archiven und Westinghouse', SANS, 11, False, True)])
 
-# ---------- Übergänge ----------
-for i, slide in enumerate(S):
-    if i not in (I_TITEL, I_V2):
-        set_transition(slide, 'fade')
-set_transition(S[I_TITEL], 'morph', 1200)  # Frontfolie → Titel
-set_transition(S[I_V2], 'morph', 1000)     # Zeitstrahl Teil 1 → Teil 2
+# ---------- Übergänge: Verblassen bei Themenwechseln, Schieben bei Abfolgen (0,4–0,6 s) ----------
+# Schieben «l»: der Inhalt wandert nach links = tiefer ins Detail; «r»: nach rechts = zurück zur Übersicht.
+set_transition(S[I_INTRO], None)
+for folie, art, dauer, richtung in (
+        (S[I_FIRMEN], 'fade', 500, None), (S[I_CHART], 'fade', 500, None), (S[I_SPANNUNG], 'fade', 500, None),
+        (S[I_V1], 'push', 600, 'l'), (S[I_V2], 'push', 600, 'l'), (S[I_WARUM], 'push', 600, 'r'),
+        (F_EUROPA, 'fade', 500, None), (S[I_MYTHEN], 'fade', 500, None), (S[I_HEUTE], 'fade', 500, None),
+        (FAZIT_FOLIE, 'push', 600, 'r')):
+    set_transition(folie, art, dauer, richtung)
+for folie in (*QUELLENFOLIEN, F_BILD):
+    set_transition(folie, 'fade', 400)
 
 # ---------- Aufräumen ----------
 for slide in S:  # Die Vorlage nennt an einzelnen Stellen die ältere Schrift «Source Sans Pro».
@@ -743,14 +778,12 @@ for slide in S:  # Die Vorlage nennt an einzelnen Stellen die ältere Schrift «
 prs.core_properties.title = 'Der Stromkrieg – Edison vs. Tesla und die Rolle von George Westinghouse'
 prs.core_properties.author = 'Simon Bruder'
 
-HAUPTTEIL = [S[I_INTRO], S[I_TITEL], S[I_AUBURN], S[I_LEITFRAGE], S[I_FIRMEN], S[I_SPANNUNG], F_ARGUMENTE,
-             S[I_V1], S[I_V2], S[I_WARUM], F_EUROPA, S[I_CHART], F_PRESSE, S[I_MYTHEN], S[I_HEUTE], S[I_FAZIT]]
-DISKUSSION = [S[i] for i in (I_KAPITEL, I_G1, I_G2, I_G3)]
-SCHLUSS = [S[I_DANKE], *QUELLENFOLIEN, F_BILD]
-ordne(prs, HAUPTTEIL + DISKUSSION + SCHLUSS)
+FOLIEN = [S[I_INTRO], S[I_FIRMEN], S[I_CHART], S[I_SPANNUNG], S[I_V1], S[I_V2], S[I_WARUM], F_EUROPA,
+          S[I_MYTHEN], S[I_HEUTE], FAZIT_FOLIE, *QUELLENFOLIEN, F_BILD]
+ordne(prs, FOLIEN)
+fazit_fragen(FRAGEN_MIT, '\n\n'.join(K(k) for k in ('fazit', 'frage1', 'frage2', 'frage3')))
 prs.save(OUT_MIT)
 print('OK', OUT_MIT, len(prs.slides), 'Folien')
-prs = Presentation(OUT_MIT)
-drop_slides(prs, range(len(HAUPTTEIL), len(HAUPTTEIL) + len(DISKUSSION)))
+fazit_fragen(FRAGEN_OHNE, K('fazit'))
 prs.save(OUT_OHNE)
 print('OK', OUT_OHNE, len(prs.slides), 'Folien')

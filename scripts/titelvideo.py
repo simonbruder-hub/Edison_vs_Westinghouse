@@ -1,10 +1,12 @@
-"""Kurzes, stummes Video für die Frontfolie: In New York gehen die Lampen an.
+"""Kurzes, stummes Video für die Titelfolie (bildfüllend, 16:9): In New York gehen die Lampen an.
 
-Grundlage ist der Stich von William Allen Rogers für «Harper's Weekly» (1889). Das Video beginnt und endet mit dem
-unveränderten Bild; dazwischen wird es abgedunkelt, dann zünden die Lampen nacheinander (eigene Bearbeitung).
+Grundlage ist der Stich von William Allen Rogers für «Harper's Weekly» (1889). Das Video beginnt mit dem
+unveränderten Bild; dann fährt die Kamera langsam heran, das Bild wird abgedunkelt, die Lampen zünden nacheinander,
+und am Ende leuchtet die Stadt wieder (eigene Bearbeitung).
 
 Eingabe:  latex/handout/bilder/new_york_nacht_1889.jpg
-Ausgabe:  assets/titelvideo.mp4 (H.264, 1280 × 664, 25 Bilder/s, ohne Ton) und assets/titelvideo_poster.jpg
+Ausgabe:  assets/titelvideo.mp4 (H.264, 1280 × 720, 25 Bilder/s, ohne Ton), assets/titelvideo_poster.jpg (erstes Bild)
+          und assets/titelvideo_ende.jpg (letztes Bild; für den Morph auf Folie 2 und das Fazit)
 Aufruf:   python3 scripts/titelvideo.py     (braucht numpy, Pillow und ffmpeg)
 """
 import shutil
@@ -19,7 +21,10 @@ ROOT = Path(__file__).resolve().parent.parent
 BILD = ROOT / 'latex' / 'handout' / 'bilder' / 'new_york_nacht_1889.jpg'
 VIDEO = ROOT / 'assets' / 'titelvideo.mp4'
 POSTER = ROOT / 'assets' / 'titelvideo_poster.jpg'
-W, H, FPS = 1280, 664, 25
+ENDE = ROOT / 'assets' / 'titelvideo_ende.jpg'
+W, H, FPS = 1280, 720, 25
+ZOOM, ZOOM_MITTE = 1.06, (0.56, 0.45)  # langsame Kamerafahrt bis 106 %, Ziel leicht rechts der Mitte
+LAMPEN_OBEN = 31  # oberer Rand des Zuschnitts, in dem die Lampen gemessen wurden (Bildhöhe 664)
 
 # Ablauf in Sekunden
 T_HALTEN, T_DUNKEL, T_NACHT, T_HELL, T_ENDE = 1.0, 2.4, 3.2, 8.6, 11.0
@@ -36,10 +41,20 @@ LAMPEN = [
 
 
 def zuschnitt():
+    """Bild auf 1280 Pixel Breite, dann auf 16:9 zugeschnitten; gibt auch den oberen Rand des Zuschnitts zurück."""
     src = Image.open(BILD).convert('RGB')
     im = src.resize((W, round(src.height * W / src.width)), Image.LANCZOS)
     oben = round((im.height - H) * 0.33)
-    return im.crop((0, oben, W, oben + H))
+    return im.crop((0, oben, W, oben + H)), oben
+
+
+def kamera(bild, t):
+    """Langsame Fahrt heran: Ausschnitt um ZOOM_MITTE, weich von 100 % auf ZOOM."""
+    s = 1 + (ZOOM - 1) * float(weich(t / T_ENDE))
+    bw, bh = W / s, H / s
+    x0 = min(max(W * ZOOM_MITTE[0] - bw / 2, 0), W - bw)
+    y0 = min(max(H * ZOOM_MITTE[1] - bh / 2, 0), H - bh)
+    return bild.resize((W, H), Image.BICUBIC, box=(x0, y0, x0 + bw, y0 + bh))
 
 
 def weich(x):
@@ -58,14 +73,15 @@ def zuenden(tau):
 
 
 def main():
-    bild = zuschnitt()
+    bild, oben = zuschnitt()
     POSTER.parent.mkdir(exist_ok=True)
     bild.save(POSTER, quality=93)
+    versatz = LAMPEN_OBEN - oben
     a = np.asarray(bild).astype(np.float32) / 255
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
     scheine = []
     for x, y, r, _ in LAMPEN:
-        dy = yy - y
+        dy = yy - (y + versatz)
         ry = np.where(dy > 0, r * 2.2, r)          # nach unten weiter: Spiegelung auf der nassen Strasse
         scheine.append(np.exp(-(((xx - x) / r) ** 2 + (dy / ry) ** 2) / 2).astype(np.float32))
 
@@ -85,13 +101,16 @@ def main():
                 hell += zuenden(t - t0) * schein
             hell = np.clip(hell, 0, 1)[..., None]
             frame = a * hell * (1 - (1 - hell) * (1 - NACHTFARBE))
-        Image.fromarray((np.clip(frame, 0, 1) * 255 + 0.5).astype(np.uint8)).save(tmp / f'f_{k:04d}.png', compress_level=1)
+        bild_k = kamera(Image.fromarray((np.clip(frame, 0, 1) * 255 + 0.5).astype(np.uint8)), t)
+        bild_k.save(tmp / f'f_{k:04d}.png', compress_level=1)
+        if k == n:
+            bild_k.save(ENDE, quality=93)
 
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(FPS), '-i', str(tmp / 'f_%04d.png'),
                     '-c:v', 'libx264', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-crf', '19', '-preset', 'slow',
                     '-movflags', '+faststart', '-an', str(VIDEO)], check=True)
     shutil.rmtree(tmp)
-    print('OK', VIDEO, f'{VIDEO.stat().st_size / 1e6:.1f} MB,', n + 1, 'Bilder;', POSTER)
+    print('OK', VIDEO, f'{VIDEO.stat().st_size / 1e6:.1f} MB,', n + 1, 'Bilder;', POSTER, ENDE)
 
 
 if __name__ == '__main__':

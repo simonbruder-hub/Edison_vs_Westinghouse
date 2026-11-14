@@ -6,72 +6,76 @@ Verwendet von praesentation_vorlage.py (Sprechernotizen) und karteikarten.py (Dr
 
 # Jede Karte: Folie, Zeitfenster, Stichpunkte, Überleitung (weiter). «Klick:» markiert, wann du klickst.
 KARTEN = {
-    'einstieg': dict(folie='Einstieg: Hook und These', zeit='0:00–0:50', punkte=[
-        'Warten, bis es ruhig ist. Klick: Video läuft (11 s, ohne Ton)',
+    'titel': dict(folie='Titelbild', zeit='0:00–0:25', punkte=[
+        'Die Folie erscheint aus Schwarz. Warten, bis es ruhig ist',
         '«Wer kennt Nikola Tesla? Hand hoch.» – «Und wer kennt George Westinghouse?»',
-        'Klick: These erscheint. Leitfrage vorlesen: Warum setzte sich Teslas Wechselstrom durch – und was zeigt '
-        'das über den Aufstieg der USA?',
+        'Klick: Video (11 s, ohne Ton): Die Stadt wird dunkel, die Lichter gehen an, dann erscheint der Titel',
+        '«New York 1889: Elektrisches Licht erobert die Stadt. Aber mit welchem Strom?»',
+    ], weiter='Klick: «Darum geht es heute.»'),
+    'these': dict(folie='Kernthese und Leitfrage', zeit='0:25–0:55', punkte=[
+        'Morph: Das Bild schrumpft, die These erscheint',
+        'Leitfrage vorlesen: Warum setzte sich Teslas Wechselstrom durch – und was zeigt das über den Aufstieg der USA?',
         'These in eigenen Worten: nicht der berühmtere Erfinder, sondern das billigere System mit dem stärkeren '
         'Geldgeber',
-    ], weiter='«Wer stand hinter den beiden?»'),
-    'erfinder': dict(folie='Erfinder und Geldgeber', zeit='0:50–1:40', punkte=[
+    ], weiter='«Warum ist das für die Weltmacht USA wichtig?»'),
+    'erfinder': dict(folie='Erfinder und Geldgeber', zeit='1:40–2:25', punkte=[
         'Edison: Erfinder und Unternehmer, Glühlampe, Gleichstromnetz {jonnes}',
         'Tesla: aus Smiljan (heute Kroatien), 1884 sechs Monate bei Edison, dann getrennt {kaick}; 1931: zu viel '
         'Probieren, zu wenig Theorie {nyt31}',
         'Klick: Morgan finanziert Edison {jonnes}; Westinghouse kauft 1888 Teslas Patente {kaick}',
         'Westinghouse Electric baut mit Teslas Patenten die Netze (Schriftzug) {kaick}',
-    ], weiter='«Warum ist das für die Weltmacht USA wichtig?»'),
-    'grafik': dict(folie='USA überholen Grossbritannien', zeit='1:40–2:30', punkte=[
+    ], weiter='«Was konnten die beiden Systeme?»'),
+    'grafik': dict(folie='USA überholen Grossbritannien', zeit='0:55–1:40', punkte=[
         '1880: Grossbritannien 22,9 %, USA 14,7 % {bairoch}',
         '1913: USA 32 %, mehr als Grossbritannien und Deutschland zusammen',
         'Klick: Elektromotoren 5 % (1899), 78 % (1929) der Antriebsleistung {devine}',
         'Vorsicht: Zusammenhang, kein Beweis; auch Stahl, Bahn, Binnenmarkt',
-    ], weiter='«Was konnten die beiden Systeme?»'),
-    'systeme': dict(folie='Sicherer gegen billiger', zeit='2:30–3:30', punkte=[
+    ], weiter='«Wer stand hinter den beiden Systemen?»'),
+    'systeme': dict(folie='Sicherer gegen billiger', zeit='2:25–3:25', punkte=[
         'Gleichstrom: rund 110 V, gilt als sicher; aber ein Kraftwerk pro Quartier, viel Kupfer {pearl}',
         'Klick: Wechselstrom: Trafo hoch, 40 km, Trafo tief; wenig Verlust, auch Wasserkraft {jonnes,kaick}',
         'Edison 1889: nichts rechtfertige Hochspannung {edison89}; im Oktober 1889 stirbt John Feeks in den '
         'Leitungen über Manhattan {essig}',
         'Klick: Merksatz. Fair bleiben: Edisons Sorge war echt und passte zu seinem Geschäft',
     ], weiter='«Wie lief der Streit ab?»'),
-    'verlauf1': dict(folie='1882–1890', zeit='3:30–4:30', punkte=[
+    'verlauf1': dict(folie='1882–1890', zeit='3:25–4:20', punkte=[
         '1882 Pearl Street: 85 Kunden, 400 Lampen {pearl}',
         '1884 Tesla bei Edison, nach sechs Monaten getrennt {kaick}',
         '1888 Westinghouse kauft Teslas Patente {kaick}; Brown tötet öffentlich Hunde {hughes58}',
         '1890 Auburn: William Kemmler, erste Hinrichtung; den Generator von Westinghouse hatte Brown gegen dessen '
         'Willen beschafft {essig,hughes58}',
     ], weiter='«Entschieden hat die Kampagne aber nichts.»'),
-    'verlauf2': dict(folie='1891–1896', zeit='4:30–5:20', punkte=[
+    'verlauf2': dict(folie='1891–1896 (der Zeitstrahl rollt weiter)', zeit='4:20–5:10', punkte=[
         '1891 Westinghouse in Geldnot; Tesla verzichtet auf Lizenzgebühren {carlson}',
         '1892 Edisons Firma und Thomson-Houston werden General Electric, mit Morgan {jonnes}',
         '1893 Weltausstellung Chicago mit Teslas System {kaick}',
         '1896 Niagara–Buffalo, rund 40 km {jonnes}',
     ], weiter='«Warum also Teslas System?»'),
-    'warum': dict(folie='Kosten und Kapital', zeit='5:20–6:10', punkte=[
+    'warum': dict(folie='Kosten und Kapital', zeit='5:10–5:55', punkte=[
         'Kosten: wenige grosse Kraftwerke statt eines pro Quartier {jonnes}',
         'Kapital: Gilded Age, kaum Regeln; Bankiers wie Morgan («Robber Barons»); Westinghouse investiert '
         '{jonnes,kaick}',
         'Kampagne verpufft: ignorieren, bestreiten, mit Technik widerlegen {cole}',
     ], weiter='«Typisch amerikanisch? Ein Blick nach Europa.»'),
-    'europa': dict(folie='Blick nach Europa', zeit='6:10–7:00', punkte=[
+    'europa': dict(folie='Blick nach Europa', zeit='5:55–6:45', punkte=[
         '1891: Maschinenfabrik Oerlikon und AEG übertragen Drehstrom 175 km von Lauffen nach Frankfurt {steig}',
         'Fünf Jahre vor Niagara–Buffalo mit 40 km {jonnes}',
         'Klick: Transformator von Gaulard und Gibbs; Westinghouse kauft die US-Rechte {jonnes}',
         'Drehfeld: Galileo Ferraris in Turin, zur selben Zeit wie Tesla {carlson}',
     ], weiter='«Trotzdem erzählt man den Stromkrieg als Duell.»'),
-    'mythen': dict(folie='Drei Mythen', zeit='7:00–8:00', punkte=[
+    'mythen': dict(folie='Drei Mythen', zeit='6:45–7:45', punkte=[
         'Bild von 1880: Edison gegen Charles Brush (Bogenlampe); 1892 landen beide Firmen in GE {met,ech}',
         'Klick: Elefant: Tierversuche machte Brown; Topsy starb 1903, ohne Edison {hughes58,topsy}',
         'Klick: 50’000 Dollar: Tesla selbst (1919) nennt «den Manager» {tesla19}',
         'Klick: Tesla allein: Transformator aus Europa, Ferraris zeitgleich {jonnes,carlson}',
     ], weiter='«Was bleibt bis heute?»'),
-    'heute': dict(folie='Und heute', zeit='8:00–8:50', punkte=[
+    'heute': dict(folie='Und heute', zeit='7:45–8:35', punkte=[
         'Steckdose: Wechselstrom; USA 120 V / 60 Hz, Schweiz 230 V / 50 Hz {iec}',
         'Gleichstrom kehrt zurück: Akkus, E-Autos, HGÜ seit 1954; SuedLink ab 2028 {gotland,bnetza}',
         'Tesla: Einheit, Autohersteller, Ladestecker-Norm {kaick,nacs}',
         'Pointe: Edisons Gleichstrom floss in Manhattan bis 2007 (Con Edison) {lee}',
     ], weiter='«Zurück zur Leitfrage.»'),
-    'fazit': dict(folie='Fazit und Diskussion', zeit='8:50–10:00', punkte=[
+    'fazit': dict(folie='Fazit und Diskussion', zeit='8:35–10:00', punkte=[
         'Teslas System gewann: billiger über weite Strecken',
         'Edisons Sorge war echt; entschieden haben Kosten und Kapital',
         'USA: billiger Strom und Grosskonzerne, Aufstieg zur Industriemacht; Standards bleiben lange {david92}',
@@ -95,8 +99,8 @@ KARTEN = {
 }
 
 # Reihenfolge im Vortrag (Hauptteil, danach die Diskussion)
-HAUPTTEIL = ['einstieg', 'erfinder', 'grafik', 'systeme', 'verlauf1', 'verlauf2', 'warum', 'europa', 'mythen',
-             'heute', 'fazit']
+HAUPTTEIL = ['titel', 'these', 'grafik', 'erfinder', 'systeme', 'verlauf1', 'verlauf2', 'warum', 'europa',
+             'mythen', 'heute', 'fazit']
 DISKUSSION = ['frage1', 'frage2', 'frage3']  # nur in der Fassung mit Diskussion (Folie 11)
 
 # Aussprache der englischen Namen und Begriffe (Grossbuchstaben = betonte Silbe)

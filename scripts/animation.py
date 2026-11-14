@@ -1,4 +1,4 @@
-"""PowerPoint-Animationen (p:timing) und Folienübergänge (Verblassen, Schieben) als XML für python-pptx.
+"""PowerPoint-Animationen (p:timing) und Folienübergänge (Morph, Verblassen, Galerie …) als XML für python-pptx.
 
 Eine Folie bekommt eine Zeitleiste aus Klickgruppen. Jede Gruppe startet per Klick oder – nur die erste –
 automatisch mit der Folie. Effekte in einer Gruppe haben einen Startversatz `at` in Millisekunden.
@@ -174,12 +174,16 @@ def set_timing(slide, tl):
     _insert(slide, timing_xml(tl, slide))
 
 
-def set_transition(slide, kind='fade', dur=500, richtung='l'):
-    """Folienübergang mit fester Dauer in Millisekunden (p14:dur; ältere Versionen nutzen spd).
+P14 = 'http://schemas.microsoft.com/office/powerpoint/2010/main'
+P159 = 'http://schemas.microsoft.com/office/powerpoint/2015/09/main'
 
-    kind: 'fade' (Verblassen), 'push' (Schieben) oder None (kein Übergang).
-    richtung beim Schieben: 'l' = der Inhalt wandert nach links (in PowerPoint «Von rechts»),
-    'r' = nach rechts («Von links»).
+
+def set_transition(slide, kind='fade', dur=500, richtung='l'):
+    """Folienübergang mit fester Dauer in Millisekunden (p14:dur; ältere Versionen zeigen ein Verblassen).
+
+    kind: 'fade' (Verblassen), 'fade_schwarz' (Verblassen durch Schwarz), 'push' (Schieben), 'morph',
+    'galerie', 'schwenken' (Dynamischer Inhalt), 'aufdecken' oder None (kein Übergang).
+    richtung: 'l' = der Inhalt wandert nach links (in PowerPoint «Von rechts»), 'r' = nach rechts («Von links»).
     """
     sld = slide._element
     for old in list(sld):
@@ -187,22 +191,29 @@ def set_transition(slide, kind='fade', dur=500, richtung='l'):
             sld.remove(old)
     if kind is None:
         return
-    if kind == 'fade':
-        effekt = '<p:fade/>'
-    elif kind == 'push':
-        assert richtung in ('l', 'r', 'u', 'd'), richtung
-        effekt = f'<p:push dir="{richtung}"/>'
-    else:
-        raise ValueError(kind)
-    spd = 'fast' if dur <= 500 else 'med'
+    assert richtung in ('l', 'r', 'u', 'd'), richtung
+    benoetigt, ns = 'p14', f'xmlns:p14="{P14}"'
+    effekt = {
+        'fade': '<p:fade/>',
+        'fade_schwarz': '<p:fade thruBlk="1"/>',
+        'push': f'<p:push dir="{richtung}"/>',
+        'galerie': f'<p14:gallery dir="{richtung}"/>',
+        'schwenken': f'<p14:pan dir="{richtung}"/>',
+        'aufdecken': f'<p14:reveal thruBlk="0" dir="{richtung}"/>',
+        'morph': '<p159:morph option="byObject"/>',
+    }[kind]
+    if kind == 'morph':
+        benoetigt, ns = 'p159', f'xmlns:p159="{P159}"'
+    ersatz = '<p:fade thruBlk="1"/>' if kind == 'fade_schwarz' else '<p:fade/>'
+    spd = 'fast' if dur <= 500 else ('med' if dur <= 750 else 'slow')
     xml = (f'<mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" {NSDECL}>'
-           f'<mc:Choice xmlns:p14="http://schemas.microsoft.com/office/powerpoint/2010/main" Requires="p14">'
-           f'<p:transition spd="{spd}" p14:dur="{dur}">{effekt}</p:transition></mc:Choice>'
-           f'<mc:Fallback><p:transition spd="{spd}">{effekt}</p:transition></mc:Fallback></mc:AlternateContent>')
+           f'<mc:Choice {ns} Requires="{benoetigt}">'
+           f'<p:transition xmlns:p14="{P14}" spd="{spd}" p14:dur="{dur}">{effekt}</p:transition></mc:Choice>'
+           f'<mc:Fallback><p:transition spd="{spd}">{ersatz}</p:transition></mc:Fallback></mc:AlternateContent>')
     _insert(slide, xml)
 
 
 def rename(shape, name):
-    """Name im Auswahlbereich von PowerPoint."""
+    """Name im Auswahlbereich von PowerPoint. Morph ordnet Objekte mit gleichem «!!»-Namen einander zu."""
     shape._element.xpath('./*[1]/p:cNvPr')[0].set('name', name)
 

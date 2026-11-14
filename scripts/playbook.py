@@ -21,7 +21,7 @@ def punkte(lst, letters=False):
 
 b = []
 b.append(para('Der Stromkrieg – Playbook für die Präsentation', b=True, sz=36, jc='center', after=60))
-b.append(para('10 Minuten · 11 Folien und Anhang · 10. Dezember 2026', jc='center', after=240))
+b.append(para('10 Minuten · 12 Folien und Anhang · 10. Dezember 2026', jc='center', after=240))
 
 b.append(heading('Deine Kernbotschaft'))
 b.append(para('Edison gegen Tesla: Nicht der berühmtere Erfinder gewann, sondern das billigere System mit dem stärkeren '
@@ -34,22 +34,25 @@ ablauf = []
 for nr, key in enumerate(HAUPTTEIL, 1):
     k = KARTEN[key]
     ablauf.append([k['zeit'], f'{nr} {k["folie"]}', ' · '.join(T(x) for x in k['punkte'][:2]), k['weiter']])
-ablauf.append(['–', '12–16 Anhang', 'Quellen und Bildnachweis. Nur zeigen, wenn jemand danach fragt.', ''])
+ablauf.append(['–', '13–17 Anhang', 'Quellen und Bildnachweis. Nur zeigen, wenn jemand danach fragt.', ''])
 b.append(table(ablauf, [1050, 1700, 4452, 2050], head=['Zeit', 'Folie', 'Kern (ausführlich: Karteikarte)', 'Überleitung'],
                sz=18))
-b.append(para('Aufbau: Jede Überschrift ist eine Kernaussage. Folie 1 ist Einstieg und Kernthese, 2–3 Ausgangslage '
-              'und Relevanz, 4–8 der Hauptteil, 9–10 Belege und Auswirkungen, 11 Fazit und Diskussion. Übergänge: '
-              '«Verblassen» bei einem neuen Thema, «Schieben» bei Abfolgen (von rechts = tiefer ins Detail, von links = '
-              'zurück zur Übersicht), je 0,4 bis 0,6 Sekunden.', sz=18, after=120))
+b.append(para('Aufbau: Jede Überschrift ist eine Kernaussage. 1 Titelbild, 2 Kernthese und Leitfrage, 3 Relevanz, '
+              '4 Erfinder und Geldgeber, 5–9 Hauptteil, 10–11 Belege und Auswirkungen, 12 Fazit und Diskussion. '
+              'Übergänge mit Bedeutung: aus Schwarz ins Titelbild; Morph, wo etwas weitergeht (das Titelbild schrumpft '
+              'zur These, Edison und Tesla wandern zu ihren Systemen, der Zeitstrahl rollt weiter); Galerie zu den '
+              'Porträts, Schwenken zum Zeitstrahl und nach Europa, Aufdecken zu den Mythen; zum Fazit wieder durch '
+              'Schwarz vor die leuchtende Stadt.', sz=18, after=120))
 b.append(para('Die Karteikarten stehen als Sprechernotizen in der PowerPoint (Ansicht → Notizen) und druckfertig in '
               '«Karteikarten_Stromkrieg.pdf» (A6, vier pro Seite; an den gestrichelten Linien schneiden).', sz=18,
               after=200))
 
 b.append(heading('Video und Bilder'))
 b.append(punkte([
-    '**Video auf Folie 1:** Es steckt in der PowerPoint-Datei (MP4, 11 Sekunden, ohne Ton) und startet mit dem '
-    'ersten Klick. Es beginnt und endet mit dem unveränderten Stich von 1889; dazwischen wird das Bild dunkel, dann '
-    'gehen die Lampen nacheinander an. Das Abdunkeln ist eine eigene Bearbeitung und steht so im Bildnachweis.',
+    '**Video auf Folie 1:** Es steckt in der PowerPoint-Datei (MP4, 11 Sekunden, ohne Ton), füllt den ganzen '
+    'Bildschirm und startet mit dem ersten Klick. Die Kamera fährt langsam heran, das Bild wird dunkel, dann gehen die '
+    'Lampen nacheinander an; zum Schluss erscheint der Titel. Kamerafahrt und Abdunkeln sind eine eigene Bearbeitung '
+    'und stehen so im Bildnachweis.',
     '**Vorher testen:** Spiele die Folie einmal am Präsentationsrechner ab. Startet das Video nicht, klickst du weiter; '
     'das Bild bleibt stehen. Im PDF ist nur das Standbild zu sehen.',
     '**Echten Filmclip einbauen:** Von meiner Umgebung aus konnte ich keine Videos herunterladen. So geht es in '
@@ -58,32 +61,33 @@ b.append(punkte([
     '«Video kürzen» auf 10 bis 20 Sekunden, Lautstärke «Stumm».',
     '**Vorschlag für einen Clip:** Edisons Film «Pan-American Exposition by Night» (1901, Library of Congress). Er zeigt '
     'die Weltausstellung in Buffalo bei Nacht, beleuchtet mit Strom von den Niagarafällen. Passende Stelle: nach '
-    'Folie 6. Titel, Jahr und Rechte bitte selbst nachsehen, bevor du ihn zeigst.',
+    'Folie 7. Titel, Jahr und Rechte bitte selbst nachsehen, bevor du ihn zeigst.',
     '**Bilder:** Die drei Bilder stammen aus dem Artikel von National Geographic {natgeo}; die Bildnachweise stehen '
     'direkt am Bild und auf der letzten Folie. Im Handout stehen nur Karikatur und Hinrichtung; das Nachtbild von 1889 '
     'ist auf Folie 1. Für Vortrag und Handout im Unterricht ist das mit Quellenangabe üblich. '
     'Stelle Folien und Handout aber nicht öffentlich ins Netz: Die Rechte an den Aufnahmen liegen bei den Agenturen.',
-    ('**Porträts und Schriftzug:** Auf Folie 2 stehen Fotos von Edison und Tesla und neben George Westinghouse der '
-     'Schriftzug seiner Firma aus dem späten 19. Jahrhundert (Nachweis auf der Folie «Bildnachweis»).'
+    ('**Porträts und Schriftzug:** Auf Folie 4 stehen Fotos von Edison und Tesla (per Morph wandern sie auf Folie 5 '
+     'zu ihren Systemen) und neben George Westinghouse der Schriftzug seiner Firma aus dem späten 19. Jahrhundert '
+     '(logos-world.net; Nachweis auf der Folie «Bildnachweis»).'
      if (ROOT / 'assets' / 'portraets' / 'edison.jpg').exists()
-     else '**Porträts:** Auf Folie 2 stehen noch Buchstaben. Sobald die Fotos in assets/portraets liegen, setzt das '
+     else '**Porträts:** Auf Folie 4 stehen noch Buchstaben. Sobald die Fotos in assets/portraets liegen, setzt das '
           'Skript sie ein (siehe README).'),
 ], letters=False))
 b.append(para('', after=100))
 
 b.append(heading('Version mit Diskussion'))
-b.append(para('Datei «…_mit_Diskussion»: dieselben Folien. Auf Folie 11 stehen unter «Zur Diskussion» drei Fragen '
+b.append(para('Datei «…_mit_Diskussion»: dieselben Folien. Auf Folie 12 stehen unter «Zur Diskussion» drei Fragen '
               'statt einer (Angst als Werbung, Tesla als Kultfigur, Standardkriege heute). Mögliche Antworten stehen auf '
-              'den Karteikarten «Diskussion 1–3» und in den Notizen von Folie 11: zuerst Stimmen sammeln, dann ergänzen.',
+              'den Karteikarten «Diskussion 1–3» und in den Notizen von Folie 12: zuerst Stimmen sammeln, dann ergänzen.',
               after=200))
 
 b.append(heading('Checkliste'))
 b.append(punkte([
     'Lerne pro Folie nur den Satz aus «Das sagst du», nicht die ganzen Notizen. Lies die Folien nicht vor.',
     'Übe dreimal laut mit Stoppuhr. Wirst du zu lang, sprich bei Folie 3 nur über 1913 und lass die Fabrikzahlen weg.',
-    'Klicks: Video und These (Folie 1), Geldgeber (2), Kennzahl (3), Wechselstrom und Merksatz (4), Europa (8), '
-    'Mythen (9), Diskussion (11). Alles andere läuft von selbst. Animationen und Video funktionieren nur in PowerPoint '
-    '(2019 oder Microsoft 365).',
+    'Klicks: Video (Folie 1; der Titel erscheint von selbst), Kennzahl (3), Geldgeber (4), Wechselstrom und Merksatz '
+    '(5), Europa (9), Mythen (10), Diskussion (12). Alles andere läuft von selbst. Morph, Animationen und Video '
+    'funktionieren nur in PowerPoint 2019 oder Microsoft 365; einmal am Präsentationsrechner durchklicken.',
     'Diese Zahlen müssen sitzen: 1882, 1884, 1888, 1890, 1892, 1893, 1896 · 32 % · 5 % → 78 % · 2007.',
     'Aussprache der englischen Namen: Liste unten und auf den letzten drei Karteikarten. Einmal laut durchgehen.',
     'Installiere die Schriften Libre Baskerville und Source Sans 3 (kostenlos bei Google Fonts) und nimm zusätzlich '
@@ -243,8 +247,8 @@ for q, a in [
      'Aus den Edison Papers der Rutgers University, einem Archiv mit Edisons Briefen und Akten. Es gibt keinen Beleg für '
      'Edisons Beteiligung; nur seine Filmfirma filmte die Tötung 1903.'),
     ('Ist das Bild auf Folie 1 echt?',
-     'Ja, ein Stich von William Allen Rogers für «Harper’s Weekly» von 1889. Nur das Abdunkeln und Aufleuchten im Video '
-     'habe ich selbst gemacht.'),
+     'Ja, ein Stich von William Allen Rogers für «Harper’s Weekly» von 1889. Nur Kamerafahrt, Abdunkeln und Aufleuchten '
+     'im Video habe ich selbst gemacht.'),
     ('Wem gehört die HGÜ-Technik von ASEA heute?',
      'ABB hat das Stromnetzgeschäft 2020 an Hitachi verkauft. Es heisst heute Hitachi Energy und sitzt in Zürich.'),
 ]:
@@ -266,15 +270,15 @@ b.append(heading('1. Zuerst lesen (zusammen etwa 4 Stunden)'))
 b.append(table([
     ['van Kaick und Bachert (2016), Der Radiologe', 'Hast du als PDF. Vier Seiten auf Deutsch: Tesla, Westinghouse, '
      'die Einheit Tesla. Ca. 15 Min.'],
-    ['Edison Papers: «The Current Wars»', 'Kurzer Überblick der Rutgers University. Hintergrund für Folien 2–7. '
+    ['Edison Papers: «The Current Wars»', 'Kurzer Überblick der Rutgers University. Hintergrund für Folien 4–8. '
      'Online, ca. 15 Min.'],
     ['Tesla: «My Inventions», Teil IV (1919)', 'Teslas eigene Erinnerung an seine Zeit bei Edison, mit der Stelle zu '
      'den 50’000 Dollar. Frei im Netz, englisch, ca. 20 Min.'],
     ['Edison Papers, digitale Edition (edisondigital.rutgers.edu)', 'Originaldokumente auf Englisch, z. B. '
      'Zeitungsausschnitte zum Tod von John Feeks (Oktober 1889) und Briefe von Harold P. Brown. Ca. 30 Min.'],
-    ['Edison Papers: «Myth Buster: Topsy the Elephant»', 'Für die Mythen-Folie (9). Online, ca. 10 Min.'],
+    ['Edison Papers: «Myth Buster: Topsy the Elephant»', 'Für die Mythen-Folie (10). Online, ca. 10 Min.'],
     ['Cole & Chandler (2019)', 'Hast du als PDF. Nur Einleitung und Schluss lesen (ca. 1 Std.): Warum Edisons '
-     'Kampagne scheiterte. Für Folie 7.'],
+     'Kampagne scheiterte. Für Folie 8.'],
     ['Jonnes: *Empires of Light* (2003)', 'Das Standardbuch zu Edison, Tesla und Westinghouse, gut lesbar. Nicht alles '
      'lesen: im Inhaltsverzeichnis die Kapitel zu 1884–1896 suchen (Tesla bei Edison, elektrischer Stuhl, Chicago, Niagara). '
      'Ca. 2 Std. Dabei gleich die Seitenzahlen notieren.'],

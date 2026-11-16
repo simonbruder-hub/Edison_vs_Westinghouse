@@ -133,7 +133,8 @@ b.append(table(zeilen([
      'Seitenzahlen: erste Hinrichtung, 6. August 1890, William Kemmler, Auburn; Tod des Arbeiters John Feeks im '
      'Oktober 1889 (Kapitel 17).'],
     ['{carlson}', 'Carlson, *Tesla*', 'nicht eingesehen',
-     'Seitenzahlen: Verzicht auf Lizenzgebühren 1891; Galileo Ferraris und das Drehfeld (1885–1888).'],
+     'Seitenzahlen: Verzicht auf Lizenzgebühren 1891; Galileo Ferraris und das Drehfeld (1885–1888). Falls du das '
+     'Blitz-Foto erwähnst (Karte 11): Doppelbelichtung, Colorado Springs 1899.'],
     ['{cole}', 'Cole und Chandler (hast du als PDF)', 'nur Zusammenfassung bekannt',
      'Seitenzahl: Westinghouse ignorierte, bestritt und entkräftete die Vorwürfe.'],
     ['{bairoch}', 'Bairoch, Industrialisierungsniveaus', 'nicht eingesehen',

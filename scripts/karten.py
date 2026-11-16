@@ -71,10 +71,12 @@ KARTEN = {
         'Drehfeld: Galileo Ferraris in Turin, zur selben Zeit wie Tesla {carlson}',
     ], weiter='«Trotzdem erzählt man den Stromkrieg als Duell.»'),
     'mythen': dict(folie='Drei Mythen', zeit='6:20–7:10', punkte=[
-        'Bild von 1880: Edison gegen Charles Brush (Bogenlampe); 1892 landen beide Firmen in GE {met,ech}',
-        'Klick: Elefant: Tierversuche machte Brown; Topsy starb 1903, ohne Edison {hughes58,topsy}',
-        'Klick: 50’000 Dollar: Tesla selbst (1919) nennt «den Manager» {tesla19}',
-        'Klick: Tesla allein: Transformator aus Europa, Ferraris zeitgleich {jonnes,carlson}',
+        'Bild 1880: Edison gegen Brush; 1892 beide in GE {met,ech}',
+        'Klick: Elefant: Versuche machte Brown; Topsy 1903 ohne Edison {hughes58,topsy}',
+        'Klick: 50’000 Dollar: Tesla (1919) nennt «den Manager» {tesla19}',
+        'Klick: Tesla allein: Trafo aus Europa, Ferraris zeitgleich {jonnes,carlson}',
+        'Freiwillig: «Auch Tesla inszenierte sich: Das Blitz-Foto von 1899 ist eine Doppelbelichtung.» '
+        'Vorab prüfen {carlson}',
     ], weiter='«Was bleibt bis heute?»'),
     'heute': dict(folie='Und heute', zeit='7:10–7:50', punkte=[
         'Steckdose: Wechselstrom; USA 120 V / 60 Hz, Schweiz 230 V / 50 Hz {iec}',
@@ -109,7 +111,7 @@ KARTEN = {
 # Reihenfolge im Vortrag (Hauptteil, danach die Diskussion)
 HAUPTTEIL = ['titel', 'these', 'grafik', 'erfinder', 'systeme', 'video', 'verlauf1', 'verlauf2', 'warum',
              'europa', 'mythen', 'heute', 'fazit']
-DISKUSSION = ['frage1', 'frage2', 'frage3']  # nur in der Fassung mit Diskussion (Folie 11)
+DISKUSSION = ['frage1', 'frage2', 'frage3']  # nur in der Fassung mit Diskussion (Folie 14)
 
 # Aussprache der englischen Namen und Begriffe (Grossbuchstaben = betonte Silbe)
 AUSSPRACHE = [

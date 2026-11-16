@@ -3,6 +3,7 @@
 Inhalt: scripts/karten.py (dieselben Stichpunkte wie in den Sprechernotizen der Folien).
 Aufruf:  python3 scripts/karteikarten.py   → vorbereitung/Karteikarten_Stromkrieg.pdf (braucht latexmk)
 """
+import re
 import shutil
 import subprocess
 import tempfile
@@ -50,13 +51,14 @@ def main():
     groesse = -(-len(AUSSPRACHE) // n)
     inhalte += [aussprache(AUSSPRACHE[i * groesse:(i + 1) * groesse], i + 1, n) for i in range(n)]
 
+    namen = [f'Karte {i + 1}' for i in range(len(HAUPTTEIL + DISKUSSION))] + [f'Aussprache {i + 1}' for i in range(n)]
     ecken = [(0, 0), (148.5, 0), (0, 105), (148.5, 105)]  # links oben, rechts oben, links unten, rechts unten (mm)
     seiten = []
     for start in range(0, len(inhalte), 4):
         knoten = []
-        for (x, y), inhalt in zip(ecken, inhalte[start:start + 4]):
+        for (x, y), inhalt, name in zip(ecken, inhalte[start:start + 4], namen[start:start + 4]):
             knoten.append(rf'\node[anchor=north west,inner sep=0,text width=132mm,align=left] at '
-                          rf'($(current page.north west)+({x + 8}mm,-{y + 7}mm)$) {{{inhalt}}};')
+                          rf'($(current page.north west)+({x + 8}mm,-{y + 7}mm)$) {{\messen{{{name}}}{{{inhalt}}}}};')
         seiten.append(r'\null\begin{tikzpicture}[remember picture,overlay]'
                       r'\draw[black!35,dashed] (current page.north) -- (current page.south);'
                       r'\draw[black!35,dashed] (current page.west) -- (current page.east);'
@@ -72,6 +74,11 @@ def main():
 \usetikzlibrary{calc}
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
+% misst jede Karte (Probesatz wie align=left in TikZ), damit main() zu lange Karten meldet statt sie abzuschneiden
+\newsavebox\kartenbox
+\newcommand{\messen}[2]{\sbox\kartenbox{\begin{minipage}[t]{132mm}\raggedright\rightskip0pt plus2em
+  \spaceskip.3333em \xspaceskip.5em\relax#2\end{minipage}}%
+  \typeout{KARTENHOEHE #1: \the\dimexpr\ht\kartenbox+\dp\kartenbox\relax}#2}
 \begin{document}
 ''' + '\n\\newpage\n'.join(seiten) + '\n\\end{document}\n')
 
@@ -82,6 +89,12 @@ def main():
     if erg.returncode != 0:
         print((tmp / 'karten.log').read_text(encoding='utf-8', errors='replace')[-3000:])
         raise SystemExit('LaTeX-Fehler, siehe oben')
+    # Platz pro Karte: 105 mm hoch, Text beginnt 7 mm unter dem Rand, unten bleiben mindestens 6 mm frei
+    log = (tmp / 'karten.log').read_text(encoding='utf-8', errors='replace')
+    zu_lang = [f'{name} ({float(pt) * 25.4 / 72.27:.0f} mm)'
+               for name, pt in re.findall(r'KARTENHOEHE (.+?): ([\d.]+)pt', log) if float(pt) * 25.4 / 72.27 > 92]
+    if zu_lang:
+        raise SystemExit('Zu viel Text (höchstens 92 mm), bitte kürzen: ' + ', '.join(dict.fromkeys(zu_lang)))
     ZIEL.parent.mkdir(exist_ok=True)
     shutil.copy(tmp / 'karten.pdf', ZIEL)
     shutil.rmtree(tmp)

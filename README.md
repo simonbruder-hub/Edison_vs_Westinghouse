@@ -70,7 +70,7 @@ das Video), die beiden Schriften und für die PDFs der Folien LibreOffice.
 | `scripts/praesentation_vorlage.py`, `animation.py` | füllt `assets/folien_struktur.pptx` und erzeugt beide Foliensätze samt Animationen und Video |
 | `scripts/chart.js` | Grafik «Anteil an der Weltindustrieproduktion» für die Folien |
 | `scripts/karten.py` | Karteikarten (Stichpunkte pro Folie) und Aussprache-Liste; Grundlage für Sprechernotizen, Karteikarten und Playbook |
-| `scripts/karteikarten.py` | druckbare Karteikarten (`vorbereitung/Karteikarten_Stromkrieg.pdf`) |
+| `scripts/karteikarten.py` | druckbare Karteikarten (`vorbereitung/Karteikarten_Stromkrieg.pdf`); bricht ab und nennt die Karte, wenn ihr Text nicht mehr auf die Karte passt |
 | `scripts/playbook.py`, `fhnw_docx.py` | Playbook im FHNW-Layout (`assets/vorlage_fhnw.docx`) |
 | `scripts/handout.js` | lange Ausarbeitung |
 

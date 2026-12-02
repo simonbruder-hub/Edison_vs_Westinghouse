@@ -35,7 +35,11 @@ Morph, Animationen und Video laufen in PowerPoint 2019 oder Microsoft 365. Die P
   PowerPoint
 - `Playbook_und_Vorbereitung_Stromkrieg.docx` – Ablauf Folie für Folie, Hinweise zu Video und Bildern, Checkliste,
   **Stand der Quellen** (was geprüft ist und was noch zu prüfen ist), Prüfprotokoll, mögliche Fragen, Lese- und
-  Schauliste mit Zeitplan
+  Schauliste
+- `Uebungsheft_Stromkrieg.docx` / `.pdf` – zum Üben in der letzten Woche: die Geschichte in fünf Sätzen, was du
+  verstanden haben musst, Kernsatz und Stichworte pro Folie, Hintergrundwissen (Personen, Jahreszahlen, Zahlen,
+  Stolpersteine), Selbsttest, wahrscheinliche Fragen, was noch nachzulesen ist, Übungsplan bis zum 10. Dezember mit
+  Zeitmarken
 
 Gelb markierte Stellen im Literaturverzeichnis der langen Ausarbeitung sind Platzhalter, die noch ergänzt werden müssen.
 
@@ -69,9 +73,10 @@ das Video), die beiden Schriften und für die PDFs der Folien LibreOffice.
 | `scripts/titelvideo.py` | erzeugt aus dem Stich von 1889 `assets/titelvideo.mp4` (16:9, bildfüllend, mit Kamerafahrt), das erste Bild (`titelvideo_poster.jpg`) und das letzte (`titelvideo_ende.jpg`, für Folie 2 und das Fazit) |
 | `scripts/praesentation_vorlage.py`, `animation.py` | füllt `assets/folien_struktur.pptx` und erzeugt beide Foliensätze samt Animationen und Video |
 | `scripts/chart.js` | Grafik «Anteil an der Weltindustrieproduktion» für die Folien |
-| `scripts/karten.py` | Karteikarten (Stichpunkte pro Folie) und Aussprache-Liste; Grundlage für Sprechernotizen, Karteikarten und Playbook |
+| `scripts/karten.py` | Karteikarten (Stichpunkte pro Folie), Aussprache-Liste und mögliche Fragen; Grundlage für Sprechernotizen, Karteikarten, Playbook und Übungsheft |
 | `scripts/karteikarten.py` | druckbare Karteikarten (`vorbereitung/Karteikarten_Stromkrieg.pdf`); bricht ab und nennt die Karte, wenn ihr Text nicht mehr auf die Karte passt |
 | `scripts/playbook.py`, `fhnw_docx.py` | Playbook im FHNW-Layout (`assets/vorlage_fhnw.docx`) |
+| `scripts/uebungsheft.py` | Übungsheft im selben Layout; Stichworte und Fragen aus `karten.py` |
 | `scripts/handout.js` | lange Ausarbeitung |
 
 In den Skripten steht eine Quelle als `{schluessel}`; daraus wird beim Erzeugen die Nummer `[n]`. Eine Quelle, die im

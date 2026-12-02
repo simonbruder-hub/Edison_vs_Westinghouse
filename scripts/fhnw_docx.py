@@ -17,8 +17,10 @@ PB = '<w:p><w:r><w:br w:type="page"/></w:r></w:p>'
 
 
 def run(text, b=False, i=False, sz=20):
+    """Ein Textstück; \\n wird zum Zeilenumbruch im selben Absatz (z. B. mehrere Zeilen in einer Tabellenzelle)."""
     rpr = RPR.format(b='<w:b/>' if b else '', i='<w:i/>' if i else '', sz=sz)
-    return f'<w:r><w:rPr>{rpr}</w:rPr><w:t xml:space="preserve">{escape(text)}</w:t></w:r>'
+    teile = '<w:br/>'.join(f'<w:t xml:space="preserve">{escape(t)}</w:t>' for t in text.split('\n'))
+    return f'<w:r><w:rPr>{rpr}</w:rPr>{teile}</w:r>'
 
 
 def rich(text, sz=20):
@@ -55,22 +57,26 @@ def items(lst, letters=True, sz=20):
     return ''.join(out)
 
 
-def table(rows, widths, head=None, first_center=True, sz=20):
-    def cell(t, w, bold=False, center=False):
-        jc = '<w:jc w:val="center"/>' if center else ''
+def table(rows, widths, head=None, first_center=True, sz=20, keep=False):
+    """keep=True hält eine kurze Tabelle auf einer Seite zusammen (Zeilen «mit nächstem Absatz»)."""
+    def cell(t, w, bold=False, center=False, weiter=False):
+        # Reihenfolge im pPr nach OOXML: keepNext, spacing, jc
+        ppr = (('<w:keepNext/>' if weiter else '') + '<w:spacing w:before="40" w:after="40"/>'
+               + ('<w:jc w:val="center"/>' if center else ''))
         return (f'<w:tc><w:tcPr><w:tcW w:w="{w}" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr>'
-                f'<w:p><w:pPr><w:spacing w:before="40" w:after="40"/>{jc}</w:pPr>'
-                f'{run(t, b=True, sz=sz) if bold else rich(t, sz)}</w:p></w:tc>')
+                f'<w:p><w:pPr>{ppr}</w:pPr>{run(t, b=True, sz=sz) if bold else rich(t, sz)}</w:p></w:tc>')
     border = ''.join(f'<w:{s} w:val="single" w:sz="4" w:space="0" w:color="000000"/>'
                      for s in ('top', 'left', 'bottom', 'right', 'insideH', 'insideV'))
     x = (f'<w:tbl><w:tblPr><w:tblW w:w="{sum(widths)}" w:type="dxa"/><w:tblBorders>{border}</w:tblBorders>'
          f'<w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="90" w:type="dxa"/><w:right w:w="90" w:type="dxa"/></w:tblCellMar></w:tblPr>'
          '<w:tblGrid>' + ''.join('<w:gridCol w:w="%d"/>' % w for w in widths) + '</w:tblGrid>')
     if head:
-        x += '<w:tr><w:trPr><w:tblHeader/></w:trPr>' + ''.join(cell(h, w, True, True) for h, w in zip(head, widths)) + '</w:tr>'
-    for r in rows:
-        x += ('<w:tr><w:trPr><w:cantSplit/></w:trPr>' + cell(r[0], widths[0], False, first_center)
-              + ''.join(cell(t, w) for t, w in zip(r[1:], widths[1:])) + '</w:tr>')
+        x += ('<w:tr><w:trPr><w:tblHeader/></w:trPr>' + ''.join(cell(h, w, True, True, keep and bool(rows))
+                                                               for h, w in zip(head, widths)) + '</w:tr>')
+    for n, r in enumerate(rows):
+        weiter = keep and n < len(rows) - 1
+        x += ('<w:tr><w:trPr><w:cantSplit/></w:trPr>' + cell(r[0], widths[0], False, first_center, weiter)
+              + ''.join(cell(t, w, weiter=weiter) for t, w in zip(r[1:], widths[1:])) + '</w:tr>')
     return x + '</w:tbl>'
 
 

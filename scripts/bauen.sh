@@ -30,14 +30,16 @@ node scripts/chart.js                                           # Grafik für di
 [ -f assets/titelvideo.mp4 ] || python3 scripts/titelvideo.py   # Video der Frontfolie, nur falls es fehlt
 python3 scripts/praesentation_vorlage.py                        # beide Foliensätze (Nummern wie im Handout)
 python3 scripts/playbook.py                                     # Playbook und Vorbereitungsliste
+python3 scripts/uebungsheft.py                                  # Übungsheft für die letzte Woche
 python3 scripts/karteikarten.py                                 # Karteikarten zum Ausdrucken (braucht latexmk)
 node scripts/handout.js                                         # lange Ausarbeitung (eigene Nummerierung)
 
-# PDFs der Folien; braucht LibreOffice
+# PDFs der Folien und des Übungshefts; braucht LibreOffice
 if command -v soffice >/dev/null; then
   for f in Praesentation_Stromkrieg_Bruder Praesentation_Stromkrieg_Bruder_mit_Diskussion; do
     soffice --headless --convert-to pdf --outdir "$PWD/abgabe" "$PWD/abgabe/$f.pptx" >/dev/null
   done
+  soffice --headless --convert-to pdf --outdir "$PWD/vorbereitung" "$PWD/vorbereitung/Uebungsheft_Stromkrieg.docx" >/dev/null
 else
-  echo "LibreOffice (soffice) nicht gefunden: PDFs der Folien nicht neu erzeugt." >&2
+  echo "LibreOffice (soffice) nicht gefunden: PDFs der Folien und des Übungshefts nicht neu erzeugt." >&2
 fi

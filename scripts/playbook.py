@@ -4,8 +4,8 @@ Aufruf: python3 scripts/playbook.py   → vorbereitung/Playbook_und_Vorbereitung
 Quellennummern: {schluessel} wird zu [n], mit denselben Nummern wie in Handout und Folien.
 """
 from fhnw_docx import PB, ROOT, build, heading, items, para, table
-from karten import AUSSPRACHE, HAUPTTEIL, KARTEN, TIPPS_AUSSPRACHE
-from quellen import gemeinsame_zitate
+from karten import AUSSPRACHE, FRAGEN, HAUPTTEIL, KARTEN, TIPPS_AUSSPRACHE
+from quellen import gemeinsame_zitate, offene_seitenzahlen
 
 Z = gemeinsame_zitate()
 T = Z.text
@@ -85,7 +85,7 @@ b.append(para('Eine Diskussion ist nicht geplant; die Hauptfassung endet mit dem
 
 b.append(heading('Checkliste'))
 b.append(punkte([
-    'Lerne pro Folie nur den Satz aus «Das sagst du», nicht die ganzen Notizen. Lies die Folien nicht vor.',
+    'Lerne pro Folie nur den Kernsatz (Übungsheft, Abschnitt 3), nicht die ganzen Notizen. Lies die Folien nicht vor.',
     'Übe dreimal laut mit Stoppuhr. Ziel: rund 8:50, dann bleibt gut eine Minute Reserve. Wirst du zu lang, kürzt '
     'du zuerst das Video, dann bei Folie 3 (nur 1913, ohne Fabrikzahlen), bei Folie 10 (nur Lauffen–Frankfurt) und bei '
     'Folie 12 (nur Steckdose und Con Edison).',
@@ -195,7 +195,8 @@ b.append(punkte([
 ], letters=False))
 b.append(para('**2. Was noch fehlt**', after=40))
 b.append(punkte([
-    'Seitenzahlen fehlen bei elf Quellen, an 29 Stellen (rot im Handout).',
+    (f'Seitenzahlen fehlen bei {offene_seitenzahlen()[1]} Quellen, an {offene_seitenzahlen()[0]} Stellen (rot im Handout).'
+     if offene_seitenzahlen()[0] else 'Alle Seitenzahlen sind eingetragen.'),
     'Die Primärquellen {edison89}, {tesla19}, {nyt31} und {lee} kenne ich nur aus Abdrucken und Meldungen. Den Wortlaut '
     'im Original prüfen: JSTOR (North American Review), worldradiohistory.com (Electrical Experimenter), TimesMachine '
     'der New York Times.',
@@ -209,55 +210,7 @@ b.append(para('Inhaltlich und didaktisch vortragsreif. Abgabereif wird die Arbei
 b.append(PB)
 
 b.append(heading('Mögliche Fragen – und kurze Antworten'))
-for q, a in [
-    ('War Wechselstrom nicht doch gefährlicher?',
-     'Hohe Spannung ist gefährlich. Darum wird sie vor dem Haus wieder heruntertransformiert. Edisons Sorge war nicht '
-     'erfunden, aber er übertrieb sie, weil es seinem Geschäft half.'),
-    ('War der Stromkrieg wirklich ein Duell Edison gegen Tesla?',
-     'Es war der Kampf ihrer beiden Systeme: Edisons Gleichstrom gegen Teslas Wechselstrom. Geführt haben ihn aber vor '
-     'allem die Firmen: Edison General Electric gegen Westinghouse, das mit Teslas Patenten arbeitete. Tesla lieferte '
-     'die Erfindung, Westinghouse Fabriken, Netze und Geld.'),
-    ('Hat Edison Tesla um 50’000 Dollar betrogen?',
-     'Belegt ist das nicht. In Teslas eigenem Bericht von 1919 machte «der Manager» das Versprechen, nicht Edison. '
-     'Sicher ist nur: Die beiden trennten sich nach sechs Monaten, und Edison wollte vom Wechselstrom nichts wissen.'),
-    ('War Edison der Bösewicht?',
-     'Nein. Edison baute 1882 das erste kommerzielle Stromnetz und hielt Hochspannung ehrlich für gefährlich; 1889 '
-     'starben tatsächlich Menschen an Leitungen über New York. Er hielt aber auch an Gleichstrom fest, weil sein '
-     'Geschäft daran hing, und sein Lager unterstützte Browns Tierversuche.'),
-    ('Warum zeigst du ein Bild von Edison und Brush, wenn es um Edison und Tesla geht?',
-     'Das Bild stammt von 1880, Jahre bevor Tesla nach New York kam. Es zeigt zweierlei: Edison hatte von Anfang an '
-     'Rivalen, und schon damals stellte man den Wettbewerb als Duell zweier Erfinder dar. Am Ende landeten Brushs und '
-     'Edisons Firma 1892 beide in General Electric. Entschieden haben also Firmen und Kapital, nicht ein Duell; dasselbe '
-     'gilt für «Edison gegen Tesla».'),
-    ('Warum haben die USA 60 Hz und Europa 50 Hz?',
-     'Nach gängiger Darstellung stellte Westinghouse um 1890 auf 60 Hz um, auch weil Teslas Motoren damit besser '
-     'liefen; in Europa setzte die AEG nach Lauffen–Frankfurt 50 Hz durch. Die Einzelheiten sind in der Literatur '
-     'nicht ganz sicher; heute sind beide Frequenzen technisch gleichwertig.'),
-    ('Wer war der bessere Erfinder?',
-     'Das lässt sich nicht messen. Edison war ein Tüftler und Unternehmer mit grossem Labor, Tesla ein Theoretiker. Für '
-     'weite Strecken hatte Tesla die bessere Technik; Edison hatte den Namen und das erste Netz.'),
-    ('Warum haben die USA 120 Volt und wir 230 Volt?',
-     'Die USA blieben bei der tiefen Spannung aus der Anfangszeit, die auf Edisons rund 110 Volt zurückgeht. In Europa '
-     'setzte man später höhere Spannungen durch, weil dafür dünnere Kupferleitungen reichen.'),
-    ('Gab es den Stromkrieg auch in Europa?',
-     'Weniger heftig. 1891 zeigte die Übertragung von Lauffen nach Frankfurt über 175 km, dass Drehstrom funktioniert, '
-     'mit der Maschinenfabrik Oerlikon. Im selben Jahr gründete Charles E. L. Brown in Baden die BBC, die 1988 mit ASEA '
-     'zu ABB wurde.'),
-    ('War das wirklich der erste Standardkrieg?',
-     'Nein. Schon in den 1840er-Jahren stritten britische Bahngesellschaften um die Spurweite. Der Stromkrieg ist aber '
-     'der prägende Standardkrieg der Elektrifizierung.'),
-    ('Warum zeigt die Grafik nur vier Jahre?',
-     'Bairoch schätzt die Anteile nur für Stichjahre. Die Linien verbinden diese Punkte. Sicher ist deshalb nur: Die '
-     'USA überholten Grossbritannien zwischen 1880 und 1900.'),
-    ('Woher weisst du, dass die Geschichte mit dem Elefanten falsch ist?',
-     'Aus den Edison Papers der Rutgers University, einem Archiv mit Edisons Briefen und Akten. Es gibt keinen Beleg für '
-     'Edisons Beteiligung; nur seine Filmfirma filmte die Tötung 1903.'),
-    ('Ist das Bild auf Folie 1 echt?',
-     'Ja, ein Stich von William Allen Rogers für «Harper’s Weekly» von 1889. Nur Kamerafahrt, Abdunkeln und Aufleuchten '
-     'im Video habe ich selbst gemacht.'),
-    ('Wem gehört die HGÜ-Technik von ASEA heute?',
-     'ABB hat das Stromnetzgeschäft 2020 an Hitachi verkauft. Es heisst heute Hitachi Energy und sitzt in Zürich.'),
-]:
+for _, q, a in FRAGEN:
     b.append(para(q, b=True, after=20, keep=True))
     b.append(para(a, after=110))
 b.append(para('Weisst du etwas nicht: «Gute Frage, das habe ich nicht untersucht – ich schaue nach.» Das ist besser als raten.',
@@ -325,11 +278,7 @@ b.append(para('Bücher findest du über swisscovery (FHNW-Bibliothek), Aufsätze
               'Bibliothek. Alle vollständigen Angaben stehen im Handout und in der langen Ausarbeitung.', sz=18, after=200))
 
 b.append(heading('Zeitplan bis zum Vortrag'))
-b.append(table([
-    ['bis 22. November', 'Liste 1 lesen, Liste 2 schauen, Quellen öffnen und Seitenzahlen eintragen (Tabelle oben).'],
-    ['bis 3. Dezember', 'Sprechernotizen in eigene Worte umschreiben, Video am Präsentationsrechner testen, offene '
-     'Fragen klären.'],
-    ['4.–9. Dezember', 'Dreimal laut üben, Handout drucken, Folien als PDF sichern, Technik prüfen.'],
-], [2000, 7252], first_center=False))
+b.append(para('Den Übungsplan Tag für Tag bis zum 10. Dezember findest du im Übungsheft '
+              '(«Uebungsheft_Stromkrieg»), zusammen mit Kernsätzen, Hintergrundwissen und Selbsttest.', after=0))
 
 build(ROOT / 'vorbereitung' / 'Playbook_und_Vorbereitung_Stromkrieg.docx', b, 'Der Stromkrieg – Playbook und Vorbereitung')

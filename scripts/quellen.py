@@ -28,6 +28,16 @@ def reihenfolge_im_handout():
     return order
 
 
+def offene_seitenzahlen():
+    """(Stellen, Quellen, entwurf) zu fehlenden Seitenzahlen (\\citeoffen im Handout, ohne Kommentare).
+
+    entwurf ist True, solange \\entwurffalse nicht aktiv ist, die Lücken also rot als «S. ?» erscheinen.
+    """
+    text = '\n'.join(re.sub(r'(?<!\\)%.*', '', zeile) for zeile in HANDOUT.read_text(encoding='utf-8').splitlines())
+    keys = [k.strip() for m in re.finditer(r'\\citeoffen\{([^}]*)\}', text) for k in m.group(1).split(',')]
+    return len(keys), len(set(keys)), '\\entwurffalse' not in text
+
+
 class Zitate:
     def __init__(self, order=None):
         self.fixed = order is not None

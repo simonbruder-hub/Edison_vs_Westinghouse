@@ -151,6 +151,84 @@ TIPPS_AUSSPRACHE = [
     'Namen in einem deutschen Vortrag ruhig deutsch betonen; wichtig ist, dass sie sicher klingen',
 ]
 
+# Mögliche Fragen nach dem Vortrag mit kurzen Antworten (Playbook: alle; Übungsheft: die mit True)
+FRAGEN = [
+    (True, 'Was hat der Stromkrieg mit der Weltmacht USA zu tun?',
+     'Er fällt genau in die Jahre, in denen die USA Grossbritannien als grösste Industriemacht überholten '
+     '(Folie 3). Billiger Wechselstrom trieb die Fabriken an, und aus dem Streit wuchsen Weltkonzerne wie '
+     'General Electric und Westinghouse, finanziert von Bankiers wie J. P. Morgan. Das ist typisch für das '
+     'Gilded Age: wenig Staat, viel Kapital, harte Patentkämpfe. Aber: Strom war ein Grund unter mehreren, '
+     'neben Stahl, Bahn und dem grossen Binnenmarkt.'),
+    (True, 'War Wechselstrom nicht doch gefährlicher?',
+     'Teilweise ja: Bei gleicher Spannung löst Wechselstrom mit 50 oder 60 Hz leichter Herzkammerflimmern aus '
+     'als Gleichstrom. Gefährlich ist vor allem die hohe Spannung; darum wird sie vor dem Haus wieder '
+     'heruntertransformiert. Edisons Sorge war also nicht erfunden, aber er übertrieb sie, weil es seinem '
+     'Geschäft half.'),
+    (True, 'War der Stromkrieg wirklich ein Duell Edison gegen Tesla?',
+     'Es war der Kampf ihrer beiden Systeme: Edisons Gleichstrom gegen Teslas Wechselstrom. Geführt haben '
+     'ihn aber vor allem die Firmen: Edison General Electric gegen Westinghouse, das mit Teslas Patenten '
+     'arbeitete. Tesla lieferte die Erfindung, Westinghouse Fabriken, Netze und Geld.'),
+    (True, 'Was genau hat Tesla erfunden?',
+     'Ein Wechselstromsystem mit mehreren Phasen und dem Drehfeldmotor, 1888 patentiert. Damit konnten '
+     'Motoren mit Wechselstrom laufen, also auch Fabriken. Den Wechselstrom selbst und den Transformator '
+     'gab es schon; das Drehfeld fand Galileo Ferraris in Turin zur selben Zeit.'),
+    (True, 'Hat Edison Tesla um 50’000 Dollar betrogen?',
+     'Belegt ist das nicht. In Teslas eigenem Bericht von 1919 machte «der Manager» das Versprechen, nicht '
+     'Edison. Sicher ist nur: Die beiden trennten sich nach sechs Monaten, und Edison wollte vom '
+     'Wechselstrom nichts wissen.'),
+    (True, 'War Edison der Bösewicht?',
+     'Nein. Edison baute 1882 mit Pearl Street eines der ersten Stromnetze und hielt Hochspannung ehrlich für '
+     'gefährlich; 1889 starben tatsächlich Menschen an Leitungen über New York. Er hielt aber auch an '
+     'Gleichstrom fest, weil sein Geschäft daran hing, und sein Lager unterstützte Browns Tierversuche.'),
+    (True, 'Wer hat den Stromkrieg gewonnen?',
+     'Das System: Wechselstrom. Bei den Firmen Westinghouse und General Electric, die ab 1896 ihre Patente '
+     'teilten. Edison verlor 1892 die Kontrolle über seine Firma, sein Name verschwand aus dem '
+     'Firmennamen. Tesla verzichtete 1891 auf Lizenzgebühren und starb 1943 in Geldnot.'),
+    (True, 'Warum kehrt Gleichstrom heute zurück?',
+     'Heute kann Leistungselektronik auch Gleichstrom umspannen; das ging um 1890 nicht. Über sehr lange '
+     'Strecken und in Seekabeln verliert Hochspannungs-Gleichstrom (HGÜ) weniger als Wechselstrom. Akkus, '
+     'Solaranlagen und Elektronik arbeiten ohnehin mit Gleichstrom.'),
+    (False, 'Warum stieg Edison nicht einfach auf Wechselstrom um?',
+     'Er hatte Kraftwerke, Patente und Geräte für Gleichstrom gebaut, und er hielt Hochspannung ehrlich '
+     'für gefährlich. Ein Wechsel hätte sein Geschäft entwertet. Seine Firma stieg trotzdem um: als '
+     'General Electric, nach der Fusion von 1892.'),
+    (False, 'Warum zeigst du ein Bild von Edison und Brush, wenn es um Edison und Tesla geht?',
+     'Das Bild stammt von 1880, Jahre bevor Tesla nach New York kam. Es zeigt zweierlei: Edison hatte von '
+     'Anfang an Rivalen, und schon damals stellte man den Wettbewerb als Duell zweier Erfinder dar. Am '
+     'Ende landeten Brushs und Edisons Firma 1892 beide in General Electric. Entschieden haben also Firmen '
+     'und Kapital, nicht ein Duell; dasselbe gilt für «Edison gegen Tesla».'),
+    (False, 'Warum haben die USA 60 Hz und Europa 50 Hz?',
+     'Nach gängiger Darstellung stellte Westinghouse um 1890 auf 60 Hz um, auch weil Teslas Motoren damit '
+     'besser liefen; in Europa setzte die AEG nach Lauffen–Frankfurt 50 Hz durch. Die Einzelheiten sind in '
+     'der Literatur nicht ganz sicher; heute sind beide Frequenzen technisch gleichwertig.'),
+    (False, 'Wer war der bessere Erfinder?',
+     'Das lässt sich nicht messen. Edison war ein Tüftler und Unternehmer mit grossem Labor, Tesla ein '
+     'Theoretiker. Für weite Strecken hatte Tesla die bessere Technik; Edison hatte den Namen und das erste Netz in New York.'),
+    (False, 'Warum haben die USA 120 Volt und wir 230 Volt?',
+     'Die USA blieben bei der tiefen Spannung aus der Anfangszeit, die auf Edisons rund 110 Volt '
+     'zurückgeht. In Europa setzte man später höhere Spannungen durch, weil dafür dünnere Kupferleitungen '
+     'reichen.'),
+    (False, 'Gab es den Stromkrieg auch in Europa?',
+     'Weniger heftig. 1891 zeigte die Übertragung von Lauffen nach Frankfurt über 175 km, dass Drehstrom '
+     'funktioniert, mit der Maschinenfabrik Oerlikon. Im selben Jahr gründete Charles E. L. Brown in Baden '
+     'die BBC, die 1988 mit ASEA zu ABB wurde.'),
+    (False, 'War das wirklich der erste Standardkrieg?',
+     'Nein. Schon in den 1840er-Jahren stritten britische Bahngesellschaften um die Spurweite. Der '
+     'Stromkrieg ist aber der prägende Standardkrieg der Elektrifizierung.'),
+    (False, 'Warum zeigt die Grafik nur vier Jahre?',
+     'Bairoch schätzt die Anteile nur für Stichjahre. Die Linien verbinden diese Punkte. Sicher ist '
+     'deshalb nur: Die USA überholten Grossbritannien zwischen 1880 und 1900.'),
+    (False, 'Woher weisst du, dass die Geschichte mit dem Elefanten falsch ist?',
+     'Aus den Edison Papers der Rutgers University, einem Archiv mit Edisons Briefen und Akten. Es gibt '
+     'keinen Beleg für Edisons Beteiligung; nur seine Filmfirma filmte die Tötung 1903.'),
+    (False, 'Ist das Bild auf Folie 1 echt?',
+     'Ja, ein Stich von William Allen Rogers für «Harper’s Weekly» von 1889. Nur Kamerafahrt, Abdunkeln '
+     'und Aufleuchten im Video habe ich selbst gemacht.'),
+    (False, 'Wem gehört die HGÜ-Technik von ASEA heute?',
+     'ABB hat das Stromnetzgeschäft 2020 an Hitachi verkauft. Es heisst heute Hitachi Energy und sitzt in '
+     'Zürich.'),
+]
+
 
 def notiz(key, text):
     """Sprechernotiz für PowerPoint; text wandelt {schluessel} in Quellennummern um."""

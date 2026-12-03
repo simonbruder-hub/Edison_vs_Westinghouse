@@ -34,12 +34,14 @@ Morph, Animationen und Video laufen in PowerPoint 2019 oder Microsoft 365. Die P
   zur Diskussion und drei zur Aussprache der englischen Namen; dieselben Stichpunkte stehen als Sprechernotizen in der
   PowerPoint
 - `Playbook_und_Vorbereitung_Stromkrieg.docx` – Ablauf Folie für Folie, Hinweise zu Video und Bildern, Checkliste,
-  **Stand der Quellen** (was geprüft ist und was noch zu prüfen ist), Prüfprotokoll, mögliche Fragen, Lese- und
+  **Stand der Quellen** (Überblick; Einzelheiten in der Quellen-Checkliste), Prüfprotokoll, mögliche Fragen, Lese- und
   Schauliste
 - `Uebungsheft_Stromkrieg.docx` / `.pdf` – zum Üben in der letzten Woche: die Geschichte in fünf Sätzen, was du
   verstanden haben musst, Kernsatz und Stichworte pro Folie, Hintergrundwissen (Personen, Jahreszahlen, Zahlen,
   Stolpersteine), Selbsttest, wahrscheinliche Fragen, was noch nachzulesen ist, Übungsplan bis zum 10. Dezember mit
   Zeitmarken
+- `Quellen_Checkliste_Stromkrieg.docx` / `.pdf` – für jede Quelle: was dort stehen muss, wo (Seite, PDF-Seite,
+  Suchwort), Zeile in `main.tex`, Link und was danach zu ändern ist; erledigte Seitenzahlen erscheinen mit Haken
 
 Gelb markierte Stellen im Literaturverzeichnis der langen Ausarbeitung sind Platzhalter, die noch ergänzt werden müssen.
 
@@ -77,6 +79,7 @@ das Video), die beiden Schriften und für die PDFs der Folien LibreOffice.
 | `scripts/karteikarten.py` | druckbare Karteikarten (`vorbereitung/Karteikarten_Stromkrieg.pdf`); bricht ab und nennt die Karte, wenn ihr Text nicht mehr auf die Karte passt |
 | `scripts/playbook.py`, `fhnw_docx.py` | Playbook im FHNW-Layout (`assets/vorlage_fhnw.docx`) |
 | `scripts/uebungsheft.py` | Übungsheft im selben Layout; Stichworte und Fragen aus `karten.py` |
+| `scripts/quellencheck.py` | Quellen-Checkliste; liest Zeilen und Stand aus `main.tex` und bricht ab, wenn eine offene Seitenzahl fehlt |
 | `scripts/handout.js` | lange Ausarbeitung |
 
 In den Skripten steht eine Quelle als `{schluessel}`; daraus wird beim Erzeugen die Nummer `[n]`. Eine Quelle, die im

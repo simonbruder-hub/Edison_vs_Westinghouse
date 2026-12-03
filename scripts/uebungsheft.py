@@ -274,8 +274,8 @@ b.append(para('Weisst du etwas nicht: «Gute Frage, das habe ich nicht untersuch
 if ENTWURF and STELLEN:
     HANDOUT_PUNKT = (
         f'**Handout fertig machen (bis 8. Dezember).** Im Handout stehen noch {STELLEN} rote «S. ?» bei '
-        f'{QUELLEN_OFFEN} Quellen: Dort fehlen Seitenzahlen. Trag ein, was du findest (welche Seite wozu: Playbook, '
-        'Abschnitt «Quellen»). Devine {devine} und Tesla {tesla19} sind frei im Netz, Cole und Chandler {cole} hast du '
+        f'{QUELLEN_OFFEN} Quellen: Dort fehlen Seitenzahlen. Trag ein, was du findest (was wo steht: '
+        'Quellen-Checkliste). Devine {devine} und Tesla {tesla19} sind frei im Netz, Cole und Chandler {cole} hast du '
         'als PDF, die Bücher gibt es über swisscovery. Danach in main.tex bei «% \\entwurffalse» das Prozentzeichen '
         'löschen: Die roten Marken verschwinden. Drucke nie die Fassung mit den roten Fragezeichen.')
 else:

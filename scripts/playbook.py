@@ -108,65 +108,9 @@ b.append(para('Von hier aus konnte ich nur den Artikel aus «Der Radiologe» im 
               'Internetseiten waren gesperrt; bei einigen habe ich die Aussage über Suchtreffer bestätigt, die Seite '
               'selbst aber nicht gesehen. Alles Übrige stammt aus Fachwissen und muss an der Quelle geprüft werden. '
               'Im Handout sind fehlende Seitenzahlen rot markiert.', after=100))
-b.append(table(zeilen([
-    ['{edpCW}', 'Edison Papers, «The current wars»', 'nicht geöffnet',
-     'Datierung «späte 1880er- und frühe 1890er-Jahre»; Zugriffsdatum eintragen.'],
-    ['{pearl}', 'ETHW, Pearl Street Station', 'Zahlen über Suchtreffer',
-     'Rund 85 Kunden, 400 Lampen, Versorgungsgebiet eine Viertelquadratmeile (0,65 km²).'],
-    ['{jonnes}', 'Jonnes, *Empires of Light*', 'nicht eingesehen',
-     'Seitenzahlen: Morgan als Geldgeber Edisons; Gaulard und Gibbs (US-Rechte bei Westinghouse); Patentprozesse; '
-     'Fusion 1892; Niagara–Buffalo und Patentabkommen 1896; Kraftwerk alle paar Kilometer.'],
-    ['{kaick}', 'van Kaick und Bachert, Der Radiologe', 'Volltext gelesen',
-     'Erledigt: S. 993–994 belegen Herkunft und Studium, 1884 bei Edison und die Trennung nach sechs Monaten, den '
-     'Patentverkauf im Juli 1888, Chicago und Niagara 1893, die Einheit Tesla (1960), 0,35–3 T, den Autohersteller '
-     '(2003) und Teslas Tod 1943 in Geldnot.'],
-    ['{hughes58}', 'Hughes, Aufsatz zu Harold P. Brown', 'nicht eingesehen',
-     'Seitenzahlen: Tierversuche mit Hilfe aus Edisons Labor; elektrischer Stuhl; Generator über Dritte beschafft.'],
-    ['{edison89}', 'Edison, «The dangers of electric lighting» (1889)', 'Titel und Seiten über Suchtreffer',
-     'Wortlaut und Seite des Satzes «There is no plea which will justify the use of high-tension and alternating '
-     'currents …» (JSTOR oder Bibliothek).'],
-    ['{nyt31}', 'New York Times, 19. Okt. 1931', 'Titel und Datum über Suchtreffer; Wortlaut je nach Abdruck verschieden',
-     'Teslas Satz mit der Nadel im Heuhaufen und den 90 Prozent im Original nachlesen; Seite eintragen.'],
-    ['{natgeo}', 'National Geographic History, «Edison and Tesla»', 'Titel und Heft über Suchtreffer',
-     'Autorin oder Autor und Datum eintragen (Heft Juli/August 2016). Die Bildlegenden hast du mir geschickt.'],
-    ['{essig}', 'Essig, *Edison and the Electric Chair*', 'nicht eingesehen',
-     'Seitenzahlen: erste Hinrichtung, 6. August 1890, William Kemmler, Auburn; Tod des Arbeiters John Feeks im '
-     'Oktober 1889 (Kapitel 17).'],
-    ['{carlson}', 'Carlson, *Tesla*', 'nicht eingesehen',
-     'Seitenzahlen: Verzicht auf Lizenzgebühren 1891; Galileo Ferraris und das Drehfeld (1885–1888). Falls du das '
-     'Blitz-Foto erwähnst (Karte 11): Doppelbelichtung, Colorado Springs 1899.'],
-    ['{cole}', 'Cole und Chandler (hast du als PDF)', 'nur Zusammenfassung bekannt',
-     'Seitenzahl: Westinghouse ignorierte, bestritt und entkräftete die Vorwürfe.'],
-    ['{bairoch}', 'Bairoch, Industrialisierungsniveaus', 'nicht eingesehen',
-     'Tabelle und Seite der Anteile für 1860, 1880, 1900 und 1913 (Hinweis ohne Gewähr: Tab. 10, S. 296).'],
-    ['{devine}', 'Devine, «From shafts to wires»', 'Zahlen über Suchtreffer',
-     'Seitenzahlen für 5 % → 78 % und 1,3 % / 3,1 %. Frei im Netz: gwern.net/doc/economics/automation/1983-devine.pdf.'],
-    ['{abb}', 'ABB, «Tesla gegen Edison»', 'Zitat über Suchtreffer',
-     'Wortlaut «grausame Experimente mit Hunden, Pferden und sogar einem Elefanten», Autor und Datum (31.10.2023).'],
-    ['{topsy}', 'Edison Papers, «Myth buster: Topsy»', 'nicht geöffnet',
-     'Topsy starb 1903; keine Beteiligung Edisons; nur die Filmfirma filmte.'],
-    ['{steig}', 'HLS, Charles E. L. Brown', 'nicht geöffnet', 'Lauffen–Frankfurt 1891 über 175 km mit der MFO.'],
-    ['{iec}', 'IEC, World plugs', 'nicht geöffnet', 'Titel der Seite; Schweiz 230 V / 50 Hz, USA 120 V / 60 Hz.'],
-    ['{tesla19}', 'Tesla, «My inventions», Teil IV (1919)', 'Stelle über Suchtreffer',
-     'Titel, Heft und Seite von Teil IV; Satz «the Manager had promised me fifty thousand dollars … practical joke» '
-     '(frei im Netz).'],
-    ['{gotland}', 'ETHW, Gotland-Verbindung', 'nicht geöffnet', '1954, erste kommerzielle HGÜ-Verbindung, gebaut von ASEA.'],
-    ['{bnetza}', 'Bundesnetzagentur, SuedLink (2025)', 'Meldung über Suchtreffer',
-     'Rund 700 km, Windstrom von Nord nach Süd, Inbetriebnahme Ende 2028; sonst eine Seite von TenneT oder TransnetBW.'],
-    ['{nacs}', 'Joint Office, SAE J3400', 'Aussage über Suchtreffer',
-     'Titel und Datum der Meldung (19.12.2023); Ladestecker von Tesla wird zur Norm SAE J3400.'],
-    ['{lee}', 'New York Times, City Room, 14.11.2007', 'Ereignis über AP-Meldungen bestätigt',
-     'Abschaltung des letzten Gleichstromanschlusses durch Con Edison am 14. November 2007 im Original nachlesen.'],
-    ['{met}', 'The Met, Katalog: Currier & Ives, «The Electric Light»', 'Angaben über Suchtreffer',
-     'Titel, Jahr 1880 und Bildbeschreibung: Edison in New Jersey, Brush in Manhattan und Brooklyn.'],
-    ['{ech}', 'Encyclopedia of Cleveland History, Brush Electric Co.', 'Angaben über Suchtreffer',
-     'Kauf durch Thomson-Houston 1889 und General Electric 1892 (andere Artikel dort nennen 1891).'],
-    ['{srf}', 'SRF Kultur, Romane über Edison', 'Artikel über Suchtreffer',
-     'Autorin oder Autor und Datum eintragen; beide Romane werden dort vorgestellt.'],
-    ['{david92}', 'David, «Heroes, herds and hysteresis»', 'nicht eingesehen', 'Seitenzahl zur Pfadabhängigkeit.'],
-]), [600, 2450, 1700, 4502], head=['Nr.', 'Quelle', 'Stand', 'Das prüfst du'], sz=18))
-b.append(para('Hast du eine Seitenzahl gefunden, ersetzt du im Overleaf-Projekt \\citeoffen{…} durch \\cite[Seite]{…}. '
-              'Sind alle eingetragen, aktivierst du in main.tex die Zeile \\entwurffalse.', sz=18, after=200))
+b.append(para('Was du in welcher Quelle prüfst, wo die Stelle steht (Seite, PDF-Seite, Suchwort) und was du '
+              'danach änderst, steht für alle Quellen in der Quellen-Checkliste («Quellen_Checkliste_Stromkrieg»).',
+              after=200))
 
 b.append(heading('Deine zusätzlichen Links'))
 b.append(table(zeilen([

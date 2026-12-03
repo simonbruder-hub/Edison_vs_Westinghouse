@@ -31,14 +31,14 @@ def rich(text, sz=20):
                    run(p, sz=sz) for p in parts if p)
 
 
-def para(text='', b=False, sz=20, jc=None, after=120, ind=None, keep=False):
+def para(text='', b=False, sz=20, jc=None, after=120, ind=None, keep=False, lines=False):
+    """Absatz; keep = mit dem nächsten Absatz zusammenhalten, lines = Absatz nicht über zwei Seiten verteilen."""
     ppr = f'<w:spacing w:before="0" w:after="{after}" w:line="264" w:lineRule="auto"/>'
     if ind:
         ppr += f'<w:ind w:left="{ind[0]}" w:hanging="{ind[1]}"/>'
     if jc:
         ppr += f'<w:jc w:val="{jc}"/>'
-    if keep:
-        ppr = '<w:keepNext/>' + ppr
+    ppr = ('<w:keepNext/>' if keep else '') + ('<w:keepLines/>' if lines else '') + ppr
     body = run(text, b=True, sz=sz) if b else rich(text, sz)
     return f'<w:p><w:pPr>{ppr}</w:pPr>{body}</w:p>'
 

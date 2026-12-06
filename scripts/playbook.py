@@ -64,6 +64,10 @@ b.append(punkte([
     '**Falls PowerPoint das Video nicht anzeigt:** Vorschaubild löschen und neu einfügen: Einfügen → Video → '
     '«Onlinevideo» → Adresse oben. Ohne Internet geht es nur mit einer MP4-Datei (Einfügen → Video → «Dieses '
     'Gerät») und nur, wenn du das Video legal herunterladen darfst.',
+    '**Fassung ohne Video:** «Praesentation_Stromkrieg_Bruder_ohne_Video» hat dieselben 13 Folien. Nur Folie 6 zeigt '
+    'statt des Films drei Felder (Drehfeld, Motor, Fabrik), die von selbst erscheinen; der Bildnachweis nennt kein '
+    'Video. Dazu gehört die Karteikarte «6 ohne Video», die du gegen Karte 6 tauschst. Zeitplan und alle anderen '
+    'Karten bleiben gleich. Nimm sie, wenn es im Raum kein Internet gibt oder du lieber ohne Film vorträgst.',
     '**Bilder:** Die drei Bilder stammen aus dem Artikel von National Geographic {natgeo}; die Bildnachweise stehen '
     'direkt am Bild und auf der letzten Folie. Im Handout stehen nur Karikatur und Hinrichtung; das Nachtbild von 1889 '
     'ist auf Folie 1. Für Vortrag und Handout im Unterricht ist das mit Quellenangabe üblich. '
@@ -90,7 +94,8 @@ b.append(punkte([
     'du zuerst das Video, dann bei Folie 3 (nur 1913, ohne Fabrikzahlen), bei Folie 10 (nur Lauffen–Frankfurt) und bei '
     'Folie 12 (nur Steckdose und Con Edison).',
     'Klicks: Video (Folie 1; der Titel erscheint von selbst), Kennzahl (3), Geldgeber (4), Wechselstrom und Merksatz '
-    '(5), YouTube-Video (6, direkt auf das Video klicken), Europa (10), Mythen (11), Fazit (13). Alles andere läuft '
+    '(5), YouTube-Video (6, direkt auf das Video klicken; ohne Video kein Klick), Europa (10), Mythen (11), Fazit '
+    '(13). Alles andere läuft '
     'von selbst. Morph, Animationen und Video '
     'funktionieren nur in PowerPoint 2019 oder Microsoft 365; einmal am Präsentationsrechner durchklicken.',
     'Diese Zahlen müssen sitzen: 1882, 1884, 1888, 1890, 1892, 1893, 1896 · 32 % · 5 % → 78 % · 2007.',

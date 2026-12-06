@@ -2,7 +2,7 @@
 
 Eingabe:  assets/folien_struktur.pptx (25 Folien aus der Slidesgo-Vorlage «Reconstruction Era and the Gilded Age»),
           die Bilder aus latex/handout/bilder und das Titelvideo (scripts/titelvideo.py)
-Ausgabe:  abgabe/Praesentation_Stromkrieg_Bruder.pptx und …_mit_Diskussion.pptx
+Ausgabe:  abgabe/Praesentation_Stromkrieg_Bruder.pptx, …_mit_Diskussion.pptx und …_ohne_Video.pptx
 Aufruf:   python3 scripts/praesentation_vorlage.py
 Sprechernotizen: die Karteikarten aus scripts/karten.py.
 Aufbau (Geschichte, kein technischer Vortrag): 13 Folien mit Kernaussagen als Überschriften, danach der Anhang.
@@ -41,6 +41,7 @@ SERIF, SANS = 'Libre Baskerville', 'Source Sans 3'
 STRUKTUR = ROOT / 'assets' / 'folien_struktur.pptx'
 OUT_OHNE = ROOT / 'abgabe' / 'Praesentation_Stromkrieg_Bruder.pptx'
 OUT_MIT = ROOT / 'abgabe' / 'Praesentation_Stromkrieg_Bruder_mit_Diskussion.pptx'
+OUT_OHNE_VIDEO = ROOT / 'abgabe' / 'Praesentation_Stromkrieg_Bruder_ohne_Video.pptx'
 BILDER = ROOT / 'latex' / 'handout' / 'bilder'
 PORTRAETS = ROOT / 'assets' / 'portraets'  # edison.jpg, tesla.jpg und nachweis.json (gemeinfreie Fotos)
 VIDEO, POSTER = ROOT / 'assets' / 'titelvideo.mp4', ROOT / 'assets' / 'titelvideo_poster.jpg'
@@ -340,6 +341,8 @@ F_Q4 = kopie(prs, S[I_Q3])          # vierte Quellenfolie
 F_BILD = kopie(prs, S[I_Q3])        # Bildnachweis
 F_DISKUSSION = kopie(prs, S[I_Q2])  # nur Fassung mit Diskussion: drei Fragen nach dem Fazit
 F_VIDEO = kopie(prs, S[I_Q1])       # Onlinevideo «Tesla: Gegen den Strom»
+F_MOTOR = kopie(prs, S[I_WARUM])    # Fassung ohne Video: Folie 6 mit drei Feldern statt Film
+F_BILD_OHNE_VIDEO = kopie(prs, S[I_Q3])  # Bildnachweis der Fassung ohne Video
 TITEL_PT = 24                       # Überschriften sind Kernaussagen und dürfen zweizeilig sein
 
 
@@ -763,6 +766,13 @@ drei_spalten(S[I_WARUM], (['Kosten und Kapital entschieden –', 'die Kampagne v
     ('Kampagne', 'Ignoriert, bestritten, mit besserer Technik widerlegt {cole}'),
 ], K('warum'))
 
+# ---------- 6 in der Fassung ohne Video: Teslas Motor in drei Feldern (gleiche Aussage, gleiche Zeit) ----------
+drei_spalten(F_MOTOR, ('Teslas Motor: Wechselstrom für die Fabrik', TITEL_PT), [
+    ('Drehfeld', 'Zeitlich versetzte Wechselströme erzeugen ein drehendes Magnetfeld'),
+    ('Motor', 'Das Feld nimmt den Läufer mit: Teslas Drehfeldmotor, Patente 1888 {kaick}'),
+    ('Fabrik', 'Wechselstrom treibt nun Maschinen an, nicht nur Lampen {kaick}'),
+], K('motor'))
+
 # ---------- 8 Hauptteil: Blick nach Europa (Länge der Übertragung als Balken) ----------
 s = F_EUROPA
 fill(s, {2340: (['Wechselstrom war keine rein', 'amerikanische Erfindung'], TITEL_PT),
@@ -907,31 +917,43 @@ for k, s in enumerate(QUELLENFOLIEN):
         place(sh[sid], x, 1.6, 3.47, 3.3, anchor='t')
         space_after(sh[sid].text_frame, 5)
     textbox(s, 'Hinweis', 1.25, 1.24, 7.5, 0.3, [('Nummern wie im Handout', SANS, 11, False, True)])
-s = F_BILD
 PORTRAETS_TEXT = ''
 if portraet('edison') or portraet('tesla'):  # Fotos nur mit Nachweis (Fotograf, Jahr, Fundort)
     nachweis_datei = PORTRAETS / 'nachweis.json'
     assert nachweis_datei.exists(), 'Porträts ohne assets/portraets/nachweis.json: Bildnachweis ergänzen.'
     PORTRAETS_TEXT = ' Porträts: ' + '; '.join(json.loads(nachweis_datei.read_text(encoding='utf-8')).values()) + '.'
-fill(s, {2340: ('Bildnachweis: Herkunft aller Bilder', TITEL_PT)}, 'Anhang – nur bei Nachfragen zeigen.')
-sh = shapes_by_id(s)
-for sid, x, zeilen in (
-    (2342, 1.25, ['Folien 1, 2, 6 und 13: William Allen Rogers, Stich für «Harper’s Weekly», 1889; De Agostini/Getty '
-                  'Images, aus {natgeo}. Kamerafahrt, Abdunkeln und Aufleuchten im Video sowie das Vorschaubild auf '
-                  'Folie 6: eigene Bearbeitung.',
-                  'Folie 3: Grafik zur Weltindustrie, eigene Darstellung nach {bairoch}.',
-                  'Folien 4 und 5:' + PORTRAETS_TEXT + ' Schriftzug der Westinghouse Electric Company (spätes '
-                  '19. Jahrhundert): logos-world.net.']),
-    (2341, 5.28, ['Folie 6: Video «Tesla: Gegen den Strom», YouTube: ' + YOUTUBE_LINK + '.',
-                  'Folie 7: Auburn 1890, kolorierte Illustration; Granger/Cordon Press, aus {natgeo}.',
-                  'Folie 11: Currier & Ives, «The Electric Light», Lithografie, 1880 {met}; MPI/Getty Images, aus '
-                  '{natgeo}.']),
-):
-    set_paras(sh[sid].text_frame, zeilen, 11, rich=True)
-    place(sh[sid], x, 1.64, 3.47, 3.2, anchor='t')
-    space_after(sh[sid].text_frame, 8)
-textbox(s, 'Hinweis', 1.25, 1.24, 7.5, 0.3,
-        [('Bilder nur für den Unterricht; die Rechte liegen bei Agenturen, Archiven und Westinghouse', SANS, 11, False, True)])
+
+
+def bildnachweis(s, mit_video):
+    """Letzte Folie: Herkunft aller Bilder; ohne Video entfällt die Zeile zu YouTube."""
+    fill(s, {2340: ('Bildnachweis: Herkunft aller Bilder', TITEL_PT)}, 'Anhang – nur bei Nachfragen zeigen.')
+    sh = shapes_by_id(s)
+    stich = ('Folien 1, 2, 6 und 13: William Allen Rogers, Stich für «Harper’s Weekly», 1889; De Agostini/Getty Images, '
+             'aus {natgeo}. Kamerafahrt, Abdunkeln und Aufleuchten im Video sowie das Vorschaubild auf Folie 6: eigene '
+             'Bearbeitung.' if mit_video else
+             'Folien 1, 2 und 13: William Allen Rogers, Stich für «Harper’s Weekly», 1889; De Agostini/Getty Images, '
+             'aus {natgeo}. Kamerafahrt, Abdunkeln und Aufleuchten im Video: eigene Bearbeitung.')
+    rechts = (['Folie 6: Video «Tesla: Gegen den Strom», YouTube: ' + YOUTUBE_LINK + '.'] if mit_video else [])
+    rechts += ['Folie 7: Auburn 1890, kolorierte Illustration; Granger/Cordon Press, aus {natgeo}.',
+               'Folie 11: Currier & Ives, «The Electric Light», Lithografie, 1880 {met}; MPI/Getty Images, aus '
+               '{natgeo}.']
+    for sid, x, zeilen in (
+        (2342, 1.25, [stich,
+                      'Folie 3: Grafik zur Weltindustrie, eigene Darstellung nach {bairoch}.',
+                      'Folien 4 und 5:' + PORTRAETS_TEXT + ' Schriftzug der Westinghouse Electric Company (spätes '
+                      '19. Jahrhundert): logos-world.net.']),
+        (2341, 5.28, rechts),
+    ):
+        set_paras(sh[sid].text_frame, zeilen, 11, rich=True)
+        place(sh[sid], x, 1.64, 3.47, 3.2, anchor='t')
+        space_after(sh[sid].text_frame, 8)
+    textbox(s, 'Hinweis', 1.25, 1.24, 7.5, 0.3,
+            [('Bilder nur für den Unterricht; die Rechte liegen bei Agenturen, Archiven und Westinghouse', SANS, 11,
+              False, True)])
+
+
+bildnachweis(F_BILD, mit_video=True)
+bildnachweis(F_BILD_OHNE_VIDEO, mit_video=False)
 
 # ---------- Übergänge: kreativ, aber jeder mit Bedeutung ----------
 # Aus Schwarz ins Titelbild; Morph, wo etwas weitergeht (Titelbild → These, Porträts → Systeme, Zeitstrahl);
@@ -939,12 +961,13 @@ textbox(s, 'Hinweis', 1.25, 1.24, 7.5, 0.3,
 for folie, art, dauer in (
         (S[I_INTRO], 'fade_schwarz', 1500), (S[I_LEITFRAGE], 'morph', 1500), (S[I_CHART], 'fade', 700),
         (S[I_FIRMEN], 'galerie', 1200), (S[I_SPANNUNG], 'morph', 1200), (F_VIDEO, 'fade_schwarz', 1000),
+        (F_MOTOR, 'fade_schwarz', 1000),
         (S[I_V1], 'schwenken', 1000),
         (S[I_V2], 'morph', 1400), (S[I_WARUM], 'fade', 700), (F_EUROPA, 'schwenken', 1000),
         (S[I_MYTHEN], 'aufdecken', 1000), (S[I_HEUTE], 'fade', 700), (FAZIT_FOLIE, 'fade_schwarz', 1000),
         (F_DISKUSSION, 'fade_schwarz', 1000)):
     set_transition(folie, art, dauer)
-for folie in (*QUELLENFOLIEN, F_BILD):
+for folie in (*QUELLENFOLIEN, F_BILD, F_BILD_OHNE_VIDEO):
     set_transition(folie, 'fade', 400)
 
 # ---------- Aufräumen ----------
@@ -955,15 +978,34 @@ for slide in S:  # Die Vorlage nennt an einzelnen Stellen die ältere Schrift «
 prs.core_properties.title = 'Der Stromkrieg – Edison vs. Tesla und die Rolle von George Westinghouse'
 prs.core_properties.author = 'Simon Bruder'
 
-FOLIEN = [S[I_INTRO], S[I_LEITFRAGE], S[I_CHART], S[I_FIRMEN], S[I_SPANNUNG], F_VIDEO, S[I_V1], S[I_V2], S[I_WARUM],
-          F_EUROPA, S[I_MYTHEN], S[I_HEUTE], FAZIT_FOLIE, F_DISKUSSION, *QUELLENFOLIEN, F_BILD]
-ordne(prs, FOLIEN)
-prs.save(OUT_MIT)
-print('OK', OUT_MIT, len(prs.slides), 'Folien')
-# Hauptfassung: ohne die Diskussionsfolie
-liste = prs.slides._sldIdLst
-weg = next(el for el in liste if prs.part.related_part(el.rId) is F_DISKUSSION.part)
-prs.part.drop_rel(weg.rId)
-liste.remove(weg)
-prs.save(OUT_OHNE)
-print('OK', OUT_OHNE, len(prs.slides), 'Folien')
+HAUPTTEIL = [S[I_INTRO], S[I_LEITFRAGE], S[I_CHART], S[I_FIRMEN], S[I_SPANNUNG], F_VIDEO, S[I_V1], S[I_V2],
+             S[I_WARUM], F_EUROPA, S[I_MYTHEN], S[I_HEUTE], FAZIT_FOLIE]
+ANHANG = [*QUELLENFOLIEN, F_BILD]
+OHNE_VIDEO = [F_MOTOR if f is F_VIDEO else f for f in HAUPTTEIL] + [*QUELLENFOLIEN, F_BILD_OHNE_VIDEO]
+ordne(prs, HAUPTTEIL + [F_DISKUSSION] + ANHANG + [F_MOTOR, F_BILD_OHNE_VIDEO])  # alle Folien aller Fassungen
+
+
+def speichern(folien, ziel):
+    """Speichert nur diese Folien in dieser Reihenfolge; danach sind wieder alle da (für die nächste Fassung)."""
+    lst = prs.slides._sldIdLst
+    alle = [(el, prs.part.related_part(el.rId)) for el in lst]
+    teile = [f.part for f in folien]
+    for el, part in alle:
+        lst.remove(el)
+        if part not in teile:
+            prs.part.drop_rel(el.rId)  # sonst bliebe die Folie unsichtbar in der Datei
+    el_von = {part: el for el, part in alle}
+    for part in teile:
+        lst.append(el_von[part])
+    prs.save(ziel)
+    print('OK', ziel, len(prs.slides), 'Folien')
+    for el in list(lst):
+        lst.remove(el)
+    for el, part in alle:
+        el.set(qn('r:id'), prs.part.relate_to(part, RT.SLIDE))
+        lst.append(el)
+
+
+speichern(HAUPTTEIL + [F_DISKUSSION] + ANHANG, OUT_MIT)
+speichern(HAUPTTEIL + ANHANG, OUT_OHNE)        # Hauptfassung
+speichern(OHNE_VIDEO, OUT_OHNE_VIDEO)          # gleiche Folien, aber Folie 6 ohne Film

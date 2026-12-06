@@ -37,7 +37,8 @@ node scripts/handout.js                                         # lange Ausarbei
 
 # PDFs der Folien, des Übungshefts und der Checkliste; braucht LibreOffice
 if command -v soffice >/dev/null; then
-  for f in Praesentation_Stromkrieg_Bruder Praesentation_Stromkrieg_Bruder_mit_Diskussion; do
+  for f in Praesentation_Stromkrieg_Bruder Praesentation_Stromkrieg_Bruder_mit_Diskussion \
+           Praesentation_Stromkrieg_Bruder_ohne_Video; do
     soffice --headless --convert-to pdf --outdir "$PWD/abgabe" "$PWD/abgabe/$f.pptx" >/dev/null
   done
   for f in Uebungsheft_Stromkrieg Quellen_Checkliste_Stromkrieg; do

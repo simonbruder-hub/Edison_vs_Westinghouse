@@ -9,7 +9,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from karten import AUSSPRACHE, DISKUSSION, HAUPTTEIL, KARTEN, TIPPS_AUSSPRACHE
+from karten import AUSSPRACHE, DISKUSSION, ERSATZ, HAUPTTEIL, KARTEN, TIPPS_AUSSPRACHE
 from quellen import ROOT, gemeinsame_zitate
 
 T = gemeinsame_zitate().text
@@ -46,12 +46,16 @@ def aussprache(teil, nr, von):
 
 
 def main():
-    inhalte = [karte(i + 1, KARTEN[key]) for i, key in enumerate(HAUPTTEIL + DISKUSSION)]
+    # Hauptteil, dann die Ersatzkarte der Fassung ohne Video, dann die Diskussion
+    reihe = [(str(i + 1), key) for i, key in enumerate(HAUPTTEIL)]
+    reihe += [(f'{HAUPTTEIL.index(ziel) + 1} ohne Video', key) for key, ziel in ERSATZ.items()]
+    reihe += [(str(len(HAUPTTEIL) + i + 1), key) for i, key in enumerate(DISKUSSION)]
+    inhalte = [karte(nr, KARTEN[key]) for nr, key in reihe]
     n = 3  # drei Karten; die Tipps stehen auf der letzten
     groesse = -(-len(AUSSPRACHE) // n)
     inhalte += [aussprache(AUSSPRACHE[i * groesse:(i + 1) * groesse], i + 1, n) for i in range(n)]
 
-    namen = [f'Karte {i + 1}' for i in range(len(HAUPTTEIL + DISKUSSION))] + [f'Aussprache {i + 1}' for i in range(n)]
+    namen = [f'Karte {nr}' for nr, _ in reihe] + [f'Aussprache {i + 1}' for i in range(n)]
     ecken = [(0, 0), (148.5, 0), (0, 105), (148.5, 105)]  # links oben, rechts oben, links unten, rechts unten (mm)
     seiten = []
     for start in range(0, len(inhalte), 4):

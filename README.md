@@ -17,6 +17,9 @@ Referat von Simon Bruder, Modul «Weltmacht USA» (Dozent: Stephan Schwarz), 10.
   ist eine Kernaussage. Übergänge: aus Schwarz ins Titelbild, Morph (Titelbild → These, Porträts → Systeme,
   Zeitstrahl), Galerie, Schwenken, Aufdecken; das Fazit steht wieder vor der leuchtenden Stadt. Folie 6 bindet das
   YouTube-Video «Tesla: Gegen den Strom» als Onlinevideo ein (braucht Internet; darunter der Link als Ersatz)
+- `Praesentation_Stromkrieg_Bruder_ohne_Video.pptx` / `.pdf` – dieselbe Präsentation ohne YouTube-Video (18 Folien):
+  Folie 6 zeigt Teslas Motor in drei Feldern (Drehfeld, Motor, Fabrik), dazu die Karteikarte «6 ohne Video»;
+  für einen Raum ohne Internet oder einen Vortrag ohne Film
 - `Praesentation_Stromkrieg_Bruder_mit_Diskussion.pptx` / `.pdf` – nur vorbereitet, eine Diskussion ist nicht
   geplant: dieselben Folien und nach dem Fazit eine Folie mit drei Fragen (19 Folien)
 - `Ausarbeitung_Stromkrieg_lang.docx` – ausführliche Ausarbeitung (34 Quellen) zur eigenen Vorbereitung
@@ -30,8 +33,8 @@ Morph, Animationen und Video laufen in PowerPoint 2019 oder Microsoft 365. Die P
 
 ## Vorbereitung (`vorbereitung/`)
 
-- `Karteikarten_Stromkrieg.pdf` – 19 Karteikarten (A6, vier pro A4-Seite): Stichpunkte für die 13 Folien, drei Karten
-  zur Diskussion und drei zur Aussprache der englischen Namen; dieselben Stichpunkte stehen als Sprechernotizen in der
+- `Karteikarten_Stromkrieg.pdf` – 20 Karteikarten (A6, vier pro A4-Seite): Stichpunkte für die 13 Folien, eine
+  Ersatzkarte «6 ohne Video», drei Karten zur Diskussion und drei zur Aussprache der englischen Namen; dieselben Stichpunkte stehen als Sprechernotizen in der
   PowerPoint
 - `Playbook_und_Vorbereitung_Stromkrieg.docx` – Ablauf Folie für Folie, Hinweise zu Video und Bildern, Checkliste,
   **Stand der Quellen** (Überblick; Einzelheiten in der Quellen-Checkliste), Prüfprotokoll, mögliche Fragen, Lese- und
@@ -90,7 +93,7 @@ nach Europa», eine vierte Quellenfolie und den Bildnachweis, lässt die übrige
 1 Titelbild (Video), 2 Kernthese und Leitfrage, 3 Weltindustrie, 4 Erfinder und Geldgeber, 5 Schaubild Gleichstrom
 gegen Wechselstrom, 6 YouTube-Video «Tesla: Gegen den Strom», 7–8 Verlauf, 9 Gründe, 10 Europa, 11 Mythen (mit der
 Karikatur von 1880), 12 «Und heute?», 13 Fazit, danach Quellen (4 Folien) und Bildnachweis. Die Fassung mit Diskussion hat nach dem Fazit eine zusätzliche
-Folie mit drei Fragen. Für den Morph im Zeitstrahl enthält Folie 7 auch die Stationen von Folie 8 (rechts ausserhalb des
+Folie mit drei Fragen; die Fassung ohne Video zeigt auf Folie 6 Teslas Motor in drei Feldern (Kopie der Vorlage von Folie 9) und einen Bildnachweis ohne YouTube. Für den Morph im Zeitstrahl enthält Folie 7 auch die Stationen von Folie 8 (rechts ausserhalb des
 Bildes) und umgekehrt.
 
 Die drei historischen Bilder stammen aus National Geographic History; die Bildnachweise stehen am Bild. Sie sind nur

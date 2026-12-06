@@ -7,7 +7,7 @@ Quellennummern: {schluessel} wird zu [n], mit denselben Nummern wie in Handout u
 from xml.sax.saxutils import escape
 
 from fhnw_docx import ROOT, build, heading, items, para, rich, table
-from karten import FRAGEN, HAUPTTEIL, KARTEN
+from karten import ERSATZ, FRAGEN, HAUPTTEIL, KARTEN
 from quellen import gemeinsame_zitate, offene_seitenzahlen
 
 T = gemeinsame_zitate().text
@@ -33,6 +33,8 @@ FOLIEN = {
                 '«Gleichstrom war sicherer, Wechselstrom billiger.»'),
     'video': ('YouTube-Video «Tesla: Gegen den Strom», Ausschnitt 0:00–0:35.',
               '«Teslas Motor machte Wechselstrom auch für Fabriken brauchbar.»'),
+    'motor': ('Fassung ohne Video: drei Felder (1 Drehfeld, 2 Motor, 3 Fabrik); sie erscheinen von selbst.',
+              '«Teslas Motor machte Wechselstrom auch für Fabriken brauchbar.»'),
     'verlauf1': ('Zeitstrahl 1882, 1884, 1888, 1890; kleines Bild der Hinrichtung von 1890.',
                  '«1882 bis 1890: Aus Edisons Mitarbeiter wurde ein Rivale.»'),
     'verlauf2': ('Der Zeitstrahl rollt weiter: 1891, 1892, 1893, 1896.',
@@ -48,7 +50,7 @@ FOLIEN = {
     'fazit': ('Wieder die nächtliche Stadt, abgedunkelt; zwei Spalten, die rechte per Klick; unten «Danke – Fragen?».',
               '«Gewonnen hat das billigere System mit dem stärkeren Geldgeber.» Danach der Schlusssatz.'),
 }
-assert set(FOLIEN) == set(HAUPTTEIL)
+assert set(FOLIEN) == set(HAUPTTEIL) | set(ERSATZ)
 
 
 def nummern(lst, sz=20, keep=False):
@@ -133,15 +135,20 @@ b.append(heading('3. Folie für Folie: Kernsatz und Stichworte'))
 b.append(para('Der Kernsatz ist das, was die Leute von der Folie mitnehmen sollen; meist steht er als Titel auf der '
               'Folie. Sag ihn in eigenen Worten, dann die Stichworte. Verlierst du den Faden: Kernsatz sagen, weiterklicken. '
               'Die Stichworte sind dieselben wie auf den Karteikarten; «Klick» heisst klicken.', sz=18, after=80))
-zeilen_folien = []
-for nr, key in enumerate(HAUPTTEIL, 1):
+def folienzeile(nr, key):
     k = KARTEN[key]
     sieht, kern = FOLIEN[key]
     links = f'**{nr} {k["folie"]}**\n{k["zeit"]}\n*{sieht}*'
     rechts = f'**Kernsatz:** {kern}\n' + '\n'.join(f'– {T(p)}' for p in k['punkte'])
     if k['weiter']:
         rechts += f'\n→ Überleitung: {T(k["weiter"])}'
-    zeilen_folien.append([links, rechts])
+    return [links, rechts]
+
+
+zeilen_folien = []
+for nr, key in enumerate(HAUPTTEIL, 1):
+    zeilen_folien.append(folienzeile(nr, key))
+    zeilen_folien += [folienzeile(nr, ersatz) for ersatz, ziel in ERSATZ.items() if ziel == key]
 b.append(table(zeilen_folien, [2700, 6552], head=['Folie, Zeit und Bild', 'Das sagst du'], first_center=False, sz=18))
 b.append(para('', after=160))
 
@@ -314,7 +321,7 @@ b.append(table([
     ['Mi 9.12.', '5. Durchlauf, nur noch Feinschliff. Karteikarten (Seiten 1–4) und Handout drucken; Folien auf '
      'USB-Stick, zusätzlich als PDF.', '45 Min.'],
     ['Do 10.12.', 'Morgens Einstieg, Kernsätze und Schlusssatz einmal laut. Früh im Raum: Folien starten, Video und '
-     'Internet testen. Handout erst am Schluss verteilen.', '20 Min.'],
+     'Internet testen; ohne Internet nimmst du die Fassung ohne Video. Handout erst am Schluss verteilen.', '20 Min.'],
 ], [1300, 6852, 1100], head=['Tag', 'Was', 'Dauer'], sz=18, keep=True))
 b.append(LUECKE)
 

@@ -37,7 +37,7 @@ KARTEN = {
         'Edison 1889: nichts rechtfertige Hochspannung {edison89}; im Oktober 1889 stirbt John Feeks in den '
         'Leitungen über Manhattan {essig}',
         'Klick: Merksatz. Fair bleiben: Edisons Sorge war echt und passte zu seinem Geschäft',
-    ], weiter='«Was Tesla dazu beitrug, zeigt ein kurzer Film.»'),
+    ], weiter='«Und was trug Tesla dazu bei?»'),
     'video': dict(folie='Video: Tesla – Gegen den Strom', zeit='2:55–3:45', punkte=[
         '«Teslas Drehfeldmotor von 1888 machte Wechselstrom auch für Fabriken brauchbar {kaick}. Was daraus '
         'wurde, zeigen 35 Sekunden Film.»',
@@ -45,6 +45,14 @@ KARTEN = {
         'Danach: «Filme machen aus Tesla gern einen Helden. Was die Quellen sagen, sehen wir gleich.»',
         'Läuft es nicht: Link unter dem Video oder einfach weiter; die Zeit steckt in der Reserve',
     ], weiter='«Zurück zu den Fakten: Wie lief der Streit ab?»'),
+    # Fassung ohne Video: ersetzt die Karte «video» (siehe ERSATZ)
+    'motor': dict(folie='Teslas Motor (Fassung ohne Video)', zeit='2:55–3:45', punkte=[
+        '«Teslas wichtigster Beitrag war nicht der Wechselstrom selbst, sondern ein Motor dafür.» {kaick}',
+        'Drehfeld: zeitlich versetzte Wechselströme erzeugen ein drehendes Magnetfeld',
+        'Motor: Das Feld nimmt den Läufer mit. Patente 1888; im Juli kauft sie Westinghouse {kaick}',
+        'Fabrik: Wechselstrom treibt nun Maschinen an, nicht nur Lampen; 1929 liefern Elektromotoren 78 % '
+        '(Folie 3) {devine}',
+    ], weiter='«Wie lief der Streit ab?»'),
     'verlauf1': dict(folie='1882–1890', zeit='3:45–4:30', punkte=[
         '1882 Pearl Street: 85 Kunden, 400 Lampen {pearl}',
         '1884 Tesla bei Edison, nach sechs Monaten getrennt {kaick}',
@@ -112,6 +120,7 @@ KARTEN = {
 HAUPTTEIL = ['titel', 'these', 'grafik', 'erfinder', 'systeme', 'video', 'verlauf1', 'verlauf2', 'warum',
              'europa', 'mythen', 'heute', 'fazit']
 DISKUSSION = ['frage1', 'frage2', 'frage3']  # nur in der Fassung mit Diskussion (Folie 14)
+ERSATZ = {'motor': 'video'}  # Fassung ohne Video: Karte «motor» statt «video» (gleiche Nummer, gleiche Zeit)
 
 # Aussprache der englischen Namen und Begriffe (Grossbuchstaben = betonte Silbe)
 AUSSPRACHE = [
@@ -233,7 +242,7 @@ FRAGEN = [
 def notiz(key, text):
     """Sprechernotiz für PowerPoint; text wandelt {schluessel} in Quellennummern um."""
     k = KARTEN[key]
-    nr = (HAUPTTEIL + DISKUSSION).index(key) + 1
+    nr = (HAUPTTEIL + DISKUSSION).index(ERSATZ.get(key, key)) + 1
     zeilen = [f'KARTE {nr} · {k["zeit"]} · {k["folie"]}']
     zeilen += [f'• {p}' for p in k['punkte']]
     if k['weiter']:

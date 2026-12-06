@@ -47,11 +47,13 @@ def heading(text):
     return para(text, b=True, after=80, keep=True)
 
 
-def items(lst, letters=True, sz=20):
+def items(lst, letters=True, sz=20, keep=False):
+    """Aufzählung; keep=True hält die Liste auf einer Seite (jeder Punkt «mit nächstem Absatz»)."""
     out = []
     for k, t in enumerate(lst):
         mark = f'{"abcdefgh"[k]})' if letters else '–'
-        out.append(f'<w:p><w:pPr><w:tabs><w:tab w:val="left" w:pos="720"/></w:tabs><w:spacing w:after="60" w:line="264" w:lineRule="auto"/>'
+        weiter = '<w:keepNext/>' if keep and k < len(lst) - 1 else ''
+        out.append(f'<w:p><w:pPr>{weiter}<w:tabs><w:tab w:val="left" w:pos="720"/></w:tabs><w:spacing w:after="60" w:line="264" w:lineRule="auto"/>'
                    f'<w:ind w:left="720" w:hanging="360"/></w:pPr>'
                    f'{run(mark, sz=sz)}<w:r><w:tab/></w:r>{rich(t, sz)}</w:p>')
     return ''.join(out)

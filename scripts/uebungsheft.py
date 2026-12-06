@@ -76,8 +76,8 @@ b = []
 b.append(para('Der Stromkrieg – Übungsheft', b=True, sz=36, jc='center', after=60))
 b.append(para('Vortrag am 10. Dezember 2026 · 10 Minuten (geplant 8:50, gut 1 Minute Reserve) · 13 Folien',
               jc='center', after=200))
-b.append(para('Mit diesem Heft übst du. Im Vortrag hast du die Karteikarten in der Hand; Technik, Quellen und alle '
-              'Fragen stehen im Playbook. Arbeite die Abschnitte der Reihe nach durch. Den Plan Tag für Tag findest du '
+b.append(para('Mit diesem Heft übst du. Den ausformulierten Text pro Folie hat das Drehbuch. Im Vortrag hast du '
+              'die Karteikarten in der Hand; Technik, Quellen und alle Fragen stehen im Playbook. Arbeite die Abschnitte der Reihe nach durch. Den Plan Tag für Tag findest du '
               'in Abschnitt 8. Keine Diskussion, keine Aufgaben für das Publikum: Nach dem Fazit kommen höchstens '
               'Fragen.', after=200))
 

@@ -31,6 +31,7 @@ node scripts/chart.js                                           # Grafik für di
 python3 scripts/praesentation_vorlage.py                        # beide Foliensätze (Nummern wie im Handout)
 python3 scripts/playbook.py                                     # Playbook und Vorbereitungsliste
 python3 scripts/uebungsheft.py                                  # Übungsheft für die letzte Woche
+python3 scripts/drehbuch.py                                     # Drehbuch: Sprechtext pro Folie
 python3 scripts/quellencheck.py                                 # Quellen-Checkliste (Zeilen aus main.tex)
 python3 scripts/karteikarten.py                                 # Karteikarten zum Ausdrucken (braucht latexmk)
 node scripts/handout.js                                         # lange Ausarbeitung (eigene Nummerierung)
@@ -41,7 +42,7 @@ if command -v soffice >/dev/null; then
            Praesentation_Stromkrieg_Bruder_ohne_Video; do
     soffice --headless --convert-to pdf --outdir "$PWD/abgabe" "$PWD/abgabe/$f.pptx" >/dev/null
   done
-  for f in Uebungsheft_Stromkrieg Quellen_Checkliste_Stromkrieg; do
+  for f in Uebungsheft_Stromkrieg Drehbuch_Stromkrieg Quellen_Checkliste_Stromkrieg; do
     soffice --headless --convert-to pdf --outdir "$PWD/vorbereitung" "$PWD/vorbereitung/$f.docx" >/dev/null
   done
 else

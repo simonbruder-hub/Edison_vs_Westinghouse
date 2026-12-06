@@ -233,6 +233,37 @@ b.append(para('Mit dieser Liste machst du das Handout fertig. Die Nummern [n] ge
               'Zeitbedarf: Aufsätze und Online-Quellen gut 2 Stunden am Computer; die drei Bücher etwa 1 Stunde in der '
               'Bibliothek.', after=120))
 
+b.append(heading('Überblick: offene Punkte und mögliche Fehler'))
+b.append(para('Hier steht alles, was noch fehlt oder falsch sein könnte. Die Einzelheiten folgen in den Teilen A bis D.',
+              after=60))
+fehler = []
+if ENTWURF and STELLEN:
+    fehler.append(f'**Handout: {STELLEN} rote «S. ?» bei {QUELLEN_OFFEN} Quellen.** Nie so drucken: Seitenzahlen '
+                  'nachtragen (Teil A) oder spätestens am 8. Dezember auf Endfassung umstellen (Teil D).')
+fehler += [
+    '**Zugriffsdaten:** Die Daten der 14 Online-Quellen sind Platzhalter; ersetze sie durch dein Datum (Teil B).',
+    '**Autor und Datum fehlen** bei National Geographic {natgeo} und SRF Kultur {srf} (Teil B).',
+    '**Pearl Street {pearl}:** Steht auf der Seite etwas zu Leitungsverlusten oder Kupfer? Sonst «viel Kupfer» in '
+    'Tab. 1 streichen oder mit Jonnes belegen.',
+    '**Lizenzverzicht 1891 {carlson}:** Jahr und mögliche Gegenleistung bei Carlson prüfen; betrifft Folie 8, Handout '
+    'und Karte 8.',
+    '**Brush Electric {ech}:** Nennt die Enzyklopädie für General Electric 1891, bleibt 1892 richtig.',
+    '**Karikatur {met}:** Jahr 1880 im Katalog der Met bestätigen; sonst ändern sich Bildlegende und Folie 11.',
+    '**Tesla 1919 {tesla19}:** Steht die Stelle in Teil IV (Mai 1919)? Band, Nummer und Seiten fehlen noch im '
+    'Verzeichnis.',
+    '**Cole und Chandler {cole}:** Endet der Aufsatz auf S. 1061 oder 1063?',
+    '**ABB {abb}:** Steht das Zitat wörtlich so da?',
+    '**HLS {steig}:** Nennt der Artikel die 175 km?',
+    '**Zitate im Original:** Edison 1889 {edison89} («no plea …») und New York Times 1931 {nyt31} (Nadel im '
+    'Heuhaufen).',
+    '**Blitz-Foto:** nur sagen, wenn es bei Carlson {carlson} steht (Teil C).',
+    '**Technik:** Morph, Animationen und Onlinevideo konnte ich nicht in echtem PowerPoint testen. Klick beide '
+    'Fassungen (mit und ohne Video) einmal am Präsentationsrechner durch.',
+    '**Lange Ausarbeitung:** Gelb markierte Platzhalter im Literaturverzeichnis; nur wichtig, wenn du sie abgibst.',
+]
+b.append(items([T(f) for f in fehler], letters=False))
+b.append(para('', after=100))
+
 b.append(heading('So gehst du vor'))
 b.append(items([
     '**Teil A (das Wichtigste):** Jede Zeile ist ein rotes «S. ?» im Handout. Quelle öffnen, die Stelle mit dem '

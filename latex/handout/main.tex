@@ -3,16 +3,17 @@
 %
 % Quellen nach IEEE, wie es die FHNW empfiehlt (Seitenzahl im Verweis, Punkt nach der Klammer):
 %   \cite{edpCW}          ergibt [1]           Online-Quelle ohne Seitenzahl
-%   \cite[994]{kaick}     ergibt [3, S. 994]   Buch oder Artikel mit Seitenzahl
-%   \citeoffen{jonnes}    ergibt [9, S. ?]     Seitenzahl fehlt noch (rot markiert)
+%   \cite[994]{kaick}     ergibt [3, S. 994]   Artikel mit Seitenzahl
+%   \citeoffen{devine}    ergibt [7]           Seitenzahl noch offen (im Entwurf rot als «S. ?»)
+% Bewusst wenige Quellen: 1 Doku, 5 Schriften, 5 Online-Quellen (siehe quellen.bib).
 % Hast du eine Seitenzahl nachgeschlagen, ersetzt du \citeoffen{...} durch \cite[Seite]{...}.
 
 \documentclass[10pt,a4paper]{article}
 \input{einstellungen}
 \hypersetup{pdftitle={Der Stromkrieg – Handout},pdfauthor={Simon Bruder},pdflang={de-CH}}
 
-% Endfassung: die folgende Zeile aktivieren, dann verschwinden die roten «S. ?».
-% \entwurffalse
+% Endfassung ist aktiv (keine roten «S. ?»). Für den Entwurf die nächste Zeile mit % auskommentieren.
+\entwurffalse
 
 \begin{document}
 
@@ -34,18 +35,17 @@
     \item \textbf{Thomas Edison} lieferte ab 1882 in New York Gleichstrom. Ein Kraftwerk reichte nur für ein
       Quartier \cite{pearl}.
     \item \textbf{Nikola Tesla} arbeitete 1884 sechs Monate für Edison; dann trennten sie sich \cite[994]{kaick}.
-      Noch 1931 kritisierte er Edisons Methode: viel Probieren, wenig Theorie \citeoffen{nyt31}.
     \item \textbf{George Westinghouse} kaufte 1888 Teslas Wechselstrompatente (mit dem Drehfeldmotor) und baute die Netze
       \cite[994]{kaick}.
     \item \textbf{Kampagne:} Edisons Lager warnte vor Wechselstrom. Harold P. Brown tötete öffentlich Tiere und half,
-      den elektrischen Stuhl einzuführen \citeoffen{hughes58}.
+      den elektrischen Stuhl einzuführen \cite{edpCW}.
   \end{itemize}
 \end{spalte}\hfill
 \begin{spalte}{0.31\linewidth}
   \includegraphics[width=\linewidth]{bilder/karikatur_edison_brush.jpg}
   \captionof{figure}{Edison (links) und Charles Brush, Pionier der Bogenlampe, als Rivalen um die Beleuchtung
-    New Yorks, Jahre vor Tesla. Lithografie «The Electric Light» von Currier \& Ives, 1880 \cite{met}. Bild:
-    MPI/Getty Images, aus \cite{natgeo}.}
+    New Yorks, Jahre vor Tesla. Lithografie «The Electric Light» von Currier \& Ives, 1880 (Bildnachweis am
+    Schluss).}
   \label{abb:karikatur}
 \end{spalte}
 
@@ -65,12 +65,13 @@
   Stärken & niedrige Spannung (rund 110\,V), gilt als sicherer; Akkus speichern Strom; erprobte Motoren &
     Transformator: hohe Spannung, wenig Verlust, weite Strecken; wenige grosse Kraftwerke, auch Wasserkraft
     \cite[994]{kaick} \\ \hline
-  Schwächen & hohe Leitungsverluste: ein Kraftwerk pro Quartier, viel Kupfer \cite{pearl} & Hochspannung ist
-    lebensgefährlich: 1889 starb in Manhattan ein Arbeiter in den Leitungen \citeoffen{essig} \\ \hline
+  Schwächen & hohe Leitungsverluste: ein Kraftwerk pro Quartier \cite{pearl}, viel Kupfer \cite[630]{edison89} &
+    Hochspannung ist lebensgefährlich: 1889 starben in New York Menschen an Leitungen \citeoffen{edison89}
+    \\ \hline
   Argument & Sicherheit: 1889 schrieb Edison, nichts rechtfertige Hochspannung und Wechselstrom
-    \citeoffen{edison89} & Kosten: billiger Strom über weite Strecken, z.\,B. von den Niagarafällen nach Buffalo
-    \citeoffen{jonnes} \\ \hline
-  Geldgeber & Bankier J.\,P. Morgan \citeoffen{jonnes} & George Westinghouse \cite[994]{kaick} \\ \hline
+    \cite[630]{edison89} & Kosten: billiger Strom über weite Strecken, z.\,B. von den Niagarafällen
+    \cite[994]{kaick} \\ \hline
+  Geldgeber & Bankier J.\,P. Morgan \cite{edpCW} & George Westinghouse \cite[994]{kaick} \\ \hline
 \end{tabularx}
 \end{tabelle}
 
@@ -86,24 +87,21 @@
   1884 & Tesla, Ingenieur aus Smiljan (heute Kroatien), arbeitet in New York für Edison. Nach sechs Monaten
     trennen sie sich \cite[993--994]{kaick}. \\ \hline
   1888 & Westinghouse kauft im Juli Teslas Wechselstrompatente \cite[994]{kaick}. Edisons Lager startet die
-    Kampagne: Harold P. Brown tötet öffentlich Hunde \citeoffen{hughes58}. \\ \hline
-  1890 & Erste Hinrichtung auf dem elektrischen Stuhl (Abb.~\ref{abb:stuhl}) \citeoffen{essig}. Den Generator von
-    Westinghouse hatte Brown gegen dessen Willen beschafft \citeoffen{hughes58}. \\ \hline
-  1891 & Westinghouse gerät in Finanznot; Tesla verzichtet auf seine Lizenzgebühren \citeoffen{carlson}. \\ \hline
+    Kampagne: Harold P. Brown tötet öffentlich Hunde \cite{edpCW}. \\ \hline
+  1890 & Erste Hinrichtung auf dem elektrischen Stuhl (Abb.~\ref{abb:stuhl}) \cite{edpCW}. \\ \hline
+  1891 & Die Maschinenfabrik Oerlikon und die AEG übertragen Drehstrom über 175\,km von Lauffen nach Frankfurt
+    \cite{steig}. \\ \hline
   1892 & Edisons Firma fusioniert mit Thomson-Houston zu General Electric, eingefädelt von Banken um J.\,P. Morgan.
-    Edisons Name verschwindet \citeoffen{jonnes}. Auch Brushs Firma (Abb.~\ref{abb:karikatur}) gehört nun zu GE;
-    Thomson-Houston hatte sie 1889 gekauft \cite{ech}. \\ \hline
-  1893 & Westinghouse versorgt die Weltausstellung in Chicago mit Teslas Wechselstromsystem \cite[994]{kaick}. \\
-    \hline
-  1896 & Strom von den Niagarafällen fliesst rund 40\,km nach Buffalo \citeoffen{jonnes}, mit Teslas System
-    \cite[994]{kaick}. \\ \hline
+    Edisons Name verschwindet \cite{edpCW}. \\ \hline
+  1893 & Teslas Wechselstromsystem versorgt die Weltausstellung in Chicago; auch für das Kraftwerk an den
+    Niagarafällen wird es gewählt \cite[994]{kaick}. \\ \hline
 \end{tabularx}
 \end{spalte}\hfill
 \begin{spalte}{0.17\linewidth}
   \vspace{5.5mm}
   \includegraphics[width=\linewidth]{bilder/elektrischer_stuhl_1890.jpg}
-  \captionof{figure}{Erste Hinrichtung auf dem elektrischen Stuhl, 1890. Kolorierte Illustration. Bild:
-    Granger/Cordon Press, aus \cite{natgeo}.}
+  \captionof{figure}{Erste Hinrichtung auf dem elektrischen Stuhl, 1890. Kolorierte Illustration (Bildnachweis
+    am Schluss).}
   \label{abb:stuhl}
 \end{spalte}
 
@@ -112,22 +110,21 @@
 \section{Warum gewann Teslas Wechselstrom?}
 \begin{itemize}
   \item \textbf{Kosten:} Mit dem Transformator kam Strom mit wenig Verlust über weite Strecken, und wenige grosse
-    Kraftwerke reichten; Gleichstrom brauchte viele kleine \citeoffen{jonnes}.
+    Kraftwerke reichten \cite[994]{kaick}; Gleichstrom brauchte viele kleine \cite{pearl}.
   \item \textbf{Kapital:} Westinghouse brachte Teslas System in die Praxis \cite[994]{kaick}. 1892 ging Edisons Firma
-    in General Electric auf, und auch GE setzte auf Wechselstrom \citeoffen{jonnes}.
-  \item \textbf{Die Kampagne verpuffte:} Westinghouse ignorierte sie zuerst, bestritt dann die Vorwürfe und machte sie
-    schliesslich mit besserer Technik gegenstandslos \citeoffen{cole}.
+    in General Electric auf, und auch GE setzte auf Wechselstrom \cite{edpCW}.
+  \item \textbf{Die Kampagne verpuffte:} Tierversuche und elektrischer Stuhl machten Angst, aber Wechselstrom setzte
+    sich trotzdem durch; 1892 stieg sogar Edisons Nachfolgefirma GE um \cite{edpCW}.
 \end{itemize}
 
 \section{USA und Europa}
 \begin{itemize}
-  \item \textbf{Gilded Age:} Der Staat regelte kaum. Bankiers wie J.\,P. Morgan finanzierten die Firmen, und die
-    Konkurrenten stritten vor Gericht um Patente \citeoffen{jonnes}.
-  \item \textbf{Ideen aus Europa:} Den Transformator entwickelten Gaulard und Gibbs; Westinghouse kaufte die US-Rechte
-    \citeoffen{jonnes}. Das Drehfeld fand Galileo Ferraris in Turin zur selben Zeit wie Tesla \citeoffen{carlson}. 1891
-    übertrugen die Maschinenfabrik Oerlikon und die AEG Drehstrom über 175\,km von Lauffen nach Frankfurt \cite{steig}.
-  \item \textbf{Zwei Normen bis heute:} USA 120\,V und 60\,Hz, Schweiz 230\,V und 50\,Hz \cite{iec}. Standards aus
-    der Pionierzeit bleiben lange bestehen (Pfadabhängigkeit) \citeoffen{david92}.
+  \item \textbf{Gilded Age:} Der Staat regelte kaum; Bankiers wie J.\,P. Morgan finanzierten die Firmen \cite{edpCW}.
+  \item \textbf{Europa zur selben Zeit:} 1891 übertrugen die Maschinenfabrik Oerlikon und die AEG Drehstrom über
+    175\,km von Lauffen nach Frankfurt. Der Ingenieur Charles E.\,L. Brown gründete im selben Jahr in Baden die BBC,
+    die heutige ABB \cite{steig}.
+  \item \textbf{Zwei Normen bis heute:} USA 120\,V und 60\,Hz, Schweiz 230\,V und 50\,Hz. Standards aus der
+    Pionierzeit bleiben lange bestehen.
 \end{itemize}
 
 \section{Bedeutung für die Weltmacht USA}
@@ -137,8 +134,8 @@
     Industriemacht (Abb.~\ref{abb:weltindustrie}) \citeoffen{bairoch}.
   \item \textbf{Billiger Strom für die Fabriken:} Elektromotoren lieferten 1899 knapp 5\,\%, 1929 rund 78\,\% der
     Antriebsleistung der US-Industrie \citeoffen{devine}.
-  \item \textbf{Grosskonzerne:} General Electric und Westinghouse teilten ab 1896 ihre Patente und beherrschten den
-    Markt \citeoffen{jonnes}.
+  \item \textbf{Grosskonzerne:} 1892 entstand General Electric, eingefädelt von Bankiers um J.\,P. Morgan
+    \cite{edpCW}; zusammen mit Westinghouse prägte GE die Elektroindustrie.
 \end{itemize}
 \end{spalte}\hfill
 \begin{spalte}{0.47\linewidth}
@@ -179,26 +176,25 @@
 \begin{tabularx}{\linewidth}{|Y|Y|}
   \hline
   \multicolumn{1}{|c|}{\textbf{Mythos}} & \kopf{Befund} \\ \hline
-  Edison zeigte öffentlich «grausame Experimente mit Hunden, Pferden und sogar einem Elefanten» \cite{abb}. &
-    Die Tierversuche machte Harold P. Brown, mit Hilfe aus Edisons Labor \citeoffen{hughes58}. Topsy starb erst
-    1903, ohne Edison \cite{topsy}. \\ \hline
+  Edison tötete öffentlich Tiere, sogar einen Elefanten. &
+    Die Tierversuche machte Harold P. Brown, mit Hilfe aus Edisons Labor \cite{edpCW}. Die Elefantenkuh Topsy starb
+    erst 1903, ohne Edison \cite{topsy}. \\ \hline
   Edison prellte Tesla um 50'000 Dollar. &
     In Teslas eigenem Bericht von 1919 machte «der Manager» das Versprechen, nicht Edison \citeoffen{tesla19}. \\
     \hline
   Tesla erfand den Wechselstrom allein. &
-    Den Transformator gab es schon in Europa \citeoffen{jonnes}; das Drehfeld fand Ferraris gleichzeitig
-    \citeoffen{carlson}. \\ \hline
+    Sein Beitrag war das System mit dem Drehfeldmotor \cite[994]{kaick}; Drehstrom entwickelten gleichzeitig auch
+    Ingenieure in Europa \cite{steig}. \\ \hline
 \end{tabularx}
 \end{tabelle}
 
 \section{Und heute?}
 \begin{itemize}
-  \item \textbf{Teslas Wechselstrom} kommt aus jeder Steckdose \cite{iec}.
-  \item \textbf{Gleichstrom kehrt zurück:} Akkus, Solaranlagen und E-Autos nutzen Gleichstrom, lange Leitungen die
-    Hochspannungs-Gleichstrom-Übertragung (HGÜ, seit 1954) \cite{gotland}. Ab Ende 2028 soll SuedLink Windstrom über
-    rund 700\,km nach Süddeutschland bringen \cite{bnetza}.
+  \item \textbf{Teslas Wechselstrom} kommt aus jeder Steckdose.
+  \item \textbf{Gleichstrom kehrt zurück:} Akkus, Solaranlagen und E-Autos nutzen Gleichstrom, sehr lange Leitungen
+    und Seekabel die Hochspannungs-Gleichstrom-Übertragung (HGÜ).
   \item \textbf{Tesla als Name:} Einheit der magnetischen Flussdichte seit 1960 \cite[994]{kaick}; Autohersteller
-    seit 2003 \cite[993]{kaick}, dessen Ladestecker in den USA zur Norm SAE~J3400 wird \cite{nacs}.
+    seit 2003 \cite[993]{kaick}.
   \item \textbf{Edisons Gleichstrom:} In Manhattan schaltete Con Edison den letzten Gleichstromanschluss erst 2007
     ab, 125 Jahre nach Pearl Street \cite{lee}.
 \end{itemize}
@@ -219,7 +215,7 @@
   Gleichstrom (DC) & «Direct Current»: Strom, der immer in dieselbe Richtung fliesst, z.\,B. aus einer Batterie. \\
     \hline
   Wechselstrom (AC) & «Alternating Current»: Strom, der periodisch die Richtung wechselt; so kommt er aus der
-    Steckdose (Europa 50\,Hz, USA 60\,Hz) \cite{iec}. \\ \hline
+    Steckdose (Europa 50\,Hz, USA 60\,Hz). \\ \hline
   Transformator & Setzt die Spannung von Wechselstrom herauf oder herab. Bei gleicher Leistung gilt: 10-fache
     Spannung, 1/10 des Stroms, 1/100 der Leitungsverluste ($P_\mathrm{V} = I^2 \cdot R$). \\ \hline
   Drehfeldmotor & Wechselstrommotor, den ein rotierendes Magnetfeld antreibt; Grundlage des Induktionsmotors
@@ -227,7 +223,7 @@
   Westinghouse Electric & Firma von George Westinghouse; baute Wechselstromnetze mit Teslas Patenten
     \cite[994]{kaick}. \\ \hline
   General Electric (GE) & 1892 aus Edison General Electric und Thomson-Houston entstanden, eingefädelt von Banken
-    um J.\,P. Morgan \citeoffen{jonnes}. \\ \hline
+    um J.\,P. Morgan \cite{edpCW}. \\ \hline
   Gilded Age & «Vergoldetes Zeitalter» (ca. 1870--1900), benannt nach einem Roman von Mark Twain: an der
     Oberfläche Wachstum und Reichtum, darunter Korruption und soziale Ungleichheit. \\ \hline
   Robber Barons & «Raubritter»: abschätziger Name für mächtige Unternehmer und Bankiers des Gilded Age, etwa
@@ -235,13 +231,21 @@
 \end{tabularx}\par}
 
 \section{Tipps}
-\textbf{Zum Weiterlesen:} Jonnes \cite{jonnes}; online die Edison Papers \cite{edpCW}. \textbf{Romane:} «Licht»
-(McCarten), «Die letzten Tage der Nacht» (Moore) \cite{srf}. \textbf{Film:} «The Current War» (2017). Romane und Film
-sind Fiktion.
+\textbf{Zum Schauen:} «Tesla: Gegen den Strom» \cite{video}; im Vortrag lief der Ausschnitt 0:00--0:35.
+\textbf{Zum Weiterlesen:} die Edison Papers der Rutgers University, frei online \cite{edpCW}. \textbf{Romane:}
+«Licht» von Anthony McCarten, «Die letzten Tage der Nacht» von Graham Moore. \textbf{Spielfilm:} «The Current War»
+(2017). Romane und Spielfilm sind Fiktion.
 
 % Falls das Modul eine Angabe zum Einsatz von KI-Werkzeugen verlangt: die nächste Zeile aktivieren und anpassen.
 % {\footnotesize Hinweis: Bei Recherche, Struktur und Formulierung wurde ein KI-Werkzeug eingesetzt; alle Inhalte und Quellen hat der Autor geprüft.\par}
 
 \printbibliography[title=Quellen]
+
+\section{Bildnachweis}
+{\footnotesize
+Abb.~1: Currier \& Ives, «The Electric Light», Lithografie, 1880; The Metropolitan Museum of Art, New York,
+Inv.-Nr. 52.632.204. Bild: MPI/Getty Images, aus National Geographic History, «Edison and Tesla», Juli/August 2016.
+Abb.~2: Erste Hinrichtung auf dem elektrischen Stuhl, 1890, kolorierte Illustration. Bild: Granger/Cordon Press, aus
+derselben Ausgabe von National Geographic History. Abb.~3: eigene Darstellung.\par}
 
 \end{document}

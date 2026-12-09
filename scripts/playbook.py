@@ -34,7 +34,7 @@ ablauf = []
 for nr, key in enumerate(HAUPTTEIL, 1):
     k = KARTEN[key]
     ablauf.append([k['zeit'], f'{nr} {k["folie"]}', ' · '.join(T(x) for x in k['punkte'][:2]), k['weiter']])
-ablauf.append(['–', '14–18 Anhang', 'Quellen und Bildnachweis. Nur zeigen, wenn jemand danach fragt.', ''])
+ablauf.append(['–', '14–16 Anhang', 'Quellen und Bildnachweis. Nur zeigen, wenn jemand danach fragt.', ''])
 b.append(table(ablauf, [1050, 1700, 4452, 2050], head=['Zeit', 'Folie', 'Kern (ausführlich: Karteikarte)', 'Überleitung'],
                sz=18))
 b.append(para('Aufbau: Jede Überschrift ist eine Kernaussage. 1 Titelbild, 2 Kernthese und Leitfrage, 3 Relevanz, '
@@ -56,21 +56,25 @@ b.append(punkte([
     'und stehen so im Bildnachweis.',
     '**Vorher testen:** Spiele die Folie einmal am Präsentationsrechner ab. Startet das Video nicht, klickst du weiter; '
     'das Bild bleibt stehen. Im PDF ist nur das Standbild zu sehen.',
-    '**YouTube-Video auf Folie 6:** «Tesla: Gegen den Strom» ist als Onlinevideo eingebunden '
-    '(https://youtu.be/nQBeuDoOgL8). Es läuft nur mit Internet im Raum. Klick direkt auf das Video, nicht auf die '
-    'Leertaste. Der Link ist auf den Ausschnitt 0:00–0:35 eingestellt; der Film hält danach von selbst an. Läuft er '
-    'nicht, klickst du den Link unter dem Video oder gehst einfach weiter, die Zeit steckt in der Reserve. Einen '
-    'zweiten Clip (etwa das Blitz-Foto von 1899) zeigst du nicht: Er kostet Zeit und braucht noch einmal Internet.',
+    '**YouTube-Video auf Folie 6: START 0:00, STOPP 0:35.** «Tesla: Gegen den Strom» {video} ist als Onlinevideo '
+    'eingebunden (https://youtu.be/nQBeuDoOgL8) und läuft nur mit Internet im Raum. Klick direkt auf das Video, nicht '
+    'auf die Leertaste. Die Adresse ist auf 0:00 bis 0:35 eingestellt; manche PowerPoint-Versionen beachten das Ende '
+    'nicht. Dann klickst du bei 0:35 aufs Video und gehst weiter. Startet es nicht oder kommt vorher Werbung, lässt du '
+    'es weg und sagst nur den ersten Satz der Karte; die Zeit steckt in der Reserve.',
+    '**Ist das Video sinnvoll eingebunden?** Ja, als Beispiel, nicht als Beleg. Der Ausschnitt erklärt den Motor nicht, '
+    'sondern erzählt Teslas Geschichte heldenhaft. Darum sagst du die Tatsache vorher selbst (Drehfeldmotor 1888 '
+    '{kaick}), kündigst den Film an («Wie Filme das erzählen, zeigen 35 Sekunden») und ordnest ihn danach ein («Filme '
+    'machen aus Tesla gern einen Helden»). Dieser Satz führt zu den Mythen auf Folie 11. Mit zwei Sätzen passt der Clip '
+    'in das Zeitfenster 2:55–3:45. Mehr als 35 Sekunden lohnen sich nicht: Ein längerer Film frisst die Reserve.',
+    '**Am Vortag oder früh im Raum testen:** Folie 6 am Präsentationsrechner abspielen. Startet das Video bei 0:00? '
+    'Kommt Werbung? Hält es bei 0:35 an? Ist der Ton laut genug?',
     '**Falls PowerPoint das Video nicht anzeigt:** Vorschaubild löschen und neu einfügen: Einfügen → Video → '
     '«Onlinevideo» → Adresse oben. Ohne Internet geht es nur mit einer MP4-Datei (Einfügen → Video → «Dieses '
     'Gerät») und nur, wenn du das Video legal herunterladen darfst.',
-    '**Fassung ohne Video:** «Praesentation_Stromkrieg_Bruder_ohne_Video» hat dieselben 13 Folien. Nur Folie 6 zeigt '
-    'statt des Films drei Felder (Drehfeld, Motor, Fabrik), die von selbst erscheinen; der Bildnachweis nennt kein '
-    'Video. Dazu gehört die Karteikarte «6 ohne Video», die du gegen Karte 6 tauschst. Zeitplan und alle anderen '
-    'Karten bleiben gleich. Nimm sie, wenn es im Raum kein Internet gibt oder du lieber ohne Film vorträgst.',
-    '**Bilder:** Die drei Bilder stammen aus dem Artikel von National Geographic {natgeo}; die Bildnachweise stehen '
-    'direkt am Bild und auf der letzten Folie. Im Handout stehen nur Karikatur und Hinrichtung; das Nachtbild von 1889 '
-    'ist auf Folie 1. Für Vortrag und Handout im Unterricht ist das mit Quellenangabe üblich. '
+    '**Bilder:** Die drei Bilder stammen aus National Geographic History («Edison and Tesla», Juli/August 2016); die '
+    'Bildnachweise stehen direkt am Bild, auf der letzten Folie und am Schluss des Handouts. National Geographic ist nur '
+    'die Herkunft der Bilder, keine Quelle für Aussagen. Im Handout stehen Karikatur und Hinrichtung; das Nachtbild von '
+    '1889 ist auf Folie 1. Für Vortrag und Handout im Unterricht ist das mit Bildnachweis üblich. '
     'Stelle Folien und Handout aber nicht öffentlich ins Netz: Die Rechte an den Aufnahmen liegen bei den Agenturen.',
     ('**Porträts und Schriftzug:** Auf Folie 4 stehen Fotos von Edison und Tesla (per Morph wandern sie auf Folie 5 '
      'zu ihren Systemen) und neben George Westinghouse der Schriftzug seiner Firma aus dem späten 19. Jahrhundert '
@@ -94,11 +98,12 @@ b.append(punkte([
     'du zuerst das Video, dann bei Folie 3 (nur 1913, ohne Fabrikzahlen), bei Folie 10 (nur Lauffen–Frankfurt) und bei '
     'Folie 12 (nur Steckdose und Con Edison).',
     'Klicks: Video (Folie 1; der Titel erscheint von selbst), Kennzahl (3), Geldgeber (4), Wechselstrom und Merksatz '
-    '(5), YouTube-Video (6, direkt auf das Video klicken; ohne Video kein Klick), Europa (10), Mythen (11), Fazit '
+    '(5), YouTube-Video (6, direkt auf das Video klicken, bei 0:35 nochmals, falls es nicht anhält), Europa (10), '
+    'Mythen (11), Fazit '
     '(13). Alles andere läuft '
     'von selbst. Morph, Animationen und Video '
     'funktionieren nur in PowerPoint 2019 oder Microsoft 365; einmal am Präsentationsrechner durchklicken.',
-    'Diese Zahlen müssen sitzen: 1882, 1884, 1888, 1890, 1892, 1893, 1896 · 32 % · 5 % → 78 % · 2007.',
+    'Diese Zahlen müssen sitzen: 1882, 1884, 1888, 1890, 1891, 1892, 1893 · 175 km · 32 % · 5 % → 78 % · 2007.',
     'Aussprache der englischen Namen: Liste unten und auf den letzten drei Karteikarten. Einmal laut durchgehen.',
     'Installiere die Schriften Libre Baskerville und Source Sans 3 (kostenlos bei Google Fonts) und nimm zusätzlich '
     'das PDF der Folien mit. Im PDF sehen die Folien auf jedem Computer richtig aus.',
@@ -108,60 +113,66 @@ b.append(punkte([
 ], letters=False))
 b.append(PB)
 
-b.append(heading('Quellen: was geprüft ist und was du prüfen musst'))
-b.append(para('Von hier aus konnte ich nur den Artikel aus «Der Radiologe» im Volltext lesen (deine Datei). Alle '
-              'Internetseiten waren gesperrt; bei einigen habe ich die Aussage über Suchtreffer bestätigt, die Seite '
-              'selbst aber nicht gesehen. Alles Übrige stammt aus Fachwissen und muss an der Quelle geprüft werden. '
-              'Im Handout sind fehlende Seitenzahlen rot markiert.', after=100))
-b.append(para('Was du in welcher Quelle prüfst, wo die Stelle steht (Seite, PDF-Seite, Suchwort) und was du '
-              'danach änderst, steht für alle Quellen in der Quellen-Checkliste («Quellen_Checkliste_Stromkrieg»).',
-              after=200))
+b.append(heading('Quellen: bewusst wenige'))
+b.append(para('Handout und Folien stützen sich auf 11 Quellen: 1 Doku, 5 Schriften und 5 Online-Quellen. Aussagen, die '
+              'nur in gestrichenen Quellen standen, sind aus Folien, Handout und Karteikarten entfernt.', after=60))
+b.append(table(zeilen([
+    ['Doku', '{video}'],
+    ['Schriften', '{kaick} · {edison89} · {tesla19} · {devine} · {bairoch}'],
+    ['Online', '{edpCW} · {pearl} · {steig} · {topsy} · {lee}'],
+]), [1600, 7652], head=['Art', 'Quellen (Nummern wie im Handout)'], first_center=False, sz=18))
+b.append(para('', after=60))
+b.append(para('Was du in welcher Quelle prüfst, wo die Stelle steht und was du danach änderst, steht in der '
+              'Quellen-Checkliste («Quellen_Checkliste_Stromkrieg»). Von hier aus konnte ich nur den Artikel aus «Der '
+              'Radiologe» im Volltext lesen; die Internetseiten waren gesperrt.', after=200))
 
 b.append(heading('Deine zusätzlichen Links'))
 b.append(table(zeilen([
-    ['Wikipedia, «Stromkrieg»', 'Gut zum Einlesen. Nach dem FHNW-Leitfaden nicht zitierbar; nimm die dort genannten Quellen.'],
-    ['ABB, «Tesla gegen Edison»', 'Fehlerhaft, wie du schreibst. Steht im Handout nur als Beispiel für einen Mythos {abb}.'],
-    ['Blog von naturenergie netze; Ørsted «energiewinde»', 'Firmenseiten ohne Belege. Zum Einlesen brauchbar, nicht als '
-     'Beleg. Achte auf die Erzählung «Tesla gegen Edison»: ein weiteres Beispiel für Quellenkritik.'],
-    ['YouTube-Video und BBC-Sendung', 'Konnte ich nicht öffnen. Als Tipp oder Clip verwendbar. Wenn du daraus zitierst, '
-     'brauchst du Titel, Kanal oder Sender, Datum und die Minute.'],
-    ['SRF Kultur, Romane über Edison', 'Als Tipp am Ende des Handouts eingebaut {srf}. Romane sind keine Quelle.'],
-    ['National Geographic History', 'Quelle der drei Bilder {natgeo}; seriöses Magazin, aber populär. Für Fakten lieber '
-     'Jonnes {jonnes} oder die Edison Papers {edpCW}.'],
+    ['Wikipedia, «Stromkrieg»', 'Gut zum Einlesen. Nach dem FHNW-Leitfaden nicht zitierbar.'],
+    ['ABB, «Tesla gegen Edison»', 'Fehlerhaft, wie du schreibst. Nicht mehr im Handout; höchstens mündlich als Beispiel '
+     'für einen Mythos.'],
+    ['Blog von naturenergie netze; Ørsted «energiewinde»', 'Firmenseiten ohne Belege. Zum Einlesen, nicht als Beleg.'],
+    ['YouTube-Video «Tesla: Gegen den Strom»', 'Als Doku eingebunden {video}: Folie 6, 0:00–0:35. Noch eintragen: Kanal '
+     'und Datum (stehen unter dem Video).'],
+    ['BBC-Sendung', 'Konnte ich nicht öffnen. Möglich als zweite Doku, wenn du Titel, Sender und Datum lieferst; sonst '
+     'weglassen.'],
+    ['SRF Kultur, Romane über Edison', 'Im Handout nur noch als Hinweis «Romane», ohne Quellenangabe. Romane sind keine '
+     'Quelle.'],
+    ['National Geographic History', 'Nur noch Herkunft der drei Bilder (Bildnachweis), keine Quelle für Aussagen.'],
     ['van Kaick und Bachert, Der Radiologe', 'Fachzeitschrift, kurzer Überblick zu Tesla. Als geprüfte Quelle '
      'eingebaut {kaick}.'],
 ]), [3000, 6252], head=['Link', 'Einschätzung'], first_center=False, sz=18))
 b.append(para('', after=160))
 
-b.append(heading('Prüfprotokoll, dritte Runde (Fachgutachten)'))
+b.append(heading('Prüfprotokoll, vierte Runde (nach dem Kürzen der Quellen)'))
 b.append(para('**1. Was schon gut ist**', after=40))
 b.append(punkte([
     'Klare Leitfrage mit These; der Bezug zum Modul «Weltmacht USA» ist mit Zahlen belegt {bairoch,devine}.',
     'Beide Seiten kommen fair zu Wort: Edisons Sicherheitsargument {edison89} gegen das Kostenargument von Westinghouse '
     'und Tesla; Stärken und Schwächen beider Systeme stehen in einer Tabelle.',
-    'Kontext USA und Europa (Gilded Age, europäische Pioniere, 50 und 60 Hz) und Brücke in die Gegenwart (HGÜ, '
-    'SuedLink, Ladestecker, Con Edison 2007).',
+    'Kontext USA und Europa (Gilded Age, Lauffen–Frankfurt, BBC in Baden) und Brücke in die Gegenwart (Steckdose, HGÜ, '
+    'Einheit Tesla, Con Edison 2007).',
+    'Wenige, gut erreichbare Quellen: Fast alle sind frei im Netz; dazu zwei Primärquellen von Edison und Tesla.',
 ], letters=False))
 b.append(para('**2. Was noch fehlt**', after=40))
 b.append(punkte([
-    (f'Seitenzahlen fehlen bei {offene_seitenzahlen()[1]} Quellen, an {offene_seitenzahlen()[0]} Stellen (rot im Handout).'
+    (f'Seitenzahlen fehlen bei {offene_seitenzahlen()[1]} Quellen, an {offene_seitenzahlen()[0]} Stellen.'
      if offene_seitenzahlen()[0] else 'Alle Seitenzahlen sind eingetragen.'),
-    'Die Primärquellen {edison89}, {tesla19}, {nyt31} und {lee} kenne ich nur aus Abdrucken und Meldungen. Den Wortlaut '
-    'im Original prüfen: JSTOR (North American Review), worldradiohistory.com (Electrical Experimenter), TimesMachine '
-    'der New York Times.',
-    'Der Artikel aus «Der Radiologe» ist eine kurze Biografie in einer Medizin-Fachzeitschrift: korrekt, aber keine '
-    'technikhistorische Studie. Wo möglich, dieselben Angaben bei Carlson {carlson} nachschlagen.',
-    'Bei {natgeo} und {srf} fehlen Autorin oder Autor und Datum.',
+    'Viele Aussagen hängen jetzt am Essay der Edison Papers {edpCW}: Brown, elektrischer Stuhl, Morgan, General '
+    'Electric. Prüfe dort jede Aussage aus der Quellen-Checkliste; fehlt eine, wird sie gestrichen.',
+    'Primärquellen im Original: Edison {edison89} (S. 630 geprüft; offen ist die Stelle zu den Todesfällen) und Tesla '
+    '{tesla19} (Teil IV, 50’000 Dollar).',
+    'Beim Video {video} fehlen Kanal und Datum.',
 ], letters=False))
 b.append(para('**3. Fazit**', after=40))
-b.append(para('Inhaltlich und didaktisch vortragsreif. Abgabereif wird die Arbeit, wenn die Seitenzahlen eingetragen und die '
-              'Primärquellen am Original geprüft sind.', after=200))
+b.append(para('Inhaltlich und didaktisch vortragsreif. Abgabereif wird das Handout, wenn die Aussagen in den Edison Papers '
+              'bestätigt und Kanal und Datum des Videos eingetragen sind.', after=200))
 b.append(PB)
 
 b.append(heading('Mögliche Fragen – und kurze Antworten'))
 for _, q, a in FRAGEN:
     b.append(para(q, b=True, after=20, keep=True))
-    b.append(para(a, after=110))
+    b.append(para(T(a), after=110))
 b.append(para('Weisst du etwas nicht: «Gute Frage, das habe ich nicht untersucht – ich schaue nach.» Das ist besser als raten.',
               after=0))
 b.append(PB)
@@ -174,57 +185,32 @@ b.append(punkte(TIPPS_AUSSPRACHE))
 b.append(PB)
 
 b.append(para('Vorbereitung: Was lesen, was schauen?', b=True, sz=28, after=200))
-b.append(heading('1. Zuerst lesen (zusammen etwa 4 Stunden)'))
-b.append(table([
-    ['van Kaick und Bachert (2016), Der Radiologe', 'Hast du als PDF. Vier Seiten auf Deutsch: Tesla, Westinghouse, '
-     'die Einheit Tesla. Ca. 15 Min.'],
-    ['Edison Papers: «The Current Wars»', 'Kurzer Überblick der Rutgers University. Hintergrund für Folien 4–9. '
-     'Online, ca. 15 Min.'],
-    ['Tesla: «My Inventions», Teil IV (1919)', 'Teslas eigene Erinnerung an seine Zeit bei Edison, mit der Stelle zu '
-     'den 50’000 Dollar. Frei im Netz, englisch, ca. 20 Min.'],
-    ['Edison Papers, digitale Edition (edisondigital.rutgers.edu)', 'Originaldokumente auf Englisch, z. B. '
-     'Zeitungsausschnitte zum Tod von John Feeks (Oktober 1889) und Briefe von Harold P. Brown. Ca. 30 Min.'],
-    ['Edison Papers: «Myth Buster: Topsy the Elephant»', 'Für die Mythen-Folie (11). Online, ca. 10 Min.'],
-    ['Cole & Chandler (2019)', 'Hast du als PDF. Nur Einleitung und Schluss lesen (ca. 1 Std.): Warum Edisons '
-     'Kampagne scheiterte. Für Folie 9.'],
-    ['Jonnes: *Empires of Light* (2003)', 'Das Standardbuch zu Edison, Tesla und Westinghouse, gut lesbar. Nicht alles '
-     'lesen: im Inhaltsverzeichnis die Kapitel zu 1884–1896 suchen (Tesla bei Edison, elektrischer Stuhl, Chicago, Niagara). '
-     'Ca. 2 Std. Dabei gleich die Seitenzahlen notieren.'],
-    ['National Geographic History: «Edison and Tesla»', 'Reich bebildert, englisch. Quelle deiner drei Bilder.'],
-    ['Deine Artikel aus Spiegel und Tages-Anzeiger', 'Deutschsprachiger Einstieg. Lies sie mit einer Frage im Kopf: '
-     'Erzählen sie ein Duell zweier Genies oder die Geschichte vom Elefanten? Das ist dein Beispiel für Quellenkritik.'],
-], [3000, 6252], head=['Was', 'Wofür / wie lange'], first_center=False))
+b.append(heading('1. Lesen: nur deine Quellen (zusammen etwa 1½ Stunden)'))
+b.append(table(zeilen([
+    ['Edison Papers: «The Current Wars» {edpCW}', 'Wichtigste Quelle für Folien 4–9: Brown, elektrischer Stuhl, '
+     'Morgan, General Electric. Online, ca. 20 Min.'],
+    ['Edison Papers: «Myth Buster: Topsy the Elephant» {topsy}', 'Für die Mythen-Folie (11). Online, ca. 10 Min.'],
+    ['van Kaick und Bachert (2016), Der Radiologe {kaick}', 'Hast du als PDF. Vier Seiten auf Deutsch; S. 994 genau '
+     'lesen (Patente, Chicago, Niagara). Ca. 15 Min.'],
+    ['Edison (1889), North American Review {edison89}', 'S. 630 hast du. Lies noch den Anfang: Erwähnt er die '
+     'Todesfälle in New York? Ca. 15 Min.'],
+    ['Tesla: «My Inventions», Teil IV (1919) {tesla19}', 'Teslas eigene Erinnerung an seine Zeit bei Edison, mit der '
+     'Stelle zu den 50’000 Dollar. Frei im Netz, englisch, ca. 15 Min.'],
+    ['HLS: Charles E. L. Brown {steig}; ETHW: Pearl Street {pearl}; New York Times 2007 {lee}', 'Je eine kurze '
+     'Seite. Zusammen ca. 10 Min.'],
+    ['Devine (1983) {devine} und Bairoch (1982) {bairoch}', 'Nur die Zahlen auf Folie 3: bei Devine die Tabelle mit '
+     '5 % und 78 %, bei Bairoch die Tabelle der Anteile an der Weltindustrie.'],
+]), [3600, 5652], head=['Was', 'Wofür / wie lange'], first_center=False))
 b.append(para('', after=160))
-b.append(heading('2. Schauen und hören'))
-b.append(table([
-    ['ZDF Terra X: «Nikola Tesla – Magier der Elektrizität» (2024)', 'Auf Deutsch, in der ZDF-Mediathek. Guter Einstieg. '
-     'Achte darauf, wie stark Tesla als einsames Genie gezeigt wird; das passt zur Mythen-Folie.'],
-    ['PBS American Experience: «Edison» (2015) und «Tesla» (2016)', 'Edison als Unternehmer; Teslas Zeit bei '
-     'Westinghouse. Englisch. Kann ausserhalb der USA gesperrt sein.'],
-    ['BBC World Service (dein Link) und dein YouTube-Video', 'Konnte ich nicht öffnen. Notiere Titel, Datum und die '
-     'Stelle, falls du etwas daraus verwendest.'],
-    ['Spielfilm «The Current War» (2017), deutsch «Edison – Ein Leben voller Licht»',
-     'Erzählt den Stromkrieg selbst. Zeigt gut, wie Filme die Geschichte zuspitzen. Nicht als Quelle zitieren.'],
-    ['Deine Filmtipps', '«Prestige» (2006): Tesla als geheimnisvoller Erfinder, gespielt von David Bowie; die Handlung '
-     'ist erfunden. «Tajna Nikole Tesle» (1980): jugoslawischer Spielfilm über Tesla. «Edison, the Man» (1940): Edison '
-     'als Held, ohne die dunklen Seiten. «Murdoch Mysteries»: Krimiserie, in der Tesla als Figur auftritt. Alle vier '
-     'sind Unterhaltung und zeigen, wie die Mythen entstehen.'],
-], [3000, 6252], head=['Was', 'Wofür'], first_center=False))
+b.append(heading('2. Schauen'))
+b.append(table(zeilen([
+    ['YouTube: «Tesla: Gegen den Strom» {video}', 'Einmal ganz anschauen, nicht nur 0:00–0:35: Wie wird Tesla '
+     'gezeigt? Wo kommt das Blitz-Foto? Kanal und Datum notieren.'],
+    ['Deine BBC-Sendung', 'Nur wenn du sie als zweite Doku willst: Titel, Sender, Datum notieren.'],
+    ['Spielfilme («The Current War», «Prestige» u. a.) und Romane', 'Unterhaltung, keine Quellen. Sie zeigen, wie die '
+     'Mythen entstehen.'],
+]), [3600, 5652], head=['Was', 'Wofür'], first_center=False))
 b.append(para('', after=160))
-b.append(heading('3. Vertiefen, falls Zeit bleibt'))
-b.append(table([
-    ['Carlson: *Tesla* (2013)', 'Die Kapitel zu Teslas Zeit bei Edison (1884) und bei Westinghouse 1888–1896. Belegt '
-     'Lizenzverzicht und Patentverkauf.'],
-    ['Hughes (1958): Aufsatz über Harold P. Brown', 'Tierversuche und die Beschaffung des Generators. 23 Seiten.'],
-    ['Hughes: *Networks of Power* (1983)', 'Das wissenschaftliche Standardwerk zur Elektrifizierung. Das Kapitel zum '
-     '«Battle of the Systems» reicht.'],
-    ['David (1992): «Heroes, Herds and Hysteresis»', 'Wenn du mehr zu Standardkriegen sagen willst. Anspruchsvoll; '
-     'die Einleitung reicht.'],
-    ['Romane: McCarten, «Licht»; Moore, «Die letzten Tage der Nacht»', 'Zwei Blickwinkel auf denselben Streit; '
-     'vorgestellt von SRF Kultur. Zur Unterhaltung, keine Quelle.'],
-], [3000, 6252], head=['Was', 'Wofür'], first_center=False))
-b.append(para('Bücher findest du über swisscovery (FHNW-Bibliothek), Aufsätze meist über den Online-Zugang der '
-              'Bibliothek. Alle vollständigen Angaben stehen im Handout und in der langen Ausarbeitung.', sz=18, after=200))
 
 b.append(heading('Zeitplan bis zum Vortrag'))
 b.append(para('Den Übungsplan Tag für Tag bis zum 10. Dezember findest du im Übungsheft '

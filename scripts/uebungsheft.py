@@ -28,20 +28,18 @@ FOLIEN = {
     'erfinder': ('Fotos von Edison und Tesla; per Klick Morgan (M) und Westinghouse (W) mit dem Schriftzug seiner '
                  'Firma.',
                  '«Hinter Edison stand Morgan, hinter Tesla Westinghouse.»'),
-    'systeme': ('Schema: Gleichstrom vom Kraftwerk ins Quartier; per Klick Wechselstrom mit Trafo hoch, 40 km, Trafo '
-                'tief; per Klick der Merksatz.',
+    'systeme': ('Schema: Gleichstrom vom Kraftwerk ins Quartier; per Klick Wechselstrom mit Trafo hoch, weite Strecken, '
+                'Trafo tief; per Klick der Merksatz.',
                 '«Gleichstrom war sicherer, Wechselstrom billiger.»'),
-    'video': ('YouTube-Video «Tesla: Gegen den Strom», Ausschnitt 0:00–0:35.',
-              '«Teslas Motor machte Wechselstrom auch für Fabriken brauchbar.»'),
-    'motor': ('Fassung ohne Video: drei Felder (1 Drehfeld, 2 Motor, 3 Fabrik); sie erscheinen von selbst.',
+    'video': ('YouTube-Video «Tesla: Gegen den Strom»: abspielen 0:00 bis 0:35.',
               '«Teslas Motor machte Wechselstrom auch für Fabriken brauchbar.»'),
     'verlauf1': ('Zeitstrahl 1882, 1884, 1888, 1890; kleines Bild der Hinrichtung von 1890.',
                  '«1882 bis 1890: Aus Edisons Mitarbeiter wurde ein Rivale.»'),
-    'verlauf2': ('Der Zeitstrahl rollt weiter: 1891, 1892, 1893, 1896.',
-                 '«Bis 1896 setzte sich Teslas Wechselstrom durch – sogar Edisons Nachfolgefirma stieg um.»'),
+    'verlauf2': ('Der Zeitstrahl rollt weiter: 1891, 1892, 1893 (Chicago), 1893 (Niagara).',
+                 '«Bis 1893 setzte sich Teslas Wechselstrom durch – sogar Edisons Nachfolgefirma stieg um.»'),
     'warum': ('Drei Felder: 1 Kosten, 2 Kapital, 3 Kampagne.',
               '«Kosten und Kapital entschieden – die Kampagne verpuffte.»'),
-    'europa': ('Balken für die Länge der Leitung: ein Quartier, 175 km, 40 km; per Klick Transformator und Drehfeld.',
+    'europa': ('Balken für die Länge der Leitung: ein Quartier und 175 km; per Klick Charles Brown und die BBC.',
                '«Wechselstrom war keine rein amerikanische Erfindung.»'),
     'mythen': ('Karikatur von 1880 (Edison gegen Brush); per Klick drei Mythen mit Befund.',
                '«Mythen machen aus einem Kampf von Firmen ein Duell zweier Männer.»'),
@@ -90,8 +88,8 @@ b.append(nummern(keep=True, lst=[
     'Wechselstrom liess sich mit dem Transformator auf hohe Spannung bringen und so billig über weite Strecken '
     'schicken; Teslas Drehfeldmotor machte ihn auch für Fabriken brauchbar.',
     'Edisons Lager machte mit Tierversuchen und dem elektrischen Stuhl Angst, doch Kosten und Kapital entschieden: '
-    '1892 setzte sogar General Electric, Edisons Nachfolgefirma, auf Wechselstrom, und 1896 floss Strom von den '
-    'Niagarafällen nach Buffalo.',
+    '1892 setzte sogar General Electric, Edisons Nachfolgefirma, auf Wechselstrom, und 1893 wählte man Teslas System '
+    'für die Weltausstellung in Chicago und das Kraftwerk an den Niagarafällen.',
     'Billiger Strom und neue Grosskonzerne halfen den USA, Grossbritannien als grösste Industriemacht zu überholen; '
     'das Duell zweier Genies ist vor allem ein Mythos.',
 ]))
@@ -114,8 +112,8 @@ for text in [
     'Leistungselektronik auch Gleichstrom umspannen; deshalb kehrt er zurück (HGÜ, Folie 12).',
     '**Was Tesla beitrug – und was nicht.** Tesla erfand ein Wechselstromsystem mit mehreren Phasen und dem '
     'Drehfeldmotor (Patente 1888). Damit taugte Wechselstrom nicht nur für Licht, sondern auch für Motoren in '
-    'Fabriken. Nicht von Tesla: der Wechselstrom selbst und der Transformator (Gaulard und Gibbs); das Drehfeld fand '
-    'Ferraris gleichzeitig. Wenn du «Teslas Wechselstrom» sagst, meinst du sein System.',
+    'Fabriken. Nicht von Tesla: der Wechselstrom selbst; auch in Europa entwickelten Ingenieure gleichzeitig '
+    'Drehstrom (Lauffen–Frankfurt 1891). Wenn du «Teslas Wechselstrom» sagst, meinst du sein System.',
     '**Warum Wechselstrom gewann.** Drei Gründe, wie auf Folie 9: Kosten (wenige grosse Kraftwerke, auch Wasserkraft '
     'weit weg), Kapital (Westinghouse baute die Netze; ab 1892 setzte auch General Electric auf Wechselstrom), und die '
     'Angstkampagne verpuffte. Edisons Sicherheitsargument war nicht erfunden, aber es passte zu seinem Geschäft.',
@@ -160,20 +158,15 @@ b.append(table(zeilen([
     ['Nikola Tesla', '1856–1943', 'Ingenieur aus Smiljan (heute Kroatien); 1884 bei Edison; Drehfeldmotor, Patente 1888 '
      'an Westinghouse; starb 1943 in New York in Geldnot {kaick}.'],
     ['George Westinghouse', '1846–1914', 'Unternehmer aus Pittsburgh, reich geworden mit der Druckluftbremse für '
-     'Eisenbahnen; kaufte die US-Rechte am Transformator und Teslas Patente, baute die Wechselstromnetze.'],
+     'Eisenbahnen; kaufte 1888 Teslas Patente und baute die Wechselstromnetze {kaick}.'],
     ['J. P. Morgan', '1837–1913', 'Bankier in New York; finanzierte Edison und fädelte 1892 die Fusion zu General '
-     'Electric ein.'],
+     'Electric ein {edpCW}.'],
     ['Harold P. Brown', '–', 'Elektroingenieur; führte 1888–1890 die Kampagne gegen Wechselstrom: öffentliche '
-     'Tierversuche, elektrischer Stuhl {hughes58}.'],
+     'Tierversuche, elektrischer Stuhl {edpCW}.'],
     ['William Kemmler', '1860–1890', 'verurteilter Mörder; 1890 in Auburn (Staat New York) als erster Mensch auf dem '
-     'elektrischen Stuhl hingerichtet.'],
-    ['John Feeks', '† 1889', 'Leitungsarbeiter der Western Union; starb im Oktober 1889 vor vielen Zuschauern in den '
-     'Leitungen über Manhattan {essig}.'],
+     'elektrischen Stuhl hingerichtet {edpCW}.'],
     ['Charles Brush', '1849–1929', 'Pionier der Bogenlampe aus Cleveland (Strassenbeleuchtung); um 1880 Edisons Rivale '
      'beim elektrischen Licht (Karikatur auf Folie 11).'],
-    ['Gaulard und Gibbs', '–', 'Lucien Gaulard (Frankreich) und John D. Gibbs (England) bauten einen Transformator; '
-     'Westinghouse kaufte die US-Rechte {jonnes}.'],
-    ['Galileo Ferraris', '1847–1897', 'Physiker in Turin; fand das Drehfeld zur selben Zeit wie Tesla {carlson}.'],
     ['Charles E. L. Brown', '1863–1924', 'Ingenieur der Maschinenfabrik Oerlikon; baute die Übertragung '
      'Lauffen–Frankfurt 1891 mit und gründete im selben Jahr mit Walter Boveri die BBC in Baden, heute ABB {steig}.'],
 ]), [2300, 1300, 5652], head=['Person', 'Lebensdaten', 'Rolle'], first_center=False, sz=18, keep=True))
@@ -185,40 +178,33 @@ b.append(table(zeilen([
     ['**1882**', 'Pearl Street in New York: Edisons erstes Kraftwerk, Gleichstrom für 85 Kunden und 400 Lampen {pearl}.'],
     ['**1884**', 'Tesla kommt nach New York und arbeitet sechs Monate für Edison {kaick}.'],
     ['**1888**', 'Teslas Patente für den Drehfeldmotor; im Juli kauft Westinghouse sie {kaick}. Brown beginnt die '
-     'Kampagne mit öffentlichen Tierversuchen {hughes58}.'],
-    ['1889', 'Edison schreibt gegen Hochspannung {edison89}; im Oktober stirbt John Feeks in den Leitungen über '
-     'Manhattan {essig}.'],
-    ['**1890**', 'Auburn: William Kemmler, erste Hinrichtung auf dem elektrischen Stuhl {essig}.'],
-    ['1891', 'Westinghouse in Geldnot, Tesla verzichtet auf Lizenzgebühren {carlson}. Lauffen–Frankfurt: Drehstrom '
-     'über 175 km {steig}. Gründung der BBC in Baden.'],
-    ['**1892**', 'Edisons Firma und Thomson-Houston werden General Electric, mit Morgan {jonnes}.'],
-    ['**1893**', 'Weltausstellung in Chicago mit Teslas System, gebaut von Westinghouse {kaick}.'],
-    ['**1896**', 'Strom von den Niagarafällen fliesst rund 40 km nach Buffalo; GE und Westinghouse teilen ihre Patente '
-     '{jonnes}.'],
+     'Kampagne mit öffentlichen Tierversuchen {edpCW}.'],
+    ['1889', 'Edison schreibt gegen Hochspannung; Anlass sind Todesfälle an Leitungen in New York {edison89}.'],
+    ['**1890**', 'Auburn: William Kemmler, erste Hinrichtung auf dem elektrischen Stuhl {edpCW}.'],
+    ['**1891**', 'Lauffen–Frankfurt: Drehstrom über 175 km; Charles Brown gründet in Baden die BBC {steig}.'],
+    ['**1892**', 'Edisons Firma und Thomson-Houston werden General Electric, mit Morgan; auch GE setzt auf Wechselstrom '
+     '{edpCW}.'],
+    ['**1893**', 'Teslas System für die Weltausstellung in Chicago und für das Kraftwerk an den Niagarafällen {kaick}.'],
     ['1903', 'Die Elefantenkuh Topsy wird im Luna Park auf Coney Island getötet, ohne Edison {topsy}.'],
     ['1919', 'Teslas Erinnerungen «My Inventions», mit der Stelle zu den 50’000 Dollar {tesla19}.'],
-    ['1931', 'Edison stirbt; Tesla kritisiert in der New York Times seine Methode {nyt31}.'],
     ['1943', 'Tesla stirbt in New York {kaick}.'],
-    ['1954', 'Erste kommerzielle HGÜ-Leitung, nach Gotland in Schweden {gotland}.'],
     ['1960', '«Tesla» wird die Einheit der magnetischen Flussdichte {kaick}.'],
     ['2003', 'Gründung des Autoherstellers Tesla {kaick}.'],
     ['**2007**', 'Con Edison schaltet in Manhattan den letzten Gleichstromanschluss ab {lee}.'],
-    ['2028', 'SuedLink soll Windstrom über rund 700 km nach Süddeutschland bringen {bnetza}.'],
 ]), [1100, 8152], sz=18, keep=True))
 b.append(para('', after=100))
 
 b.append(para('**Zahlen**', after=40, keep=True))
 b.append(table(zeilen([
     ['rund 110 V', 'Spannung in Edisons Gleichstromnetz.'],
-    ['ein Quartier', 'So weit reichte ein Gleichstromkraftwerk; bei Pearl Street eine Viertelquadratmeile, gut 0,6 km² '
-     '{pearl}.'],
+    ['ein Quartier', 'So weit reichte ein Gleichstromkraftwerk (Pearl Street) {pearl}.'],
     ['10 → 1/10 → 1/100', 'Merksatz: 10-fache Spannung, ein Zehntel des Stroms, ein Hundertstel des Verlusts.'],
     ['175 km', 'Lauffen–Frankfurt 1891 {steig}.'],
-    ['rund 40 km', 'Niagara–Buffalo 1896 {jonnes}.'],
     ['22,9 % / 14,7 %', 'Anteil an der Weltindustrie 1880: Grossbritannien / USA {bairoch}.'],
     ['32 %', 'Anteil der USA 1913, mehr als Grossbritannien (13,6 %) und Deutschland (14,8 %) zusammen {bairoch}.'],
     ['5 % → 78 %', 'Anteil der Elektromotoren an der Antriebsleistung der US-Industrie, 1899 und 1929 {devine}.'],
-    ['120 V / 60 Hz', 'Steckdose in den USA; in der Schweiz 230 V / 50 Hz {iec}.'],
+    ['120 V / 60 Hz', 'Steckdose in den USA; in der Schweiz 230 V / 50 Hz.'],
+    ['0:00–0:35', 'Ausschnitt des Videos auf Folie 6 {video}.'],
 ]), [2300, 6952], first_center=False, sz=18, keep=True))
 b.append(para('', after=100))
 
@@ -229,9 +215,7 @@ b.append(punkte([
     '**Drehstrom:** Wechselstrom mit drei Phasen; er erzeugt im Motor ein Drehfeld. Teslas Motoren liefen mit '
     'mehreren Phasen; heute ist Drehstrom im Netz Standard.',
     '**HGÜ:** Hochspannungs-Gleichstrom-Übertragung, heute für sehr lange Leitungen und Seekabel.',
-    '**Patentabkommen:** Firmen teilen ihre Patente, statt vor Gericht zu streiten (GE und Westinghouse ab 1896).',
-    '**Pfadabhängigkeit:** Ein früher Standard bleibt, weil alles darauf gebaut ist, z. B. 120 V und 60 Hz in den '
-    'USA {david92}.',
+    '**Pfadabhängigkeit:** Ein früher Standard bleibt, weil alles darauf gebaut ist, z. B. 120 V und 60 Hz in den USA.',
     '**Gilded Age, Robber Barons, Transformator, Drehfeldmotor:** siehe Glossar im Handout.',
 ]))
 b.append(para('', after=100))
@@ -241,11 +225,10 @@ b.append(punkte([
     '«Teslas Wechselstrom» heisst: Teslas System mit dem Drehfeldmotor. Den Wechselstrom selbst hat Tesla nicht '
     'erfunden; sonst widersprichst du deiner eigenen Mythen-Folie.',
     'Gestritten haben vor allem die Firmen: Edisons Lager gegen Westinghouse. Tesla lieferte die Patente.',
-    'Die Tierversuche machte Harold P. Brown, aber mit Hilfe aus Edisons Labor {hughes58}. Sag also nicht, Edison habe '
+    'Die Tierversuche machte Harold P. Brown, aber mit Hilfe aus Edisons Labor {edpCW}. Sag also nicht, Edison habe '
     'nichts damit zu tun gehabt.',
     'Topsy starb 1903, lange nach dem Stromkrieg und ohne Edison; seine Filmfirma filmte nur {topsy}.',
-    'Der Generator für den elektrischen Stuhl stammte von Westinghouse, aber Brown hatte ihn gegen dessen Willen '
-    'beschafft {hughes58}.',
+    'Der Film auf Folie 6 zeigt Tesla als Helden. Du zeigst ihn als Beispiel dafür, nicht als Beleg.',
     'Die Grafik zeigt Schätzwerte für Stichjahre: einen Zusammenhang, keinen Beweis.',
     '60 Hz und 50 Hz: Die Herkunft ist in der Literatur nicht ganz sicher; erkläre sie nur vorsichtig.',
 ]))
@@ -262,7 +245,7 @@ b.append(nummern(keep=True, lst=[
     'Welche Rolle spielten Westinghouse und Morgan?',
     'Nenne die drei Gründe, warum Wechselstrom gewann.',
     'Was zeigt der Stromkrieg über den Aufstieg der USA, und wo musst du vorsichtig sein?',
-    'Was geschah 1882, 1884, 1888, 1890, 1892, 1893 und 1896?',
+    'Was geschah 1882, 1884, 1888, 1890, 1891, 1892 und 1893?',
     'Welche drei Mythen gibt es, und was sagen die Quellen?',
     'Wie lautet dein Schlusssatz?',
 ]))
@@ -282,8 +265,8 @@ if ENTWURF and STELLEN:
     HANDOUT_PUNKT = (
         f'**Handout fertig machen (bis 8. Dezember).** Im Handout stehen noch {STELLEN} rote «S. ?» bei '
         f'{QUELLEN_OFFEN} Quellen: Dort fehlen Seitenzahlen. Trag ein, was du findest (was wo steht: '
-        'Quellen-Checkliste). Devine {devine} und Tesla {tesla19} sind frei im Netz, Cole und Chandler {cole} hast du '
-        'als PDF, die Bücher gibt es über swisscovery. Danach in main.tex bei «% \\entwurffalse» das Prozentzeichen '
+        'Quellen-Checkliste). Devine {devine} und Tesla {tesla19} sind frei im Netz, Bairoch {bairoch} gibt es über '
+        'swisscovery. Danach in main.tex bei «% \\entwurffalse» das Prozentzeichen '
         'löschen: Die roten Marken verschwinden. Drucke nie die Fassung mit den roten Fragezeichen.')
 else:
     HANDOUT_PUNKT = ('**Handout vor dem Drucken durchsehen.** Es ist auf Endfassung gestellt, ohne rote Marken'
@@ -291,17 +274,19 @@ else:
 b.append(heading('7. Nachlesen und erledigen'))
 b.append(nummern([
     HANDOUT_PUNKT,
-    '**Zwei Zitate im Original lesen (20 Min.).** Edison 1889 {edison89}: «There is no plea which will justify the use '
-    'of high-tension and alternating currents …» und Tesla 1919 {tesla19}: «the Manager had promised me fifty thousand '
-    'dollars …». Du gibst beide sinngemäss wieder; fragt jemand nach, solltest du den Wortlaut kennen.',
-    '**Mythen-Folie absichern (25 Min.).** Edison Papers «The Current Wars» {edpCW} und «Myth Buster: Topsy» {topsy}, '
-    'beide online.',
-    '**Blitz-Foto von 1899, nur wenn du es sagen willst.** Bei Carlson {carlson} im Kapitel zu Colorado Springs '
-    'nachsehen, dass das Foto eine Doppelbelichtung ist. Findest du es nicht, lässt du den Satz weg.',
-    '**Wenn Zeit bleibt.** Jonnes {jonnes}: die Kapitel zu 1888–1896 (Kampagne, Chicago, Niagara). Cole und Chandler '
-    '{cole}: Einleitung und Schluss, für Folie 9.',
+    '**Edison Papers «The Current Wars» prüfen (30 Min., wichtig).** Dieser Essay {edpCW} trägt jetzt viele Aussagen: '
+    'Brown und die Tierversuche mit Hilfe aus Edisons Labor, der elektrische Stuhl 1890 (Kemmler, Auburn), Morgan als '
+    'Geldgeber, die Fusion zu General Electric 1892 und dass GE auf Wechselstrom setzte. Fehlt etwas, schreib es mir.',
+    '**Myth Buster: Topsy (10 Min.).** {topsy}: Topsy starb 1903, Edison war nicht beteiligt.',
+    '**Zwei Primärquellen.** Edison 1889 {edison89}: S. 630 hast du; prüfe noch, ob er die Todesfälle an Leitungen in '
+    'New York erwähnt (Seite notieren). Tesla 1919 {tesla19}: Teil IV, Satz «the Manager had promised me fifty '
+    'thousand dollars …».',
+    '**Van Kaick und Bachert {kaick}, S. 994:** Steht dort Niagara mit 1893? Sonst passe ich Folie 8 an.',
+    '**Blitz-Foto, nur wenn du es sagen willst.** Im Video {video}, etwa in der Mitte: Minute notieren und prüfen, dass '
+    'es als Doppelbelichtung erklärt wird.',
 ]))
-b.append(para('Nicht nötig: mehr Technik als der Merksatz auf Folie 5, die Romane und die Filme.', after=160))
+b.append(para('Nicht mehr nötig: die Bücher von Jonnes, Carlson und Essig sowie die Aufsätze von Hughes, Cole und '
+              'Chandler und David. Sie sind aus der Quellenliste gestrichen.', after=160))
 
 b.append(heading('8. Übungsplan bis zum 10. Dezember'))
 b.append(table([
@@ -321,7 +306,7 @@ b.append(table([
     ['Mi 9.12.', '5. Durchlauf, nur noch Feinschliff. Karteikarten (Seiten 1–4) und Handout drucken; Folien auf '
      'USB-Stick, zusätzlich als PDF.', '45 Min.'],
     ['Do 10.12.', 'Morgens Einstieg, Kernsätze und Schlusssatz einmal laut. Früh im Raum: Folien starten, Video und '
-     'Internet testen; ohne Internet nimmst du die Fassung ohne Video. Handout erst am Schluss verteilen.', '20 Min.'],
+     'Internet testen; startet es nicht oder kommt Werbung, lässt du es weg. Handout erst am Schluss verteilen.', '20 Min.'],
 ], [1300, 6852, 1100], head=['Tag', 'Was', 'Dauer'], sz=18, keep=True))
 b.append(LUECKE)
 

@@ -5,7 +5,7 @@
 %   \cite{edpCW}          ergibt [1]           Online-Quelle ohne Seitenzahl
 %   \cite[994]{kaick}     ergibt [3, S. 994]   Artikel mit Seitenzahl
 %   \citeoffen{devine}    ergibt [7]           Seitenzahl noch offen (im Entwurf rot als «S. ?»)
-% Bewusst wenige Quellen: 1 Doku, 5 Schriften, 5 Online-Quellen (siehe quellen.bib).
+% Bewusst wenige Quellen: 1 Doku, 5 Schriften, 8 Online-Quellen (siehe quellen.bib).
 % Hast du eine Seitenzahl nachgeschlagen, ersetzt du \citeoffen{...} durch \cite[Seite]{...}.
 
 \documentclass[10pt,a4paper]{article}
@@ -71,7 +71,7 @@
   Argument & Sicherheit: 1889 schrieb Edison, nichts rechtfertige Hochspannung und Wechselstrom
     \cite[630]{edison89} & Kosten: billiger Strom über weite Strecken, z.\,B. von den Niagarafällen
     \cite[994]{kaick} \\ \hline
-  Geldgeber & Bankier J.\,P. Morgan \cite{edpCW} & George Westinghouse \cite[994]{kaick} \\ \hline
+  Geldgeber & Bankier J.\,P. Morgan \cite{edisonEB} & George Westinghouse \cite[994]{kaick} \\ \hline
 \end{tabularx}
 \end{tabelle}
 
@@ -82,19 +82,22 @@
 \begin{tabularx}{\linewidth}{|C{9mm}|Y|}
   \hline
   \textbf{Jahr} & \kopf{Ereignis} \\ \hline
-  1882 & Edison eröffnet in New York sein erstes Kraftwerk (Pearl Street): Gleichstrom für rund 85 Kunden und
-    400 Lampen \cite{pearl}. \\ \hline
-  1884 & Tesla, Ingenieur aus Smiljan (heute Kroatien), arbeitet in New York für Edison. Nach sechs Monaten
-    trennen sie sich \cite[993--994]{kaick}. \\ \hline
+  1882 & Edison eröffnet in New York sein erstes Kraftwerk (Pearl Street): Gleichstrom für knapp 90 Kunden und
+    rund 400 Lampen \cite{pearl}. \\ \hline
+  1884 & Tesla, Ingenieur aus Smiljan (heute Kroatien), arbeitet sechs Monate für Edison \cite[993--994]{kaick}.
+    \\ \hline
   1888 & Westinghouse kauft im Juli Teslas Wechselstrompatente \cite[994]{kaick}. Edisons Lager startet die
     Kampagne: Harold P. Brown tötet öffentlich Hunde \cite{edpCW}. \\ \hline
-  1890 & Erste Hinrichtung auf dem elektrischen Stuhl (Abb.~\ref{abb:stuhl}) \cite{edpCW}. \\ \hline
-  1891 & Die Maschinenfabrik Oerlikon und die AEG übertragen Drehstrom über 175\,km von Lauffen nach Frankfurt
-    \cite{steig}. \\ \hline
-  1892 & Edisons Firma fusioniert mit Thomson-Houston zu General Electric, eingefädelt von Banken um J.\,P. Morgan.
-    Edisons Name verschwindet \cite{edpCW}. \\ \hline
-  1893 & Teslas Wechselstromsystem versorgt die Weltausstellung in Chicago; auch für das Kraftwerk an den
-    Niagarafällen wird es gewählt \cite[994]{kaick}. \\ \hline
+  1890 & Erste Hinrichtung auf dem elektrischen Stuhl (Abb.~\ref{abb:stuhl}), mit einem Generator von
+    Westinghouse, den Edisons Verbündete beschafft hatten \cite{edpCW}. \\ \hline
+  1891 & Charles E.\,L. Brown (Maschinenfabrik Oerlikon) überträgt Strom über 175\,km nach Frankfurt
+    (Lauffen--Frankfurt) \cite{steig}. \\ \hline
+  1892 & Edisons Firma geht in General Electric auf \cite{edpCW}; die Fusion fädelt J.\,P. Morgan ein
+    \cite{morgan}. \\ \hline
+  1893 & Westinghouse versorgt die Weltausstellung in Chicago mit Teslas System \cite[994]{kaick}, für 399'000
+    statt 554'000 Dollar (Gleichstrom von GE); auch Niagara geht an Westinghouse \cite{doe}. \\ \hline
+  1896 & Strom von den Niagarafällen erleuchtet Buffalo; auch GE setzt jetzt auf Wechselstrom \cite{doe}.
+    \\ \hline
 \end{tabularx}
 \end{spalte}\hfill
 \begin{spalte}{0.17\linewidth}
@@ -110,19 +113,22 @@
 \section{Warum gewann Teslas Wechselstrom?}
 \begin{itemize}
   \item \textbf{Kosten:} Mit dem Transformator kam Strom mit wenig Verlust über weite Strecken, und wenige grosse
-    Kraftwerke reichten \cite[994]{kaick}; Gleichstrom brauchte viele kleine \cite{pearl}.
+    Kraftwerke reichten \cite[994]{kaick}; Gleichstrom brauchte viele kleine \cite{pearl}. Für die Weltausstellung
+    1893 verlangte Westinghouse mit Wechselstrom 399'000 Dollar, GE mit Gleichstrom 554'000 \cite{doe}.
   \item \textbf{Kapital:} Westinghouse brachte Teslas System in die Praxis \cite[994]{kaick}. 1892 ging Edisons Firma
-    in General Electric auf, und auch GE setzte auf Wechselstrom \cite{edpCW}.
-  \item \textbf{Die Kampagne verpuffte:} Tierversuche und elektrischer Stuhl machten Angst, aber Wechselstrom setzte
-    sich trotzdem durch; 1892 stieg sogar Edisons Nachfolgefirma GE um \cite{edpCW}.
+    in General Electric auf, eingefädelt von J.\,P. Morgan \cite{morgan}; bis 1896 setzte auch GE auf Wechselstrom
+    \cite{doe}.
+  \item \textbf{Die Kampagne verpuffte:} Tierversuche und elektrischer Stuhl machten Angst \cite{edpCW}, aber
+    Wechselstrom setzte sich trotzdem durch, weil er billiger war.
 \end{itemize}
 
 \section{USA und Europa}
 \begin{itemize}
-  \item \textbf{Gilded Age:} Der Staat regelte kaum; Bankiers wie J.\,P. Morgan finanzierten die Firmen \cite{edpCW}.
-  \item \textbf{Europa zur selben Zeit:} 1891 übertrugen die Maschinenfabrik Oerlikon und die AEG Drehstrom über
-    175\,km von Lauffen nach Frankfurt. Der Ingenieur Charles E.\,L. Brown gründete im selben Jahr in Baden die BBC,
-    die heutige ABB \cite{steig}.
+  \item \textbf{Gilded Age:} Der Staat regelte kaum; Bankiers wie J.\,P. Morgan finanzierten Firmen und schmiedeten
+    Grosskonzerne wie General Electric und US Steel \cite{morgan}.
+  \item \textbf{Europa zur selben Zeit:} 1891 übertrug Charles E.\,L. Brown von der Maschinenfabrik Oerlikon Strom
+    über 175\,km nach Frankfurt, der Durchbruch der Wechselstromtechnik. Im selben Jahr gründete er mit Walter
+    Boveri in Baden die BBC, die heutige ABB \cite{steig}.
   \item \textbf{Zwei Normen bis heute:} USA 120\,V und 60\,Hz, Schweiz 230\,V und 50\,Hz. Standards aus der
     Pionierzeit bleiben lange bestehen.
 \end{itemize}
@@ -134,8 +140,8 @@
     Industriemacht (Abb.~\ref{abb:weltindustrie}) \citeoffen{bairoch}.
   \item \textbf{Billiger Strom für die Fabriken:} Elektromotoren lieferten 1899 knapp 5\,\%, 1929 rund 78\,\% der
     Antriebsleistung der US-Industrie \citeoffen{devine}.
-  \item \textbf{Grosskonzerne:} 1892 entstand General Electric, eingefädelt von Bankiers um J.\,P. Morgan
-    \cite{edpCW}; zusammen mit Westinghouse prägte GE die Elektroindustrie.
+  \item \textbf{Grosskonzerne:} 1892 entstand General Electric, eingefädelt von J.\,P. Morgan \cite{morgan};
+    zusammen mit Westinghouse prägte GE die Elektroindustrie.
 \end{itemize}
 \end{spalte}\hfill
 \begin{spalte}{0.47\linewidth}
@@ -183,16 +189,16 @@
     In Teslas eigenem Bericht von 1919 machte «der Manager» das Versprechen, nicht Edison \citeoffen{tesla19}. \\
     \hline
   Tesla erfand den Wechselstrom allein. &
-    Sein Beitrag war das System mit dem Drehfeldmotor \cite[994]{kaick}; Drehstrom entwickelten gleichzeitig auch
-    Ingenieure in Europa \cite{steig}. \\ \hline
+    Sein Beitrag war das System mit dem Drehfeldmotor \cite[994]{kaick}; den Durchbruch der Wechselstromtechnik
+    schafften 1891 auch Ingenieure in Europa \cite{steig}. \\ \hline
 \end{tabularx}
 \end{tabelle}
 
 \section{Und heute?}
 \begin{itemize}
   \item \textbf{Teslas Wechselstrom} kommt aus jeder Steckdose.
-  \item \textbf{Gleichstrom kehrt zurück:} Akkus, Solaranlagen und E-Autos nutzen Gleichstrom, sehr lange Leitungen
-    und Seekabel die Hochspannungs-Gleichstrom-Übertragung (HGÜ).
+  \item \textbf{Gleichstrom kehrt zurück:} Computer, LED-Lampen, Solarzellen und E-Autos arbeiten mit Gleichstrom,
+    sehr lange Leitungen mit Hochspannungs-Gleichstrom-Übertragung (HGÜ) \cite{doe}.
   \item \textbf{Tesla als Name:} Einheit der magnetischen Flussdichte seit 1960 \cite[994]{kaick}; Autohersteller
     seit 2003 \cite[993]{kaick}.
   \item \textbf{Edisons Gleichstrom:} In Manhattan schaltete Con Edison den letzten Gleichstromanschluss erst 2007
@@ -202,7 +208,8 @@
 \section{Fazit}
 \begin{itemize}
   \item Teslas Wechselstrom gewann, weil er billiger war: hohe Spannung, wenige grosse Kraftwerke, weite Strecken.
-  \item Edisons Sicherheitsbedenken waren nicht erfunden, aber Kosten und Kapital entschieden.
+  \item Edisons Sicherheitsbedenken waren nicht erfunden, passten aber zu seinem Geschäft \cite{edpCW}; entschieden
+    haben Kosten und Kapital.
   \item Billiger Strom und Grosskonzerne trugen den Aufstieg der USA zur grössten Industriemacht.
 \end{itemize}
 
@@ -222,8 +229,8 @@
     \cite[994]{kaick}. \\ \hline
   Westinghouse Electric & Firma von George Westinghouse; baute Wechselstromnetze mit Teslas Patenten
     \cite[994]{kaick}. \\ \hline
-  General Electric (GE) & 1892 aus Edison General Electric und Thomson-Houston entstanden, eingefädelt von Banken
-    um J.\,P. Morgan \cite{edpCW}. \\ \hline
+  General Electric (GE) & 1892 aus Edison General Electric und Thomson-Houston entstanden, eingefädelt von
+    J.\,P. Morgan \cite{morgan}. \\ \hline
   Gilded Age & «Vergoldetes Zeitalter» (ca. 1870--1900), benannt nach einem Roman von Mark Twain: an der
     Oberfläche Wachstum und Reichtum, darunter Korruption und soziale Ungleichheit. \\ \hline
   Robber Barons & «Raubritter»: abschätziger Name für mächtige Unternehmer und Bankiers des Gilded Age, etwa

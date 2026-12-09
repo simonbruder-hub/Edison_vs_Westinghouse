@@ -103,10 +103,11 @@ def references(entries, sz=18):
                    for n, text in entries)
 
 
-def build(out, body, title, chart=None, src=VORLAGE):
+def build(out, body, title, chart=None, src=VORLAGE, bilder=None):
     """Ersetzt den Inhalt der Vorlage `src` durch `body` (Liste von XML-Stücken) und schreibt `out`.
 
-    Bilder der Vorlage werden entfernt; `chart` (PNG) wird als Beziehung rIdChart eingebunden.
+    Bilder der Vorlage werden entfernt; `chart` (PNG) wird als Beziehung rIdChart eingebunden,
+    `bilder` ({Beziehungs-ID: Pfad zu PNG oder JPG}) unter der jeweiligen ID (für image()).
     """
     tmp = Path(tempfile.mkdtemp())
     try:
@@ -131,6 +132,17 @@ def build(out, body, title, chart=None, src=VORLAGE):
             ct = (tmp / '[Content_Types].xml').read_text(encoding='utf-8')
             if 'Extension="png"' not in ct:
                 (tmp / '[Content_Types].xml').write_text(ct.replace('</Types>', '<Default Extension="png" ContentType="image/png"/></Types>'), encoding='utf-8')
+        if bilder:
+            (tmp / 'word/media').mkdir(parents=True, exist_ok=True)
+            ct = (tmp / '[Content_Types].xml').read_text(encoding='utf-8')
+            for rid, pfad in bilder.items():
+                ext = Path(pfad).suffix.lower().lstrip('.')
+                shutil.copy(pfad, tmp / 'word/media' / f'{rid}.{ext}')
+                rels = rels.replace('</Relationships>', f'<Relationship Id="{rid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/{rid}.{ext}"/></Relationships>')
+                if f'Extension="{ext}"' not in ct:
+                    typ = {'png': 'image/png', 'jpg': 'image/jpeg', 'jpeg': 'image/jpeg'}[ext]
+                    ct = ct.replace('</Types>', f'<Default Extension="{ext}" ContentType="{typ}"/></Types>')
+            (tmp / '[Content_Types].xml').write_text(ct, encoding='utf-8')
         rels_p.write_text(rels, encoding='utf-8')
 
         for f in (tmp / 'word').glob('footer*.xml'):  # Fusszeile: Dozent

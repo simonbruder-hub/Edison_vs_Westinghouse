@@ -50,11 +50,11 @@ def zeilen_mit(key):
 TEIL_A = [
     ('kaick', 'G. van Kaick und P. Bachert, «Wenn der Name zur Einheit wird: Nikola Tesla», Der Radiologe 56 (2016), '
      'S. 993–996',
-     'Zugang: Hast du als PDF; PDF-Seite 1 = S. 993. Ich habe den Volltext gelesen. Lies trotzdem S. 994 kurz gegen, '
-     'weil Folie 8 und Tab. 2 darauf bauen.', [
-         ('Niagarafällen wird es gewählt', '1893: Teslas System für die Weltausstellung in Chicago und das Kraftwerk an '
-          'den Niagarafällen', 'Chicago 1893 und Niagara mit dem Wechselstromsystem von Westinghouse und Tesla. Steht '
-          'bei Niagara kein Jahr, schreib es mir', 'S. 994; Strg+F: Niagara, Chicago'),
+     'Zugang: Hast du als PDF; PDF-Seite 1 = S. 993. Ich habe den Volltext gelesen; alle Verweise haben Seitenzahlen. '
+     'Niagara belegt jetzt zusätzlich das US-Energieministerium.', [
+         ('versorgt die Weltausstellung in Chicago', '1893: Westinghouse versorgt die Weltausstellung in Chicago mit '
+          'Teslas System', 'Chicago 1893 mit dem Wechselstromsystem von Westinghouse und Tesla',
+          'S. 994; Strg+F: Chicago'),
      ]),
     ('edison89', 'T. A. Edison, «The dangers of electric lighting», North American Review 149 (Nov. 1889), S. 625–634',
      'Zugang: JSTOR über die FHNW; frei: inspectapedia.com/electric/Dangers_of_Electric_Lighting_Edison_1889.pdf. '
@@ -101,18 +101,26 @@ TEIL_A = [
 
 # ---------- Teil B: Online-Quellen und Video (Inhalt prüfen) ----------
 TEIL_B = [
-    ('edpCW', 'Diese Aussagen stützen sich nur auf diesen Essay; jede muss dort stehen: (1) «current wars» in den '
-     'späten 1880er- und frühen 1890er-Jahren; (2) Harold P. Brown tötete 1888 öffentlich Hunde, mit Hilfe aus Edisons '
-     'Labor; (3) Brown setzte sich für den elektrischen Stuhl ein, 1890 die erste Hinrichtung; (4) J. P. Morgan '
-     'finanzierte Edison; (5) 1892 Fusion von Edison General Electric und Thomson-Houston zu General Electric, mit '
-     'Morgan, Edisons Name fällt weg; (6) danach setzte auch GE auf Wechselstrom.',
-     'Fehlt ein Punkt, schreib mir die Nummer. Dann streiche ich die Aussage oder formuliere sie vorsichtiger.'),
-    ('pearl', 'Pearl Street eröffnet am 4. September 1882; rund 85 Kunden und 400 Lampen; kleines Versorgungsgebiet '
-     '(etwa eine Viertelquadratmeile, also ein Quartier).', ''),
-    ('steig', 'Charles E. L. Brown: Übertragung Lauffen–Frankfurt 1891 mit der Maschinenfabrik Oerlikon (Drehstrom, '
-     '175 km), zusammen mit der AEG; Gründung der BBC 1891 in Baden mit Walter Boveri.',
-     'Fehlen die 175 km oder die AEG, schreib es mir; dann kürze ich die Stelle.'),
-    ('topsy', 'Topsy starb 1903 (Luna Park, Coney Island); Edison war nicht beteiligt; seine Filmfirma filmte.', ''),
+    ('edpCW', 'Bestätigt (Websuche): Fusion von Edison General Electric und Thomson-Houston zu General Electric 1892, '
+     'Edison verlässt das Elektrogeschäft; Versuche mit Tieren in Edisons Labor in Orange; Kemmler und der '
+     'Westinghouse-Generator, den Edisons Verbündete beschafften; Edisons Motive teils eigennützig, teils Überzeugung. '
+     'Prüfen: Wird Harold P. Brown mit den öffentlichen Hundeversuchen von 1888 genannt?',
+     'Fehlt Brown, schreib es mir; dann formuliere ich «Edisons Lager» statt «Brown».'),
+    ('pearl', 'Bestätigt (Websuche): Start am 4. September 1882; «fewer than 90 customers», rund 400 Lampen; Gebiet '
+     'von einer Viertelquadratmeile, also ein Quartier.', ''),
+    ('edisonEB', 'Bestätigt (Websuche): Ein Syndikat von Finanziers, darunter J. P. Morgan und die Vanderbilts, gründete '
+     'die Edison Electric Light Company und gab Edison 30’000 Dollar für die Forschung.', ''),
+    ('steig', 'Bestätigt (Websuche): Charles E. L. Brown, Maschinenfabrik Oerlikon; 1891 Übertragung über 175 km zur '
+     'Ausstellung in Frankfurt, «Durchbruch in der Wechselstromtechnik»; im gleichen Jahr Gründung der BBC mit Walter '
+     'Boveri in Baden.', 'Lauffen und die AEG nennt der Artikel nicht; darum steht im Handout nur Oerlikon.'),
+    ('morgan', 'Bestätigt (Websuche): Morgans erstes grosses Geschäft war 1891 die Fusion von Edison General Electric '
+     'und Thomson-Houston zu General Electric; er organisierte auch US Steel und International Harvester.', ''),
+    ('doe', 'Bestätigt (Websuche): Chicago 1893: GE bot 554’000 Dollar für Gleichstrom, Westinghouse 399’000 für '
+     'Wechselstrom; im selben Jahr der Auftrag für Niagara; am 16. November 1896 leuchtete Buffalo mit Strom von den '
+     'Niagarafällen; bis dahin auch GE auf Wechselstrom; heute Gleichstrom in Computern, LED, Solarzellen, '
+     'Elektroautos und HGÜ.', 'Autorin oder Autor und Datum stehen oben auf der Seite: notieren.'),
+    ('topsy', 'Bestätigt (Websuche): Topsy 1903 im Luna Park getötet; Edison nicht beteiligt; der Film trägt seinen '
+     'Namen, er hat ihn aber kaum selbst gemacht.', ''),
     ('lee', 'Con Edison schaltet am 14. November 2007 den letzten Gleichstromanschluss in Manhattan ab.',
      'Die Autorin heisst Jennifer 8. Lee; die «8» gehört zum Namen.'),
     ('video', 'Titel «Tesla: Gegen den Strom»; der Ausschnitt 0:00–0:35 läuft auf Folie 6.',
@@ -136,8 +144,8 @@ else:
 b.append(para(f'Was du in welcher Quelle prüfst, wo es steht und was du danach änderst · {stand}', jc='center',
               after=200))
 b.append(para('Mit dieser Liste prüfst du die Quellen. Die Nummern [n] gelten auch für Folien und Karteikarten. Es sind '
-              'nur noch 11 Quellen: 1 Doku, 5 Schriften und 5 Online-Quellen. Zeitbedarf: etwa 1½ Stunden am Computer; '
-              'alle Quellen ausser Bairoch sind frei im Netz oder als PDF bei dir.', after=120))
+              '14 Quellen: 1 Doku, 5 Schriften und 8 Online-Quellen. Die meisten Online-Quellen habe ich über eine '
+              'Websuche bestätigt. Zeitbedarf für den Rest: etwa 1 Stunde am Computer.', after=120))
 
 b.append(heading('Überblick: offene Punkte und mögliche Fehler'))
 b.append(para('Hier steht alles, was noch fehlt oder falsch sein könnte. Die Einzelheiten folgen in den Teilen A bis D.',
@@ -147,18 +155,18 @@ if ENTWURF and STELLEN:
     fehler.append(f'**Handout: {STELLEN} rote «S. ?» bei {QUELLEN_OFFEN} Quellen.** Nie so drucken: Seitenzahlen '
                   'nachtragen (Teil A) oder spätestens am 8. Dezember auf Endfassung umstellen (Teil D).')
 fehler += [
-    '**Quellen gekürzt:** Handout und Folien haben nur noch 11 Quellen. Gestrichen sind Jonnes, Hughes, Carlson, '
-    'Essig, Cole und Chandler, David, die New York Times 1931, die Met, National Geographic (nur noch im Bildnachweis), '
-    'die Encyclopedia of Cleveland History, IEC, ABB, Gotland, Bundesnetzagentur, SAE und SRF. Aussagen, die nur dort '
-    'standen, sind entfernt: Lizenzverzicht 1891, Niagara–Buffalo 1896, Patentabkommen 1896, Gaulard und Gibbs, '
-    'Ferraris, Brush und GE, Teslas Kritik von 1931, SuedLink, HGÜ 1954, Ladestecker-Norm, Generator-Beschaffung.',
-    '**Edison Papers {edpCW}:** trägt jetzt sechs Aussagen (Teil B). Das ist die wichtigste Prüfung.',
-    '**Edison 1889 {edison89}:** S. 630 bestätigt. Offen: Nennt er die Todesfälle in New York? (Teil A)',
-    '**Tesla 1919 {tesla19}:** Teil IV statt Teil I öffnen, Satz mit «fifty thousand dollars» suchen (Teil A).',
-    '**Devine {devine}:** S. 348 ist die falsche Tabelle; gesucht ist die mit 1899 und 1929 (Teil A).',
-    '**Van Kaick {kaick}, S. 994:** Niagara und Chicago 1893 gegenlesen (Teil A).',
-    '**HLS {steig}:** Stehen 175 km, AEG und BBC 1891 im Artikel? (Teil B)',
-    '**Video {video}:** Kanal und Datum fehlen im Verzeichnis (Teil B).',
+    '**Quellen:** 14 statt 11. Drei Online-Quellen sind wieder dazugekommen, weil sie zentrale Aussagen belegen: das '
+    'US-Energieministerium {doe} (Chicago 1893 mit 399’000 gegen 554’000 Dollar, Buffalo 1896, GE stieg um, '
+    'Gleichstrom heute) und die Britannica zu Edison {edisonEB} und zu Morgan {morgan}.',
+    '**Über die Websuche bestätigt:** Edison Papers {edpCW} (bis auf Brown), Pearl Street {pearl}, HLS {steig}, Topsy '
+    '{topsy}, Energieministerium {doe} und Britannica {edisonEB}, {morgan}. Die Suche liest die Seiten nur teilweise; '
+    'ein kurzer Blick von dir schadet nicht.',
+    '**Korrigiert:** Pearl Street «knapp 90 Kunden» statt «85» (so steht es auf der ETHW-Seite); Lauffen–Frankfurt ohne '
+    '«AEG» und «Drehstrom», weil das HLS nur Oerlikon, 175 km und «Wechselstromtechnik» nennt; Morgan mit der '
+    'Britannica belegt, weil ich ihn im Essay der Edison Papers nicht finden konnte.',
+    '**Noch offen, für dich:** Edison 1889 {edison89} (Seite der Todesfälle), Tesla 1919 {tesla19} (Teil IV), Devine '
+    '{devine} (richtige Tabelle), Bairoch {bairoch} (nur mit Zugang), Brown in den Edison Papers {edpCW}, Kanal und '
+    'Datum des Videos {video}, Autor und Datum beim Energieministerium {doe}.',
     '**Zweite Doku (freiwillig):** Die BBC-Sendung nehme ich nur auf, wenn du Titel, Sender und Datum lieferst.',
     '**Technik:** Morph, Animationen und Onlinevideo konnte ich nicht in echtem PowerPoint testen. Klick die '
     'Präsentation einmal am Präsentationsrechner durch, Folie 6 mit Ton.',
@@ -195,7 +203,7 @@ for key, titel, zugang, stellen in sorted(TEIL_A, key=lambda q: int(nr(q[0]).str
                    sz=17, keep=len(zeilen) <= 4))
     b.append(para('', after=60))
 
-b.append(heading('Teil B: Online-Quellen und Video öffnen, Aussage prüfen'))
+b.append(heading('Teil B: Online-Quellen und Video (meist schon bestätigt)'))
 b.append(para('Die Links sind auch in meiner Nachricht im Chat, dort zum Anklicken. «Zeile» meint main.tex.', sz=18,
               after=80))
 for key, muss, extra in sorted(TEIL_B, key=lambda q: int(nr(q[0]).strip('[]'))):
@@ -230,7 +238,7 @@ b.append(items([
     'Seitenzahl: In main.tex in der angegebenen Zeile \\citeoffen{devine} durch \\cite[Seite]{devine} ersetzen, '
     'z. B. \\cite[350]{devine}; mehrere Seiten: \\cite[350--351]{devine}. Die Zeilennummern zeigt Overleaf links an.',
     'Kanal und Datum des Videos: in quellen.bib beim Eintrag video die Zeilen author = {{Name des Kanals}} und date = '
-    '{JJJJ-MM-TT} ergänzen.',
+    '{JJJJ-MM-TT} ergänzen. Beim Energieministerium (Eintrag doe) genauso Autor und Datum.',
     'Anderes Zugriffsdatum: in quellen.bib beim Eintrag urldate = {2026-12-09} anpassen.',
     f'Zum Prüfen kannst du die offenen Stellen rot einblenden: in main.tex Zeile {ENTWURF_ZEILE} ein Prozentzeichen vor '
     '\\entwurffalse setzen. Vor dem Drucken wieder löschen.',

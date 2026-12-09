@@ -23,8 +23,8 @@ Referat von Simon Bruder, Modul «Weltmacht USA» (Dozent: Stephan Schwarz), 10.
   geplant: dieselben Folien und nach dem Fazit eine Folie mit drei Fragen (17 Folien)
 - `Ausarbeitung_Stromkrieg_lang.docx` – ausführliche Ausarbeitung (34 Quellen) zur eigenen Vorbereitung
 
-Handout und Folien verwenden dieselben Quellennummern (IEEE nach dem FHNW-Leitfaden). Bewusst nur 11 Quellen:
-1 Doku (das YouTube-Video), 5 Schriften (darunter Primärquellen von Edison und Tesla) und 5 Online-Quellen. Die lange
+Handout und Folien verwenden dieselben Quellennummern (IEEE nach dem FHNW-Leitfaden). Bewusst nur 14 Quellen:
+1 Doku (das YouTube-Video), 5 Schriften (darunter Primärquellen von Edison und Tesla) und 8 Online-Quellen. Die lange
 Ausarbeitung hat eine eigene Nummerierung und ihre eigenen, älteren Quellen.
 
 Schriften der Folien: Libre Baskerville und Source Sans 3 (Google Fonts) vor dem Präsentieren installieren.
@@ -42,6 +42,8 @@ Morph, Animationen und Video laufen in PowerPoint 2019 oder Microsoft 365. Die P
   verstanden haben musst, Kernsatz und Stichworte pro Folie, Hintergrundwissen (Personen, Jahreszahlen, Zahlen,
   Stolpersteine), Selbsttest, wahrscheinliche Fragen, was noch nachzulesen ist, Übungsplan bis zum 10. Dezember mit
   Zeitmarken
+- `Erklaerdokument_Stromkrieg.docx` / `.pdf` – pro Folie eine Seite: Bild der Folie, was zu sehen ist (mit Klicks),
+  was du sagst (Text aus dem Drehbuch) und Antworten auf mögliche Fragen mit Quellennummern; am Schluss alle Quellen
 - `Drehbuch_Stromkrieg.docx` / `.pdf` – ausformulierter Sprechtext pro Folie mit Regie ([Klick], [Pause]),
   Sprechzeit pro Folie und «Das musst du wissen»; Folie 6 mit START 0:00 und STOPP 0:35
 - `Quellen_Checkliste_Stromkrieg.docx` / `.pdf` – für jede Quelle: was dort stehen muss, wo (Seite, PDF-Seite,
@@ -84,6 +86,7 @@ das Video), die beiden Schriften und für die PDFs der Folien LibreOffice.
 | `scripts/playbook.py`, `fhnw_docx.py` | Playbook im FHNW-Layout (`assets/vorlage_fhnw.docx`) |
 | `scripts/uebungsheft.py` | Übungsheft im selben Layout; Stichworte und Fragen aus `karten.py` |
 | `scripts/drehbuch.py` | Drehbuch; Zeiten und Überleitungen aus `karten.py`, zählt die Wörter pro Folie |
+| `scripts/erklaerdokument.py` | Erklärdokument: pro Folie Bild (aus dem Folien-PDF), Beschreibung, Sprechtext und Fragen |
 | `scripts/quellencheck.py` | Quellen-Checkliste; liest Zeilen und Stand aus `main.tex` und bricht ab, wenn eine offene Seitenzahl fehlt |
 | `scripts/handout.js` | lange Ausarbeitung |
 

@@ -21,7 +21,7 @@ KARTEN = {
     'erfinder': dict(folie='Erfinder und Geldgeber', zeit='1:30–2:05', punkte=[
         'Edison: Erfinder und Unternehmer, Glühlampe, Gleichstromnetz {edpCW}',
         'Tesla: aus Smiljan (heute Kroatien), 1884 sechs Monate bei Edison, dann getrennt {kaick}',
-        'Klick: Morgan finanziert Edison {edpCW}; Westinghouse kauft 1888 Teslas Patente {kaick}',
+        'Klick: Morgan finanziert Edison {edisonEB}; Westinghouse kauft 1888 Teslas Patente {kaick}',
         'Westinghouse Electric baut mit Teslas Patenten die Netze (Schriftzug) {kaick}',
     ], weiter='«Was konnten die beiden Systeme?»'),
     'grafik': dict(folie='USA überholen Grossbritannien', zeit='0:55–1:30', punkte=[
@@ -45,39 +45,39 @@ KARTEN = {
         'Kein Internet oder Werbung vor dem Film: Video weglassen, nur den ersten Satz sagen',
     ], weiter='«Zurück zu den Fakten: Wie lief der Streit ab?»'),
     'verlauf1': dict(folie='1882–1890', zeit='3:45–4:30', punkte=[
-        '1882 Pearl Street: 85 Kunden, 400 Lampen {pearl}',
+        '1882 Pearl Street: knapp 90 Kunden, rund 400 Lampen {pearl}',
         '1884 Tesla bei Edison, nach sechs Monaten getrennt {kaick}',
         '1888 Westinghouse kauft Teslas Patente {kaick}; Brown tötet öffentlich Hunde {edpCW}',
-        '1890 Auburn: William Kemmler, erste Hinrichtung auf dem elektrischen Stuhl {edpCW}',
+        '1890 Auburn: erste Hinrichtung auf dem elektrischen Stuhl, mit einem Westinghouse-Generator {edpCW}',
     ], weiter='«Entschieden hat die Kampagne aber nichts.»'),
-    'verlauf2': dict(folie='1891–1893 (der Zeitstrahl rollt weiter)', zeit='4:30–5:10', punkte=[
-        '1891 Lauffen–Frankfurt: Oerlikon und AEG übertragen Drehstrom über 175 km {steig}',
-        '1892 Edisons Firma und Thomson-Houston werden General Electric, mit Morgan; auch GE setzt auf Wechselstrom '
-        '{edpCW}',
-        '1893 Weltausstellung Chicago mit Teslas System {kaick}',
-        '1893 auch das Kraftwerk an den Niagarafällen mit Teslas System {kaick}',
+    'verlauf2': dict(folie='1891–1896 (der Zeitstrahl rollt weiter)', zeit='4:30–5:10', punkte=[
+        '1891 Lauffen–Frankfurt: Oerlikon überträgt Strom über 175 km {steig}',
+        '1892 Edisons Firma geht in General Electric auf, eingefädelt von Morgan {edpCW,morgan}',
+        '1893 Chicago: Westinghouse siegt, Wechselstrom für 399’000 statt Gleichstrom für 554’000 Dollar {doe}',
+        '1896 Niagarastrom erleuchtet Buffalo; auch GE ist umgestiegen {doe}',
     ], weiter='«Warum also Teslas System?»'),
     'warum': dict(folie='Kosten und Kapital', zeit='5:10–5:45', punkte=[
-        'Kosten: wenige grosse Kraftwerke statt eines pro Quartier {kaick,pearl}',
-        'Kapital: Gilded Age, kaum Regeln; Bankiers wie Morgan («Robber Barons»); Westinghouse investiert '
-        '{edpCW,kaick}',
-        'Kampagne verpufft: Angst hielt Wechselstrom nicht auf; 1892 stieg sogar GE um {edpCW}',
+        'Kosten: wenige grosse Kraftwerke statt eines pro Quartier {kaick,pearl}; Chicago fast 30 % billiger {doe}',
+        'Kapital: Gilded Age, kaum Regeln; Morgan schmiedet GE («Robber Barons»); Westinghouse investiert '
+        '{morgan,kaick}',
+        'Kampagne verpufft: Angst hielt Wechselstrom nicht auf; bis 1896 stieg sogar GE um {doe}',
     ], weiter='«Typisch amerikanisch? Ein Blick nach Europa.»'),
     'europa': dict(folie='Blick nach Europa', zeit='5:45–6:20', punkte=[
-        '1891: Maschinenfabrik Oerlikon und AEG übertragen Drehstrom 175 km von Lauffen nach Frankfurt {steig}',
+        '1891: Maschinenfabrik Oerlikon überträgt Strom 175 km nach Frankfurt (Lauffen–Frankfurt) {steig}',
         'Zum Vergleich: Edisons Pearl Street versorgte ein Quartier {pearl}',
-        'Klick: Ingenieur Charles E. L. Brown aus Oerlikon gründet 1891 in Baden die BBC, heute ABB {steig}',
+        'Klick: Durchbruch der Wechselstromtechnik; Ingenieur Charles E. L. Brown gründet 1891 in Baden die BBC, '
+        'heute ABB {steig}',
     ], weiter='«Trotzdem erzählt man den Stromkrieg als Duell.»'),
     'mythen': dict(folie='Drei Mythen', zeit='6:20–7:10', punkte=[
-        'Bild 1880: Edison gegen Brush, Jahre vor Tesla: Das Duell-Bild ist älter als Tesla',
+        'Bild 1880: Edison gegen Brush, lange vor Tesla',
         'Klick: Elefant: Tierversuche machte Brown; Topsy 1903, ohne Edison {edpCW,topsy}',
         'Klick: 50’000 Dollar: Tesla (1919) nennt «den Manager» {tesla19}',
-        'Klick: Tesla allein: sein Beitrag war der Motor {kaick}; Drehstrom auch in Europa {steig}',
-        'Freiwillig: «Auch Tesla inszenierte sich: Das Blitz-Foto von 1899 ist eine Doppelbelichtung.» {video}',
+        'Klick: Tesla allein: sein Beitrag war der Motor {kaick}; Durchbruch 1891 auch in Europa {steig}',
+        'Freiwillig: «Auch Teslas Blitz-Foto von 1899 ist inszeniert: eine Doppelbelichtung.» {video}',
     ], weiter='«Was bleibt bis heute?»'),
     'heute': dict(folie='Und heute', zeit='7:10–7:50', punkte=[
         'Steckdose: Wechselstrom; USA 120 V / 60 Hz, Schweiz 230 V / 50 Hz',
-        'Gleichstrom kehrt zurück: Akkus, Solaranlagen, E-Autos, HGÜ-Leitungen',
+        'Gleichstrom kehrt zurück: Computer, LED, Solarzellen, E-Autos, HGÜ-Leitungen {doe}',
         'Tesla: Einheit (1960), Autohersteller (2003) {kaick}',
         'Pointe: Edisons Gleichstrom floss in Manhattan bis 2007 (Con Edison) {lee}',
     ], weiter='«Zurück zur Leitfrage.»'),
@@ -164,9 +164,9 @@ FRAGEN = [
      'ihn aber vor allem die Firmen: Edison General Electric gegen Westinghouse, das mit Teslas Patenten '
      'arbeitete. Tesla lieferte die Erfindung, Westinghouse Fabriken, Netze und Geld.'),
     (True, 'Was genau hat Tesla erfunden?',
-     'Ein Wechselstromsystem mit mehreren Phasen und dem Drehfeldmotor, 1888 patentiert. Damit konnten '
+     'Ein Wechselstromsystem mit mehreren Phasen und dem Drehfeldmotor, 1888 patentiert {kaick}. Damit konnten '
      'Motoren mit Wechselstrom laufen, also auch Fabriken. Den Wechselstrom selbst gab es schon, und auch in '
-     'Europa arbeiteten Ingenieure gleichzeitig am Drehstrom, etwa bei Oerlikon.'),
+     'Europa gelang 1891 der Durchbruch der Wechselstromtechnik, mit Charles Brown von Oerlikon {steig}.'),
     (True, 'Hat Edison Tesla um 50’000 Dollar betrogen?',
      'Belegt ist das nicht. In Teslas eigenem Bericht von 1919 machte «der Manager» das Versprechen, nicht '
      'Edison. Sicher ist nur: Die beiden trennten sich nach sechs Monaten, und Edison wollte vom '
@@ -176,17 +176,25 @@ FRAGEN = [
      'gefährlich; 1889 starben tatsächlich Menschen an Leitungen über New York. Er hielt aber auch an '
      'Gleichstrom fest, weil sein Geschäft daran hing, und sein Lager unterstützte Browns Tierversuche.'),
     (True, 'Wer hat den Stromkrieg gewonnen?',
-     'Das System: Wechselstrom. Bei den Firmen Westinghouse und General Electric, das ab 1892 ebenfalls auf '
-     'Wechselstrom setzte. Edison verlor 1892 die Kontrolle über seine Firma, sein Name verschwand aus dem '
-     'Firmennamen. Tesla starb 1943 in Geldnot.'),
+     'Das System: Wechselstrom. Bei den Firmen Westinghouse und General Electric, das bis 1896 ebenfalls auf '
+     'Wechselstrom umstieg {doe}. Edison schied 1892 aus dem Elektrogeschäft aus, sein Name verschwand aus dem '
+     'Firmennamen {edpCW}. Tesla starb 1943 in Geldnot {kaick}.'),
+    (True, 'Wie viel billiger war Wechselstrom wirklich?',
+     'Ein belegtes Beispiel ist die Weltausstellung in Chicago 1893: Westinghouse verlangte mit Wechselstrom 399’000 '
+     'Dollar, General Electric mit Gleichstrom 554’000 Dollar {doe}. Wechselstrom war also fast 30 Prozent billiger. '
+     'Der Grund: Mit Transformatoren reichen wenige grosse Kraftwerke und dünnere Kupferleitungen.'),
     (True, 'Warum kehrt Gleichstrom heute zurück?',
      'Heute kann Leistungselektronik auch Gleichstrom umspannen; das ging um 1890 nicht. Über sehr lange '
      'Strecken und in Seekabeln verliert Hochspannungs-Gleichstrom (HGÜ) weniger als Wechselstrom. Akkus, '
      'Solaranlagen und Elektronik arbeiten ohnehin mit Gleichstrom.'),
     (False, 'Warum stieg Edison nicht einfach auf Wechselstrom um?',
      'Er hatte Kraftwerke, Patente und Geräte für Gleichstrom gebaut, und er hielt Hochspannung ehrlich '
-     'für gefährlich. Ein Wechsel hätte sein Geschäft entwertet. Seine Firma stieg trotzdem um: als '
-     'General Electric, nach der Fusion von 1892.'),
+     'für gefährlich. Ein Wechsel hätte sein Geschäft entwertet {edpCW}. Seine frühere Firma stieg trotzdem um: '
+     'General Electric setzte bis 1896 auf Wechselstrom {doe}.'),
+    (False, 'Hat Edison selbst Tiere getötet?',
+     'Die öffentlichen Vorführungen machte Harold P. Brown; Versuche mit Tieren liefen aber auch in Edisons Labor '
+     '{edpCW}. Selbst die Seite des US-Energieministeriums schreibt, Edison habe öffentlich Tiere getötet {doe}: '
+     'So hartnäckig hält sich die vereinfachte Geschichte.'),
     (False, 'Warum zeigst du ein Bild von Edison und Brush, wenn es um Edison und Tesla geht?',
      'Das Bild stammt von 1880, Jahre bevor Tesla nach New York kam. Es zeigt zweierlei: Edison hatte von '
      'Anfang an Rivalen, und schon damals stellte man den Wettbewerb als Duell zweier Erfinder dar. '
@@ -203,9 +211,9 @@ FRAGEN = [
      'zurückgeht. In Europa setzte man später höhere Spannungen durch, weil dafür dünnere Kupferleitungen '
      'reichen.'),
     (False, 'Gab es den Stromkrieg auch in Europa?',
-     'Weniger heftig. 1891 zeigte die Übertragung von Lauffen nach Frankfurt über 175 km, dass Drehstrom '
-     'funktioniert, mit der Maschinenfabrik Oerlikon. Im selben Jahr gründete Charles E. L. Brown in Baden '
-     'die BBC, die 1988 mit ASEA zu ABB wurde.'),
+     'Weniger heftig. 1891 zeigte die Übertragung über 175 km nach Frankfurt, dass Wechselstrom über weite '
+     'Strecken funktioniert, mit der Maschinenfabrik Oerlikon. Im selben Jahr gründete Charles E. L. Brown in '
+     'Baden die BBC, die 1988 mit ASEA zu ABB wurde {steig}.'),
     (False, 'War das wirklich der erste Standardkrieg?',
      'Nein. Schon in den 1840er-Jahren stritten britische Bahngesellschaften um die Spurweite. Der '
      'Stromkrieg ist aber der prägende Standardkrieg der Elektrifizierung.'),

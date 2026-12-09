@@ -36,14 +36,15 @@ python3 scripts/quellencheck.py                                 # Quellen-Checkl
 python3 scripts/karteikarten.py                                 # Karteikarten zum Ausdrucken (braucht latexmk)
 node scripts/handout.js                                         # lange Ausarbeitung (eigene Nummerierung)
 
-# PDFs der Folien, des Übungshefts und der Checkliste; braucht LibreOffice
+# PDFs der Folien und Unterlagen, dazu das Erklärdokument (braucht das Folien-PDF); braucht LibreOffice
 if command -v soffice >/dev/null; then
   for f in Praesentation_Stromkrieg_Bruder Praesentation_Stromkrieg_Bruder_mit_Diskussion; do
     soffice --headless --convert-to pdf --outdir "$PWD/abgabe" "$PWD/abgabe/$f.pptx" >/dev/null
   done
-  for f in Uebungsheft_Stromkrieg Drehbuch_Stromkrieg Quellen_Checkliste_Stromkrieg; do
+  python3 scripts/erklaerdokument.py                            # Erklärdokument (Folienbilder aus dem PDF)
+  for f in Uebungsheft_Stromkrieg Drehbuch_Stromkrieg Quellen_Checkliste_Stromkrieg Erklaerdokument_Stromkrieg; do
     soffice --headless --convert-to pdf --outdir "$PWD/vorbereitung" "$PWD/vorbereitung/$f.docx" >/dev/null
   done
 else
-  echo "LibreOffice (soffice) nicht gefunden: PDFs der Folien, des Übungshefts und der Checkliste nicht neu erzeugt." >&2
+  echo "LibreOffice (soffice) nicht gefunden: PDFs und Erklärdokument nicht neu erzeugt." >&2
 fi

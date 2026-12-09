@@ -103,7 +103,8 @@ b.append(punkte([
     '(13). Alles andere läuft '
     'von selbst. Morph, Animationen und Video '
     'funktionieren nur in PowerPoint 2019 oder Microsoft 365; einmal am Präsentationsrechner durchklicken.',
-    'Diese Zahlen müssen sitzen: 1882, 1884, 1888, 1890, 1891, 1892, 1893 · 175 km · 32 % · 5 % → 78 % · 2007.',
+    'Diese Zahlen müssen sitzen: 1882, 1884, 1888, 1890, 1891, 1892, 1893, 1896 · 175 km · 399’000 gegen 554’000 '
+    'Dollar · 32 % · 5 % → 78 % · 2007.',
     'Aussprache der englischen Namen: Liste unten und auf den letzten drei Karteikarten. Einmal laut durchgehen.',
     'Installiere die Schriften Libre Baskerville und Source Sans 3 (kostenlos bei Google Fonts) und nimm zusätzlich '
     'das PDF der Folien mit. Im PDF sehen die Folien auf jedem Computer richtig aus.',
@@ -114,17 +115,20 @@ b.append(punkte([
 b.append(PB)
 
 b.append(heading('Quellen: bewusst wenige'))
-b.append(para('Handout und Folien stützen sich auf 11 Quellen: 1 Doku, 5 Schriften und 5 Online-Quellen. Aussagen, die '
-              'nur in gestrichenen Quellen standen, sind aus Folien, Handout und Karteikarten entfernt.', after=60))
+b.append(para('Handout und Folien stützen sich auf 14 Quellen: 1 Doku, 5 Schriften und 8 Online-Quellen. Nach dem Kürzen '
+              'sind drei Online-Quellen wieder dazugekommen, weil sie zentrale Aussagen sicher belegen: das '
+              'US-Energieministerium (Kostenvergleich Chicago 1893, Buffalo 1896, Gleichstrom heute) und zwei Artikel der '
+              'Britannica (Morgan als Geldgeber Edisons und als Gründer von General Electric).', after=60))
 b.append(table(zeilen([
     ['Doku', '{video}'],
     ['Schriften', '{kaick} · {edison89} · {tesla19} · {devine} · {bairoch}'],
-    ['Online', '{edpCW} · {pearl} · {steig} · {topsy} · {lee}'],
+    ['Online', '{edpCW} · {pearl} · {edisonEB} · {steig} · {morgan} · {doe} · {topsy} · {lee}'],
 ]), [1600, 7652], head=['Art', 'Quellen (Nummern wie im Handout)'], first_center=False, sz=18))
 b.append(para('', after=60))
 b.append(para('Was du in welcher Quelle prüfst, wo die Stelle steht und was du danach änderst, steht in der '
-              'Quellen-Checkliste («Quellen_Checkliste_Stromkrieg»). Von hier aus konnte ich nur den Artikel aus «Der '
-              'Radiologe» im Volltext lesen; die Internetseiten waren gesperrt.', after=200))
+              'Quellen-Checkliste («Quellen_Checkliste_Stromkrieg»). Den Artikel aus «Der Radiologe» habe ich im Volltext '
+              'gelesen; die Online-Quellen habe ich über eine Websuche geprüft (9. Dezember 2026), ohne die Seiten selbst '
+              'zu öffnen.', after=200))
 
 b.append(heading('Deine zusätzlichen Links'))
 b.append(table(zeilen([
@@ -152,21 +156,24 @@ b.append(punkte([
     'und Tesla; Stärken und Schwächen beider Systeme stehen in einer Tabelle.',
     'Kontext USA und Europa (Gilded Age, Lauffen–Frankfurt, BBC in Baden) und Brücke in die Gegenwart (Steckdose, HGÜ, '
     'Einheit Tesla, Con Edison 2007).',
+    'Das Kostenargument ist mit Zahlen belegt: Chicago 1893, Wechselstrom für 399’000 statt Gleichstrom für 554’000 '
+    'Dollar {doe}.',
     'Wenige, gut erreichbare Quellen: Fast alle sind frei im Netz; dazu zwei Primärquellen von Edison und Tesla.',
 ], letters=False))
 b.append(para('**2. Was noch fehlt**', after=40))
 b.append(punkte([
     (f'Seitenzahlen fehlen bei {offene_seitenzahlen()[1]} Quellen, an {offene_seitenzahlen()[0]} Stellen.'
      if offene_seitenzahlen()[0] else 'Alle Seitenzahlen sind eingetragen.'),
-    'Viele Aussagen hängen jetzt am Essay der Edison Papers {edpCW}: Brown, elektrischer Stuhl, Morgan, General '
-    'Electric. Prüfe dort jede Aussage aus der Quellen-Checkliste; fehlt eine, wird sie gestrichen.',
+    'Edison Papers {edpCW}: Fusion 1892, Versuche in Edisons Labor, Kemmler mit dem Westinghouse-Generator und '
+    'Edisons gemischte Motive sind über die Suche bestätigt. Offen ist nur, ob Brown mit den öffentlichen '
+    'Hundeversuchen von 1888 genannt wird.',
     'Primärquellen im Original: Edison {edison89} (S. 630 geprüft; offen ist die Stelle zu den Todesfällen) und Tesla '
     '{tesla19} (Teil IV, 50’000 Dollar).',
-    'Beim Video {video} fehlen Kanal und Datum.',
+    'Beim Video {video} fehlen Kanal und Datum, beim US-Energieministerium {doe} Autorin oder Autor und Datum.',
 ], letters=False))
 b.append(para('**3. Fazit**', after=40))
-b.append(para('Inhaltlich und didaktisch vortragsreif. Abgabereif wird das Handout, wenn die Aussagen in den Edison Papers '
-              'bestätigt und Kanal und Datum des Videos eingetragen sind.', after=200))
+b.append(para('Inhaltlich und didaktisch vortragsreif. Abgabereif wird das Handout, wenn Kanal und Datum des Videos '
+              'eingetragen und die wenigen offenen Stellen geprüft sind (Quellen-Checkliste).', after=200))
 b.append(PB)
 
 b.append(heading('Mögliche Fragen – und kurze Antworten'))
@@ -190,6 +197,10 @@ b.append(table(zeilen([
     ['Edison Papers: «The Current Wars» {edpCW}', 'Wichtigste Quelle für Folien 4–9: Brown, elektrischer Stuhl, '
      'Morgan, General Electric. Online, ca. 20 Min.'],
     ['Edison Papers: «Myth Buster: Topsy the Elephant» {topsy}', 'Für die Mythen-Folie (11). Online, ca. 10 Min.'],
+    ['US-Energieministerium: «The War of the Currents» {doe}', 'Kurz, englisch: Chicago 1893 mit Preisen, Niagara und '
+     'Buffalo 1896, Gleichstrom heute. Ca. 5 Min.'],
+    ['Britannica: Edison {edisonEB} und Morgan {morgan}', 'Nur die Stellen zu Edisons Geldgebern (1878) und zur Fusion '
+     'zu General Electric. Ca. 5 Min.'],
     ['van Kaick und Bachert (2016), Der Radiologe {kaick}', 'Hast du als PDF. Vier Seiten auf Deutsch; S. 994 genau '
      'lesen (Patente, Chicago, Niagara). Ca. 15 Min.'],
     ['Edison (1889), North American Review {edison89}', 'S. 630 hast du. Lies noch den Anfang: Erwähnt er die '

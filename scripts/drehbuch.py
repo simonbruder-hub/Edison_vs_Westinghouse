@@ -36,9 +36,9 @@ DREHBUCH = {
     ], wissen=[
         '«Teslas Wechselstrom» meint sein System mit dem Drehfeldmotor. Den Wechselstrom selbst hat Tesla nicht erfunden '
         '(Folie 11).',
-        'Mögliche Frage: «Morgan war doch reicher als Westinghouse?» Antwort: Morgan setzte auf ein Geschäft, nicht auf '
-        'Edison als Person. Nach der Fusion 1892 setzte auch General Electric auf Wechselstrom; ab da stand das grosse '
-        'Kapital hinter Wechselstrom {edpCW}.',
+        'Mögliche Frage: «Morgan war doch reicher als Westinghouse?» Antwort: Ja. Aber Morgan setzte auf ein Geschäft, '
+        'nicht auf Edison als Person: 1892 schmiedete er General Electric {morgan}, und bis 1896 setzte auch GE auf '
+        'Wechselstrom {doe}. Ab da stand das grosse Kapital hinter Wechselstrom.',
     ]),
     'grafik': dict(titel='Zur Zeit des Stromkriegs überholten die USA Grossbritannien', text=[
         'Die Grafik zeigt den Anteil an der Industrieproduktion der Welt. 1880 lag Grossbritannien mit knapp 23 Prozent '
@@ -63,7 +63,9 @@ DREHBUCH = {
     ], wissen=[
         'Lebensdaten: Edison 1847–1931, Tesla 1856–1943, Westinghouse 1846–1914 (reich geworden mit der Druckluftbremse '
         'für Eisenbahnen), Morgan 1837–1913.',
-        'Westinghouse kaufte die Patente im Juli 1888 {kaick}. Morgan als Geldgeber Edisons: {edpCW}.',
+        'Morgan gehörte zum Syndikat von Bankiers, das 1878 Edisons Elektrofirma (Edison Electric Light Company) '
+        'gründete und ihm 30’000 Dollar für die Forschung gab {edisonEB}.',
+        'Westinghouse kaufte die Patente im Juli 1888 {kaick}.',
     ]),
     'systeme': dict(titel='Gleichstrom war sicherer, Wechselstrom billiger', text=[
         'Edisons Gleichstrom hatte rund 110 Volt. Das galt als sicher. Aber der Strom kam nicht weit: Edison brauchte ein '
@@ -83,6 +85,9 @@ DREHBUCH = {
         'which will justify the use of high-tension and alternating currents … They are employed solely to reduce '
         'investment in copper wire and real estate» {edison89}. Der zweite Satz zeigt: Hochspannung spart Kupfer – '
         'genau Edisons Nachteil.',
+        'Edisons Motive waren gemischt: teils eigennützig, teils echte Überzeugung, dass Hochspannung nicht in Leitungen '
+        'über öffentlichen Strassen gehört {edpCW}. Darum sagst du: «Seine Sorge war echt – und passte zu seinem '
+        'Geschäft.»',
         'Mögliche Frage: «War Wechselstrom gefährlicher?» Teilweise ja: Bei gleicher Spannung löst Wechselstrom mit 50 '
         'oder 60 Hz leichter Herzkammerflimmern aus. Gefährlich ist vor allem die Hochspannung; darum wird sie vor dem '
         'Haus heruntertransformiert.',
@@ -104,55 +109,68 @@ DREHBUCH = {
         'Netz Standard.',
     ]),
     'verlauf1': dict(titel='1882–1890: Aus Edisons Mitarbeiter wurde ein Rivale', text=[
-        '1882 eröffnete Edison in New York sein Kraftwerk an der Pearl Street: Gleichstrom für 85 Kunden und 400 Lampen.',
+        '1882 eröffnete Edison in New York sein Kraftwerk an der Pearl Street: Gleichstrom für knapp 90 Kunden und rund 400 Lampen.',
         '1884 kam Tesla zu Edison; nach sechs Monaten trennten sie sich.',
         '1888 kaufte Westinghouse Teslas Patente. Im selben Jahr startete Edisons Lager eine Kampagne: Der Ingenieur '
         'Harold Brown tötete öffentlich Hunde mit Wechselstrom, um zu zeigen, wie gefährlich er sei.',
-        '1890 folgte in Auburn die erste Hinrichtung auf dem elektrischen Stuhl – mit Wechselstrom.',
+        '1890 folgte in Auburn die erste Hinrichtung auf dem elektrischen Stuhl – ausgerechnet mit einem Generator von '
+        'Westinghouse. Die Botschaft: Wechselstrom tötet.',
     ], wissen=[
-        'Brown führte 1888 in New York öffentlich Tierversuche vor; Edisons Labor half ihm dabei {edpCW}.',
+        'Brown führte 1888 in New York öffentlich Tierversuche vor; Versuche mit Tieren liefen auch in Edisons Labor in '
+        '(West) Orange {edpCW}.',
+        'Den Westinghouse-Generator für den Stuhl beschafften Edisons Verbündete, nicht Edison selbst {edpCW}.',
         'Die erste Hinrichtung: William Kemmler, 1890 im Gefängnis Auburn im Staat New York {edpCW}.',
         'Edison selbst hielt sich im Hintergrund, aber sein Labor half Brown. Sag also nicht, Edison habe nichts damit '
         'zu tun gehabt.',
     ]),
-    'verlauf2': dict(titel='1891–1893: Teslas Wechselstrom setzte sich durch', text=[
+    'verlauf2': dict(titel='1891–1896: Teslas Wechselstrom setzte sich durch', text=[
         '[Der Zeitstrahl rollt von selbst weiter.]',
-        '1891 übertrugen in Europa die Maschinenfabrik Oerlikon und die AEG Drehstrom über 175 Kilometer – dazu gleich '
-        'mehr.',
-        '1892 fusionierten Edisons Firma und Thomson-Houston zu General Electric, eingefädelt von Morgan. Edisons Name '
-        'verschwand, und auch GE setzte jetzt auf Wechselstrom.',
-        '1893 versorgte Westinghouse die Weltausstellung in Chicago mit Teslas System. Im selben Jahr wählte man es auch '
-        'für das Kraftwerk an den Niagarafällen.',
+        '1891 übertrug in Europa die Maschinenfabrik Oerlikon Strom über 175 Kilometer – dazu gleich mehr.',
+        '1892 ging Edisons Firma in General Electric auf, eingefädelt vom Bankier J. P. Morgan. Edisons Name '
+        'verschwand.',
+        '1893 gewann Westinghouse die Weltausstellung in Chicago: 399’000 Dollar mit Wechselstrom, gegen 554’000 mit '
+        'Gleichstrom.',
+        '1896 leuchtete Buffalo mit Strom von den Niagarafällen – und auch General Electric setzte nun auf Wechselstrom.',
     ], wissen=[
-        'Lauffen–Frankfurt 1891: {steig}; Folie 10 kommt darauf zurück.',
-        'Fusion zu General Electric 1892, mit Morgan; danach setzte auch GE auf Wechselstrom {edpCW}.',
-        'Chicago und Niagara 1893: {kaick}, S. 994. Bei Niagara sagst du nur «gewählt»: Der Bau des Kraftwerks dauerte '
-        'noch einige Jahre.',
+        'Lauffen–Frankfurt 1891: Übertragung über 175 km zur Elektrotechnischen Ausstellung in Frankfurt, laut HLS der '
+        'Durchbruch der Wechselstromtechnik {steig}. Folie 10 kommt darauf zurück.',
+        'General Electric 1892: Fusion von Edison General Electric und Thomson-Houston {edpCW}, eingefädelt von '
+        'J. P. Morgan {morgan}.',
+        'Chicago 1893: General Electric bot 554’000 Dollar für Gleichstrom, Westinghouse 399’000 für Wechselstrom, also '
+        'fast 30 % weniger. Im selben Jahr bekam Westinghouse auch den Auftrag für die Niagarafälle {doe}.',
+        'Buffalo: Am 16. November 1896 leuchtete Buffalo mit Wechselstrom von den Niagarafällen; bis dahin war auch GE '
+        'auf Wechselstrom umgestiegen {doe}.',
     ]),
     'warum': dict(titel='Kosten und Kapital entschieden – die Kampagne verpuffte', text=[
         'Drei Gründe. [Die Felder erscheinen von selbst.]',
-        'Erstens die Kosten: hohe Spannung, wenig Verlust, also wenige grosse Kraftwerke statt eines pro Quartier.',
-        'Zweitens das Kapital: Im Gilded Age regelte der Staat kaum etwas. Bankiers wie Morgan finanzierten die Firmen, '
-        'und Westinghouse investierte.',
+        'Erstens die Kosten: hohe Spannung, wenig Verlust, also wenige grosse Kraftwerke statt eines pro Quartier. In '
+        'Chicago war Wechselstrom fast 30 Prozent billiger.',
+        'Zweitens das Kapital: Im Gilded Age regelte der Staat kaum etwas. Westinghouse investierte, und der Bankier '
+        'Morgan schmiedete 1892 General Electric.',
         'Drittens verpuffte die Kampagne: Tierversuche und elektrischer Stuhl machten Angst, aber Wechselstrom setzte '
-        'sich trotzdem durch. 1892 stieg sogar Edisons Nachfolgefirma General Electric um.',
+        'sich trotzdem durch. Bis 1896 stieg sogar Edisons frühere Firma um.',
     ], wissen=[
         'Gilded Age («vergoldetes Zeitalter», etwa 1870–1900), benannt nach einem Roman von Mark Twain: an der '
         'Oberfläche Wachstum und Reichtum, darunter Korruption und Ungleichheit. Robber Barons («Raubritter») ist ein '
         'abschätziger Name für mächtige Unternehmer und Bankiers.',
+        'Morgan schmiedete auch andere Grosskonzerne, etwa US Steel und International Harvester {morgan}: typisch für '
+        'das Gilded Age.',
         'Mögliche Frage: «Hat die Kampagne gar nichts bewirkt?» Sie machte Schlagzeilen und brachte den elektrischen '
-        'Stuhl, aber Städte und Firmen kauften trotzdem Wechselstrom, weil er billiger war {edpCW}.',
+        'Stuhl {edpCW}, aber Städte und Firmen kauften trotzdem Wechselstrom, weil er billiger war {doe}.',
     ]),
     'europa': dict(titel='Wechselstrom war keine rein amerikanische Erfindung', text=[
-        '1891 übertrugen die Maschinenfabrik Oerlikon und die AEG Drehstrom über 175 Kilometer von Lauffen nach '
-        'Frankfurt. Zum Vergleich: Edisons Kraftwerk an der Pearl Street versorgte ein Quartier.',
-        '[Klick] Der Ingenieur der Übertragung war Charles E. L. Brown aus Oerlikon. Im selben Jahr gründete er in Baden '
-        'die BBC, die heutige ABB.',
+        '1891 übertrug die Maschinenfabrik Oerlikon Strom über 175 Kilometer zur Elektrotechnischen Ausstellung in '
+        'Frankfurt, von Lauffen am Neckar aus. Zum Vergleich: Edisons Kraftwerk an der Pearl Street versorgte ein '
+        'Quartier.',
+        '[Klick] Das war der Durchbruch der Wechselstromtechnik – in Europa. Der Ingenieur dahinter, Charles E. L. '
+        'Brown, gründete im selben Jahr in Baden die BBC, die heutige ABB.',
     ], wissen=[
-        'Charles E. L. Brown baute die Übertragung für die Maschinenfabrik Oerlikon mit; 1891 gründete er mit Walter '
-        'Boveri die BBC in Baden, die 1988 mit ASEA zu ABB wurde {steig}.',
-        'Drehstrom ist Wechselstrom mit drei Phasen; er erzeugt im Motor ein Drehfeld. Dass in Europa gleichzeitig daran '
-        'gearbeitet wurde, brauchst du auf Folie 11 für den dritten Mythos.',
+        'Charles E. L. Brown (1863–1924) aus Winterthur leitete die Elektroabteilung der Maschinenfabrik Oerlikon; 1891 '
+        'gründete er mit Walter Boveri die BBC in Baden, heute ABB {steig}.',
+        'Fünf Jahre vor Niagara–Buffalo (1896) lief in Europa schon eine Übertragung über 175 km. Das brauchst du auf '
+        'Folie 11 für den dritten Mythos.',
+        'Auf deutscher Seite war die AEG beteiligt. Das steht nicht in deiner Quelle; nenne die AEG nur, wenn jemand '
+        'fragt.',
     ]),
     'mythen': dict(titel='Mythen machen den Stromkrieg zum Duell', text=[
         'Schon dieses Bild von 1880 zeigt Edison im Zweikampf, aber mit Charles Brush, einem Pionier der Bogenlampe – '
@@ -162,13 +180,15 @@ DREHBUCH = {
         '[Klick] Mythos zwei: Edison habe Tesla um 50’000 Dollar geprellt. In Teslas eigenem Bericht von 1919 machte '
         '«der Manager» das Versprechen, nicht Edison.',
         '[Klick] Mythos drei: Tesla habe den Wechselstrom allein erfunden. Sein Beitrag war das System mit dem '
-        'Drehfeldmotor; Drehstrom entwickelten gleichzeitig auch Ingenieure in Europa.',
+        'Drehfeldmotor; den Durchbruch der Wechselstromtechnik schafften 1891 auch Ingenieure in Europa.',
     ], freiwillig='Auch Tesla inszenierte sich: Das berühmte Blitz-Foto von 1899 ist eine Doppelbelichtung. '
                   '[Nur sagen, wenn du die Stelle im Video gefunden hast.]',
         wissen=[
         'Die Karikatur ist «The Electric Light» von Currier & Ives, 1880, im Metropolitan Museum of Art (Bildnachweis).',
         'Topsy wurde 1903 im Luna Park auf Coney Island getötet; Edisons Filmfirma filmte, Edison selbst war nicht '
         'beteiligt {topsy}.',
+        'Wie hartnäckig der Mythos ist: Sogar die Seite des US-Energieministeriums schreibt, Edison habe öffentlich Tiere '
+        'getötet {doe}.',
         'Teslas Satz von 1919: «The Manager had promised me fifty thousand dollars … but it turned out to be a practical '
         'joke» {tesla19}. Die Version mit Edison als Sprecher stammt aus späteren Erzählungen.',
         'Das Blitz-Foto: Tesla sitzt 1899 in seinem Labor in Colorado Springs, während künstliche Blitze durch den Raum '
@@ -176,13 +196,14 @@ DREHBUCH = {
     ]),
     'heute': dict(titel='Wechselstrom prägt die Steckdose, Gleichstrom kehrt zurück', text=[
         'Aus jeder Steckdose kommt Wechselstrom: in den USA 120 Volt und 60 Hertz, bei uns 230 Volt und 50 Hertz.',
-        'Gleichzeitig kehrt Gleichstrom zurück: Akkus, Solaranlagen und E-Autos arbeiten damit, und für sehr lange '
-        'Leitungen und Seekabel nutzt man Hochspannungs-Gleichstrom.',
+        'Gleichzeitig kehrt Gleichstrom zurück: Computer, LED-Lampen, Solarzellen und Elektroautos arbeiten damit, und '
+        'für sehr lange Leitungen nutzt man Hochspannungs-Gleichstrom.',
         'Tesla ist heute eine Einheit und ein Autohersteller.',
         'Und die Pointe: Edisons Gleichstrom floss in Manhattan noch bis 2007.',
     ], wissen=[
         'Warum Gleichstrom zurückkehrt: Leistungselektronik kann ihn heute umspannen, und über sehr lange Strecken und in '
-        'Seekabeln verliert Hochspannungs-Gleichstrom (HGÜ) weniger.',
+        'Seekabeln verliert Hochspannungs-Gleichstrom (HGÜ) weniger. Die Beispiele Computer, LED, Solarzellen, '
+        'Elektroautos und HGÜ nennt das US-Energieministerium {doe}.',
         'Die Einheit Tesla (T) für die magnetische Flussdichte gibt es seit 1960, den Autohersteller seit 2003 {kaick}.',
         'Con Edison schaltete den letzten Gleichstromanschluss am 14. November 2007 ab, 125 Jahre nach Pearl Street '
         '{lee}.',
@@ -199,8 +220,8 @@ DREHBUCH = {
         '[Pause] Danke – gibt es Fragen?',
     ], wissen=[
         'Pfadabhängigkeit: Ein früher Standard bleibt, weil alles darauf gebaut ist, etwa 120 V und 60 Hz.',
-        'Wer gewonnen hat: das System Wechselstrom und die Firmen Westinghouse und General Electric. Edisons Name '
-        'verschwand 1892 aus dem Firmennamen {edpCW}; Tesla starb 1943 in Geldnot {kaick}.',
+        'Wer gewonnen hat: das System Wechselstrom und die Firmen Westinghouse und General Electric. Edison schied 1892 '
+        'aus dem Elektrogeschäft aus {edpCW}; Tesla starb 1943 in Geldnot {kaick}.',
         'Die wahrscheinlichen Fragen mit Antworten stehen im Übungsheft, Abschnitt 6.',
     ]),
 }
@@ -246,35 +267,40 @@ def block(nr, key):
     return out, gesprochen, sek
 
 
-b = []
-b.append(para('Der Stromkrieg – Drehbuch', b=True, sz=36, jc='center', after=60))
-b.append(para('Was du pro Folie sagst und was du dazu wissen musst · Vortrag am 10. Dezember 2026', jc='center',
-              after=200))
-b.append(heading('So benutzt du das Drehbuch'))
-b.append(items([
-    'Lies den Text zwei-, dreimal laut, mit den Folien vor dir. Danach übst du nur noch mit den Karteikarten; der Text '
-    'ist ein Vorschlag, sag ihn in eigenen Worten.',
-    'Fast wörtlich lernen: Einstieg (Folie 1 und 2) und Schluss (Folie 13). Dazwischen reichen Kernsatz und Stichworte.',
-    '**[Fett in Klammern]** ist Regie: **[Klick]** heisst klicken (Animation), die Überleitung sagst du beim Klick auf '
-    'die nächste Folie. Alles ohne Klick erscheint von selbst.',
-    f'Die Sprechzeit ist für ein ruhiges Tempo von {TEMPO} Wörtern pro Minute gerechnet. Mit Pausen, Klicks und '
-    'Übergängen ergibt das die Zeitfenster der Karteikarten.',
-    'Folie 6 zeigt das Video «Tesla: Gegen den Strom»: START 0:00, STOPP 0:35. Startet es nicht oder kommt Werbung, '
-    'lässt du es weg und sagst nur den ersten Satz.',
-], letters=False))
-b.append(para('', after=120))
+def main():
+    b = []
+    b.append(para('Der Stromkrieg – Drehbuch', b=True, sz=36, jc='center', after=60))
+    b.append(para('Was du pro Folie sagst und was du dazu wissen musst · Vortrag am 10. Dezember 2026', jc='center',
+                  after=200))
+    b.append(heading('So benutzt du das Drehbuch'))
+    b.append(items([
+        'Lies den Text zwei-, dreimal laut, mit den Folien vor dir. Danach übst du nur noch mit den Karteikarten; der Text '
+        'ist ein Vorschlag, sag ihn in eigenen Worten.',
+        'Fast wörtlich lernen: Einstieg (Folie 1 und 2) und Schluss (Folie 13). Dazwischen reichen Kernsatz und Stichworte.',
+        '**[Fett in Klammern]** ist Regie: **[Klick]** heisst klicken (Animation), die Überleitung sagst du beim Klick auf '
+        'die nächste Folie. Alles ohne Klick erscheint von selbst.',
+        f'Die Sprechzeit ist für ein ruhiges Tempo von {TEMPO} Wörtern pro Minute gerechnet. Mit Pausen, Klicks und '
+        'Übergängen ergibt das die Zeitfenster der Karteikarten.',
+        'Folie 6 zeigt das Video «Tesla: Gegen den Strom»: START 0:00, STOPP 0:35. Startet es nicht oder kommt Werbung, '
+        'lässt du es weg und sagst nur den ersten Satz.',
+    ], letters=False))
+    b.append(para('', after=120))
 
-summe = 0
-for nr, key in enumerate(HAUPTTEIL, 1):
-    teile, w, sek = block(nr, key)
-    b += teile
-    summe += sek
+    summe = 0
+    for nr, key in enumerate(HAUPTTEIL, 1):
+        teile, w, sek = block(nr, key)
+        b += teile
+        summe += sek
 
-b.append(heading('Zeit insgesamt'))
-b.append(para(f'Reine Sprechzeit nach Text (bei {TEMPO} Wörtern pro Minute, beide Videos eingerechnet): etwa '
-              f'{summe // 60}:{summe % 60:02d} Minuten. Pausen, Klicks und Übergänge bringen dich auf die geplanten '
-              '8:50; bis 10:00 bleibt gut eine Minute Reserve. Bist du beim Üben deutlich schneller, sprich langsamer '
-              'und nimm die freiwilligen Sätze dazu.', after=0))
+    b.append(heading('Zeit insgesamt'))
+    b.append(para(f'Reine Sprechzeit nach Text (bei {TEMPO} Wörtern pro Minute, beide Videos eingerechnet): etwa '
+                  f'{summe // 60}:{summe % 60:02d} Minuten. Pausen, Klicks und Übergänge bringen dich auf die geplanten '
+                  '8:50; bis 10:00 bleibt gut eine Minute Reserve. Bist du beim Üben deutlich schneller, sprich langsamer '
+                  'und nimm die freiwilligen Sätze dazu.', after=0))
 
-build(ZIEL, b, 'Der Stromkrieg – Drehbuch')
-print('Sprechzeit mit Video', summe, 's')
+    build(ZIEL, b, 'Der Stromkrieg – Drehbuch')
+    print('Sprechzeit mit Video', summe, 's')
+
+
+if __name__ == '__main__':
+    main()

@@ -492,7 +492,7 @@ fill(s, {
     2429: (['Hinter Edison stand Morgan,', 'hinter Tesla Westinghouse'], TITEL_PT),
     2434: ('Thomas A. Edison', 15), 2430: ('Erfinder und Unternehmer, setzt auf Gleichstrom {edpCW}', 13),
     2436: ('Nikola Tesla', 15), 2431: ('1884 sechs Monate bei Edison, dann eigener Weg mit Wechselstrom {kaick}', 13),
-    2435: ('J. P. Morgan', 15), 2432: ('Bankier, finanziert Edison {edpCW}', 13),
+    2435: ('J. P. Morgan', 15), 2432: ('Bankier, finanziert Edison {edisonEB}', 13),
     2437: ('George Westinghouse', 15), 2433: ('Unternehmer, kauft 1888 Teslas Patente {kaick}', 13),
 }, K('erfinder'))
 felder = vier_felder(s, [('E', 22, portraet('edison')), ('T', 22, portraet('tesla')), ('M', 22), ('W', 22)])
@@ -683,10 +683,10 @@ def zeitstrahl(slide, title, spalten, notes, dy=0.25):
 
 
 spalten, rahmen_1890 = zeitstrahl(S[I_V1], ['1882–1890: Aus Edisons Mitarbeiter', 'wurde ein Rivale'], [
-    ('1882', 'Pearl Street', 'Edisons Gleichstrom-Kraftwerk in New York: 85 Kunden, 400 Lampen {pearl}'),
+    ('1882', 'Pearl Street', 'Edisons Gleichstrom-Kraftwerk in New York: knapp 90 Kunden, 400 Lampen {pearl}'),
     ('1884', 'Tesla bei Edison', 'sechs Monate in Edisons Firma, dann trennen sie sich {kaick}'),
     ('1888', 'Teslas Patente', 'Westinghouse kauft Teslas Patente; Brown startet die Kampagne {kaick,edpCW}'),
-    ('1890', 'Elektrischer Stuhl', 'erste Hinrichtung in Auburn: «Wechselstrom tötet» {edpCW}'),
+    ('1890', 'Elektrischer Stuhl', 'erste Hinrichtung in Auburn, mit einem Generator von Westinghouse {edpCW}'),
 ], K('verlauf1'))
 mitte = (rahmen_1890.left + rahmen_1890.width / 2) / 914400
 STUHL_H = 0.98
@@ -696,11 +696,11 @@ stuhl_nachweis = nachweis(S[I_V1], 'Bildnachweis', 'Bild 1890: Granger/Cordon Pr
                           PP_ALIGN.RIGHT)
 spalten[-1].append(stuhl.shape_id)
 staggered(S[I_V1], spalten, kind='wipe_left', step=350, dur=500)
-spalten, _ = zeitstrahl(S[I_V2], ['1891–1893: Teslas Wechselstrom', 'setzte sich durch'], [
-    ('1891', 'Lauffen–Frankfurt', 'Oerlikon und AEG übertragen Drehstrom über 175 km {steig}'),
-    ('1892', 'General Electric', 'Edisons Firma geht in GE auf; auch GE setzt auf Wechselstrom {edpCW}'),
-    ('1893', 'Chicago', 'Teslas System versorgt die Weltausstellung {kaick}'),
-    ('1893', 'Niagara', 'Teslas System auch für das Kraftwerk an den Niagarafällen {kaick}'),
+spalten, _ = zeitstrahl(S[I_V2], ['1891–1896: Teslas Wechselstrom', 'setzte sich durch'], [
+    ('1891', 'Lauffen–Frankfurt', 'Oerlikon überträgt Strom über 175 km nach Frankfurt {steig}'),
+    ('1892', 'General Electric', 'Edisons Firma geht in GE auf, eingefädelt von Morgan {edpCW,morgan}'),
+    ('1893', 'Chicago', 'Weltausstellung: Wechselstrom 399’000 statt Gleichstrom 554’000 Dollar {doe}'),
+    ('1896', 'Niagara–Buffalo', 'Strom von den Niagarafällen erleuchtet Buffalo; auch GE ist umgestiegen {doe}'),
 ], K('verlauf2'))
 # Morph: Der Zeitstrahl rollt weiter. Jede Folie enthält auch die Stationen der anderen, ausserhalb des Bildes.
 ROLLEN = 10.0  # Zoll
@@ -757,16 +757,17 @@ def drei_spalten(slide, title, spalten, notes, zeichen=('1', '2', '3'), groesse=
 
 
 drei_spalten(S[I_WARUM], (['Kosten und Kapital entschieden –', 'die Kampagne verpuffte'], TITEL_PT), [
-    ('Kosten', 'Hohe Spannung, wenig Verlust: wenige grosse Kraftwerke {kaick,pearl}'),
-    ('Kapital', 'Gilded Age: Westinghouse und Morgan investieren; 1892 entsteht GE {kaick,edpCW}'),
-    ('Kampagne', 'Angst hielt Wechselstrom nicht auf: 1892 stieg auch GE um {edpCW}'),
+    ('Kosten', 'Wenige grosse Kraftwerke statt vieler kleiner {kaick,pearl}; Chicago 1893: fast 30 % billiger {doe}'),
+    ('Kapital', 'Gilded Age: Westinghouse investiert, Morgan schmiedet 1892 General Electric {kaick,morgan}'),
+    ('Kampagne', 'Angst hielt Wechselstrom nicht auf: Bis 1896 stieg auch GE um {doe}'),
 ], K('warum'))
 
 # ---------- 8 Hauptteil: Blick nach Europa (Länge der Übertragung als Balken) ----------
 s = F_EUROPA
 fill(s, {2340: (['Wechselstrom war keine rein', 'amerikanische Erfindung'], TITEL_PT),
-         2342: (['Ingenieur der Übertragung: Charles E. L. Brown aus Oerlikon.',
-                 'Im selben Jahr gründete er in Baden die BBC, die heutige ABB {steig}.'], 13)}, K('europa'))
+         2342: (['Die Übertragung nach Frankfurt war der Durchbruch der Wechselstromtechnik.',
+                 'Ihr Ingenieur Charles E. L. Brown aus Oerlikon gründete im selben Jahr in Baden die BBC, '
+                 'die heutige ABB {steig}.'], 13)}, K('europa'))
 remove_ids(s, (2341,))
 sh = shapes_by_id(s)
 place(sh[2342], 1.0, 3.88, 8.0, 0.7, anchor='t')
@@ -775,7 +776,7 @@ X0, PRO_KM = 3.6, 4.4 / 175  # Balken beginnen bei X0; 175 km = 4,4 Zoll
 reihen = []
 for k, (jahr_ort, art, km, wert) in enumerate((
         ('1882 · Pearl Street', 'Gleichstrom, Edison', None, 'ein Quartier {pearl}'),
-        ('1891 · Lauffen–Frankfurt', 'Drehstrom, Oerlikon und AEG', 175, '175 km {steig}'))):
+        ('1891 · Lauffen–Frankfurt', 'Wechselstrom, Maschinenfabrik Oerlikon', 175, '175 km {steig}'))):
     y = 1.75 + k * 0.85
     marke = textbox(s, f'Ort {k + 1}', 0.95, y, 2.55, 0.55,
                     [(jahr_ort, SERIF, 12, True, False), (art, SANS, 10, False, True)], align=PP_ALIGN.LEFT)
@@ -813,7 +814,8 @@ for sid, y, rows in (
     (4471, 2.6, [['Mythos: Edison prellte Tesla um 50’000 Dollar'],
                  ['Befund: Tesla selbst nennt 1919 «den Manager», nicht Edison {tesla19}']]),
     (4472, 3.7, [['Mythos: Tesla erfand den Wechselstrom allein'],
-                 ['Befund: Tesla lieferte den Motor; Drehstrom auch in Europa {kaick,steig}']]),
+                 ['Befund: Teslas Beitrag war der Motor; den Durchbruch der Wechselstromtechnik '
+                  'schaffte 1891 auch Europa {kaick,steig}']]),
 ):
     tbl = sh[sid].table
     fill_table(tbl, rows, size=[11, 11])
@@ -831,7 +833,7 @@ remove_ids(s, (2450, 2455, 2458, 2467))
 fill(s, {
     2429: (['Wechselstrom prägt die Steckdose,', 'Gleichstrom kehrt zurück'], TITEL_PT),
     2434: ('Steckdose', 14), 2430: ('USA 120 V / 60 Hz, Schweiz 230 V / 50 Hz', 13),
-    2436: ('Gleichstrom zurück', 14), 2431: ('Akkus, Solaranlagen, E-Autos, HGÜ-Leitungen', 13),
+    2436: ('Gleichstrom zurück', 14), 2431: ('Computer, LED, Solarzellen, Elektroautos, HGÜ-Leitungen {doe}', 13),
     2435: ('Tesla als Name', 14), 2432: ('Einheit seit 1960, Autohersteller seit 2003 {kaick}', 13),
     2437: ('Edison bis 2007', 14), 2433: ('Con Edison schaltet in Manhattan den letzten Gleichstrom ab {lee}', 13),
 }, K('heute'))
@@ -882,7 +884,7 @@ set_timing(s, tl)
 # ---------- Anhang: Quellen (Nummern wie im Handout) und Bildnachweis ----------
 eintraege = [f'[{nr}] {text}' for nr, text in Z.eintraege()]
 QUELLENFOLIEN = (S[I_Q1], S[I_Q2])
-PRO_FOLIE = -(-len(eintraege) // len(QUELLENFOLIEN))  # 11 Quellen: 6 pro Folie
+PRO_FOLIE = -(-len(eintraege) // len(QUELLENFOLIEN))  # 14 Quellen: 7 pro Folie
 assert PRO_FOLIE <= 7, 'Zu viele Quellen: eine weitere Quellenfolie anlegen.'
 
 

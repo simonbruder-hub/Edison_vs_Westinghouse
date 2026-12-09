@@ -916,7 +916,7 @@ if portraet('edison') or portraet('tesla'):  # Fotos nur mit Nachweis (Fotograf,
 
 def bildnachweis(s, mit_video):
     """Letzte Folie: Herkunft aller Bilder; ohne Video entfällt die Zeile zu YouTube."""
-    fill(s, {2340: ('Bildnachweis: Herkunft aller Bilder', TITEL_PT)}, 'Anhang – nur bei Nachfragen zeigen.')
+    fill(s, {2340: ('Bildnachweis und Einsatz von KI', TITEL_PT)}, 'Anhang – nur bei Nachfragen zeigen.')
     sh = shapes_by_id(s)
     natgeo = 'aus National Geographic History, «Edison and Tesla», Juli/August 2016'
     stich = ('Folien 1, 2, 6 und 13: William Allen Rogers, Stich für «Harper’s Weekly», 1889; De Agostini/Getty Images, '
@@ -941,6 +941,12 @@ def bildnachweis(s, mit_video):
     textbox(s, 'Hinweis', 1.25, 1.24, 7.5, 0.3,
             [('Bilder nur für den Unterricht; die Rechte liegen bei Agenturen, Archiven und Westinghouse', SANS, 11,
               False, True)])
+    # KI-Hinweis wie im Handout, rechts unter dem Bildnachweis
+    textbox(s, 'KI-Hinweis', 5.28, 3.95, 3.47, 0.85,
+            [('Einsatz von KI', SANS, 11, True, False),
+             ('Für Recherche, Gliederung, Formulierung und Gestaltung wurde das KI-Werkzeug Claude (Anthropic) '
+              'eingesetzt. Inhalte und Quellen wurden überprüft; die Verantwortung trägt der Autor.', SANS, 11, False,
+              False)], align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.TOP)
 
 
 bildnachweis(F_BILD, mit_video=True)

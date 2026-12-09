@@ -93,17 +93,22 @@ DREHBUCH = {
         'oder 60 Hz leichter Herzkammerflimmern aus. Gefährlich ist vor allem die Hochspannung; darum wird sie vor dem '
         'Haus heruntertransformiert.',
     ]),
-    'video': dict(titel='Teslas Motor: Wechselstrom für die Fabrik (mit Video)', video=35, text=[
-        'Teslas Drehfeldmotor von 1888 machte Wechselstrom auch für Fabriken brauchbar. Wie Filme das erzählen, zeigen '
-        '35 Sekunden.',
+    'video': dict(titel='Vom Erfinder des Motors zur Kultfigur', video=35, text=[
+        'Teslas Drehfeldmotor von 1888 brachte Wechselstrom in die Fabrik. Heute gilt Tesla als Erfinder von fast '
+        'allem – so zeigt ihn ARTE in 35 Sekunden.',
         '[Klick direkt auf das Video, nicht auf die Leertaste. START 0:00, STOPP 0:35. Hält es nicht von selbst an: bei '
         '0:35 aufs Video klicken. Während des Films nicht reden.]',
-        'Filme machen aus Tesla gern einen Helden.',
+        'Radio, Röntgen, Roboter, sogar David Bowie: So wurde Tesla zur Kultfigur. Was davon Mythos ist, zeige ich '
+        'später.',
     ], wissen=[
-        'Video: «Tesla: Gegen den Strom», YouTube, youtu.be/nQBeuDoOgL8 {video}. Du zeigst nur 0:00 bis 0:35: Der '
-        'Anfang fasst Teslas Geschichte heldenhaft zusammen. Darum sagst du die Fakten vorher selbst und zeigst den Film '
-        'als Beispiel dafür, wie Filme erzählen, nicht als Beleg.',
-        'Der Satz danach («Filme machen aus Tesla gern einen Helden») ist die Brücke zu den Mythen auf Folie 11.',
+        'Video: «Tesla: Gegen den Strom» von ARTE, YouTube, youtu.be/nQBeuDoOgL8 {video}. Der Einstieg (0:00–0:35) '
+        'zählt Teslas Erfindungen auf (Robotik, Neonlicht, Radio, Röntgenstrahlen, Wechselstrom), dazu die Einheit, '
+        'die Automarke und David Bowie, der Tesla im Film spielte. Dann fragt der Film: Wie wurde ein Wissenschaftler '
+        'zur Inspiration für so viele Künstler?',
+        'Das Video behandelt den Stromkrieg nicht, sondern Teslas Wirkung auf Kunst und Popkultur. Darum sagst du die '
+        'Fakten selbst und zeigst den Einstieg als Beispiel für das Bild, das Folie 11 prüft.',
+        'Später im Video: das Foto von 1899 als Fotomontage, Teslas Absturz in die Armut, Tesla als Vorlage für den '
+        'verrückten Wissenschaftler in Superman (1941) und die nie aufgeführte Oper «Looking for Tesla».',
         'Technik: Das Video braucht Internet. Vor dem Vortrag im Raum testen: startet es bei 0:00? Kommt Werbung? Hält '
         'es bei 0:35 an? Geht etwas nicht: Video weglassen, nur den ersten Satz sagen und weiterklicken.',
         'Teslas System: mehrere Phasen und der Drehfeldmotor (Induktionsmotor). Heute ist Drehstrom mit drei Phasen im '
@@ -186,18 +191,20 @@ DREHBUCH = {
         '«der Manager» das Versprechen, nicht Edison.',
         '[Klick] Mythos drei: Tesla habe den Wechselstrom allein erfunden. Sein Beitrag war das System mit dem '
         'Drehfeldmotor; den Durchbruch der Wechselstromtechnik schafften 1891 auch Ingenieure in Europa.',
-    ], freiwillig='Auch Tesla inszenierte sich: Das berühmte Blitz-Foto von 1899 ist eine Doppelbelichtung. '
-                  '[Nur sagen, wenn du die Stelle im Video gefunden hast.]',
+    ], freiwillig='Auch Tesla inszenierte sich: Das berühmte Blitz-Foto von 1899 ist eine Fotomontage – das zeigt '
+                  'sogar das Video von vorhin.',
         wissen=[
         'Die Karikatur ist «The Electric Light» von Currier & Ives, 1880, im Metropolitan Museum of Art (Bildnachweis).',
         'Topsy wurde 1903 im Luna Park auf Coney Island getötet; Edisons Filmfirma filmte, Edison selbst war nicht '
         'beteiligt {topsy}.',
         'Wie hartnäckig der Mythos ist: Sogar die Seite des US-Energieministeriums schreibt, Edison habe öffentlich Tiere '
         'getötet {doe}.',
-        'Teslas Satz von 1919: «The Manager had promised me fifty thousand dollars … but it turned out to be a practical '
-        'joke» {tesla19}. Die Version mit Edison als Sprecher stammt aus späteren Erzählungen.',
+        'Teslas Satz von 1919: «The Manager had promised me fifty thousand dollars on the completion of this task but it '
+        'turned out to be a practical joke» {tesla19}, S. 63. Danach kündigte er. Edisons Satz vom «amerikanischen '
+        'Humor» stammt aus späteren Erzählungen.',
         'Das Blitz-Foto: Tesla sitzt 1899 in seinem Labor in Colorado Springs, während künstliche Blitze durch den Raum '
-        'schlagen. Belegt ist es nur über das Video {video}; ohne die Stelle lässt du den Satz weg.',
+        'schlagen. Das Video {video} entlarvt es im dritten Teil als bewusste Inszenierung und Fotomontage, die Tesla '
+        'zum modernen Prometheus machte.',
     ]),
     'heute': dict(titel='Wechselstrom prägt die Steckdose, Gleichstrom kehrt zurück', text=[
         'Aus jeder Steckdose kommt Wechselstrom: in den USA 120 Volt und 60 Hertz, bei uns 230 Volt und 50 Hertz.',

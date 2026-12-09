@@ -101,9 +101,8 @@ TEIL_B = [
     ('edpCW', 'Bestätigt (Websuche und dein Auszug): Edisons Motive teils eigennützig, dazu zwei Überzeugungen; '
      'mindestens fünf Tote an Hochspannungsleitungen in New York in den letzten vier Monaten von 1889; «executioner’s '
      'current»; eigene Wechselstrom-Versuche zu spät; Fusion zu General Electric 1892; Versuche mit Tieren in Edisons '
-     'Labor; Kemmler und der Westinghouse-Generator. Prüfen: Wird Harold P. Brown mit den öffentlichen '
-     'Hundeversuchen von 1888 genannt?',
-     'Fehlt Brown, schreib es mir; dann formuliere ich «Edisons Lager» statt «Brown».'),
+     'Labor; Kemmler und der Westinghouse-Generator. Brown: Sein eigenes Rundschreiben in den Edison Papers '
+     'bestätigt die Versuche in Edisons Privatlabor mit Edisons Geräten.', ''),
     ('pearl', 'Bestätigt (Websuche): Start am 4. September 1882; «fewer than 90 customers», rund 400 Lampen; Gebiet '
      'von einer Viertelquadratmeile, also ein Quartier.', ''),
     ('edisonEB', 'Bestätigt (Websuche): Ein Syndikat von Finanziers, darunter J. P. Morgan und die Vanderbilts, gründete '
@@ -121,8 +120,9 @@ TEIL_B = [
      'Namen, er hat ihn aber kaum selbst gemacht.', ''),
     ('lee', 'Con Edison schaltet am 14. November 2007 den letzten Gleichstromanschluss in Manhattan ab.',
      'Die Autorin heisst Jennifer 8. Lee; die «8» gehört zum Namen.'),
-    ('video', 'Titel «Tesla: Gegen den Strom»; der Ausschnitt 0:00–0:35 läuft auf Folie 6.',
-     'Kanal und Datum notieren (stehen unter dem Video), dazu die Minute mit dem Blitz-Foto (Teil C).'),
+    ('video', 'Bestätigt (deine Analyse): ARTE, «Tesla: Gegen den Strom», über Tesla in Kunst und Popkultur; der '
+     'Einstieg 0:00–0:35 zählt seine Erfindungen auf; später das Foto von 1899 als Fotomontage.',
+     'Datum notieren (steht unter dem Video).'),
 ]
 
 # Prüfen, dass jede rote Stelle in Teil A vorkommt
@@ -162,10 +162,9 @@ fehler += [
     '**Korrigiert:** Pearl Street «knapp 90 Kunden» statt «85» (so steht es auf der ETHW-Seite); Lauffen–Frankfurt ohne '
     '«AEG» und «Drehstrom», weil das HLS nur Oerlikon, 175 km und «Wechselstromtechnik» nennt; Morgan mit der '
     'Britannica belegt, weil ich ihn im Essay der Edison Papers nicht finden konnte.',
-    '**Noch offen, für dich:** Tesla 1919 {tesla19} (Teil IV, Seite), Devine {devine} (richtige Tabelle), Brown in den '
-    'Edison Papers {edpCW}, Kanal und Datum des Videos {video}, Autor und Datum beim Energieministerium {doe}. '
-    'Bairoch {bairoch} nur, wenn du Zugang hast. Edison 1889 {edison89} ist erledigt: Die Todesfälle belegt jetzt '
-    'der Essay der Edison Papers.',
+    '**Noch offen, freiwillig:** Devine {devine} (S. 350 ist Tabelle 2 zur Produktivität, nicht die gesuchte), Datum '
+    'des Videos {video}, Autor und Datum beim Energieministerium {doe}. Erledigt: Edison 1889 {edison89} '
+    '(S. 630), Tesla 1919 {tesla19} (S. 63) und Brown in den Edison Papers {edpCW}.',
     '**Zweite Doku (freiwillig):** Die BBC-Sendung nehme ich nur auf, wenn du Titel, Sender und Datum lieferst.',
     '**Technik:** Morph, Animationen und Onlinevideo konnte ich nicht in echtem PowerPoint testen. Klick die '
     'Präsentation einmal am Präsentationsrechner durch, Folie 6 mit Ton.',

@@ -94,15 +94,24 @@ ERKLAERUNG = {
          '1889 starben in New York mindestens fünf Menschen an Hochspannungsleitungen {edpCW}. 1889 schrieb er, '
          'nichts rechtfertige Hochspannung und Wechselstrom {edison89}.'),
     ]),
-    'video': dict(klicks='Video anklicken', sieht=[
-        'Vorschaubild des YouTube-Videos «Tesla: Gegen den Strom» mit Play-Knopf; darunter die Quellenzeile mit '
+    'video': dict(klicks='Video anklicken', ohne=['Das Video behandelt', 'Später im Video'], sieht=[
+        'Vorschaubild des ARTE-Videos «Tesla: Gegen den Strom» mit Play-Knopf; darunter die Quellenzeile mit '
         '«abspielen 0:00 bis 0:35» und dem Link.',
         'Klick direkt auf das Video, nicht auf die Leertaste: START 0:00. Bei 0:35 hält es an; sonst nochmals aufs '
         'Video klicken (STOPP 0:35).',
+        'Im Film: Teslas Erfindungen (Robotik, Neonlicht, Radio, Röntgenstrahlen, Wechselstrom), die Einheit, die '
+        'Automarke und David Bowie; dann die Frage, wie ein Wissenschaftler Künstler inspirieren konnte.',
         'Ohne Internet bleibt nur das Vorschaubild stehen: dann das Video weglassen.',
     ], fragen=[
-        ('Warum zeigst du dieses Video?', 'Als Beispiel dafür, wie Filme Tesla als Helden erzählen. Die Fakten habe ich '
-         'vorher selbst gesagt; der Film ist kein Beleg, er führt zu den Mythen auf Folie 11.'),
+        ('Das Video behandelt den Stromkrieg ja gar nicht?', 'Richtig. Ich zeige es, weil es zeigt, wie Tesla heute '
+         'gesehen wird: als Erfinder von fast allem und als Kultfigur {video}. Genau dieses Bild prüfe ich auf Folie 11; '
+         'die Fakten zum Stromkrieg sage ich selbst.'),
+        ('Hat Tesla wirklich Radio und Röntgenstrahlen erfunden?', 'Er hat daran geforscht, aber nicht allein: Die '
+         'Röntgenstrahlen entdeckte Wilhelm Röntgen 1895, und beim Radio gilt meist Marconi als Pionier. Das gehört zum '
+         'Bild «Tesla erfand alles»; es steht nicht in meinen Quellen.'),
+        ('Worum geht es im ganzen Video?', 'Um Teslas Wirkung auf Kunst und Popkultur: ein Künstler an einer '
+         'elektrischen Oper, das Foto von 1899 als Fotomontage, Teslas Absturz in die Armut, Tesla als Vorlage für den '
+         'verrückten Wissenschaftler in Superman (1941) und die nie aufgeführte Oper «Looking for Tesla» {video}.'),
         ('Was ist ein Drehfeldmotor?', 'Mehrere zeitlich versetzte Wechselströme erzeugen ein Magnetfeld, das sich '
          'dreht; es nimmt den drehenden Teil des Motors mit. So konnten Fabriken Maschinen mit Wechselstrom antreiben '
          '{kaick}.'),
@@ -113,7 +122,8 @@ ERKLAERUNG = {
         'Über 1890 ein kleines Bild der ersten Hinrichtung auf dem elektrischen Stuhl (kolorierte Illustration).',
     ], fragen=[
         ('Wer war Harold P. Brown?', 'Ein Elektroingenieur, der 1888 in New York öffentlich Hunde mit Wechselstrom '
-         'tötete, um ihn als gefährlich darzustellen. Versuche mit Tieren liefen auch in Edisons Labor {edpCW}.'),
+         'tötete, um ihn als gefährlich darzustellen {edpCW}. In einem eigenen Rundschreiben (Edison Papers) schreibt er, '
+         'Edison habe ihn sofort in sein Privatlabor eingeladen und ihm alle Geräte zur Verfügung gestellt.'),
         ('Warum ausgerechnet ein Generator von Westinghouse?', 'Edisons Verbündete beschafften ihn, damit man den Tod '
          'mit Westinghouse und Wechselstrom verband; Edison selbst beschaffte ihn nicht {edpCW}.'),
         ('Was heisst «Strom des Henkers»?', 'So brandmarkten Edison und seine Firma den Wechselstrom von '
@@ -165,7 +175,7 @@ ERKLAERUNG = {
         ('Warum 50 Hz bei uns und 60 Hz in den USA?', 'Die Herkunft ist in der Literatur nicht ganz sicher. Sicher ist: '
          'Früh gewählte Standards bleiben, weil alles darauf gebaut ist.'),
     ]),
-    'mythen': dict(klicks='3', ohne=['Topsy wurde', 'Wie hartnäckig'], sieht=[
+    'mythen': dict(klicks='3', ohne=['Topsy wurde', 'Wie hartnäckig', 'Das Blitz-Foto', 'Die Karikatur'], sieht=[
         'Links die Karikatur «The Electric Light» von 1880: Edison (links) ringt mit Charles Brush, dem Pionier der '
         'Bogenlampe; darunter die Legende und der Bildnachweis.',
         'Rechts drei Kästen mit Mythos und Befund, per Klick nacheinander: Elefant, 50’000 Dollar, Tesla allein.',
@@ -174,11 +184,12 @@ ERKLAERUNG = {
          'getötet. Der Film darüber trägt Edisons Namen, aber Edison war nicht beteiligt {topsy}. Selbst die Seite des '
          'US-Energieministeriums schreibt, Edison habe öffentlich Tiere getötet {doe}: So hartnäckig ist der Mythos.'),
         ('Hat Edison Tesla um 50’000 Dollar betrogen?', 'Belegt ist das nicht. In Teslas eigenem Bericht von 1919 machte '
-         '«der Manager» das Versprechen, nicht Edison {tesla19}.'),
+         '«der Manager» das Versprechen und nannte es dann einen «practical joke» {tesla19}, S. 63. Edisons Satz vom '
+         '«amerikanischen Humor» stammt aus späteren Erzählungen.'),
         ('Warum zeigst du ein Bild mit Brush?', 'Es stammt von 1880, Jahre bevor Tesla nach New York kam. Schon damals '
          'stellte man den Wettbewerb als Duell zweier Erfinder dar.'),
-        ('Ist Teslas Blitz-Foto echt? (nur, wenn du es erwähnt hast)', 'Es ist eine Doppelbelichtung: Blitze und Tesla '
-         'wurden getrennt aufgenommen {video}.'),
+        ('Ist Teslas Blitz-Foto von 1899 echt?', 'Nein, eine bewusste Inszenierung, eine Fotomontage. Das zeigt sogar '
+         'das Video von vorhin {video}: Das Foto machte Tesla zum modernen Prometheus.'),
     ]),
     'heute': dict(klicks='–', sieht=[
         'Vier Felder mit Kürzeln, die nacheinander erscheinen: AC Steckdose, DC Gleichstrom zurück, T Tesla als Name, '
@@ -277,6 +288,12 @@ SCHWACHSTELLEN = [
     ('«Haben Sie Bairoch selbst gelesen?»',
      'Nein, die Zeitschrift ist nicht frei zugänglich. Die Werte sind oft zitiert; die genaue Seite habe ich nicht '
      'nachgeschlagen, darum steht sie im Handout ohne Seitenzahl.'),
+    ('«Tesla hat doch den Lizenzvertrag zerrissen und so Westinghouse gerettet.»',
+     'Die Geschichte ist berühmt, aber umstritten, und sie steht nicht in meinen Quellen. Darum habe ich sie '
+     'weggelassen. Auch der Satz, Tesla wäre sonst der reichste Mann der Welt geworden, ist eine spätere Zuspitzung.'),
+    ('«Tesla hat doch gezeigt, dass Wechselstrom harmlos ist: Er liess Strom durch seinen Körper fliessen.»',
+     'Er zeigte das mit Strom sehr hoher Frequenz und liess so Lampen in seinen Händen leuchten. Für den Strom aus dem '
+     'Netz mit 50 oder 60 Hertz gilt das nicht; Hochspannung ist dort tödlich. Auch das steht nicht in meinen Quellen.'),
 ]
 
 ENTSCHEIDE = [
@@ -286,8 +303,8 @@ ENTSCHEIDE = [
     '{bairoch} und Devine {devine}.',
     '**Das Bild von 1880.** Die Karikatur Edison gegen Brush zeigt, dass das Duell-Bild älter ist als Tesla. So führe '
     'ich zu den Mythen.',
-    '**Nur 35 Sekunden Video.** Der Film bringt Abwechslung, ist aber kein Beleg. Ich sage die Fakten vorher selbst und '
-    'ordne ihn danach ein.',
+    '**Nur 35 Sekunden Video.** Der ARTE-Film behandelt nicht den Stromkrieg, sondern Tesla als Kultfigur. Ich zeige '
+    'nur den Einstieg, als Beispiel für das Bild, das ich auf Folie 11 prüfe; die Fakten sage ich selbst.',
     '**Wenige Quellen.** 14 Quellen: 1 Doku, 5 Schriften, 8 Online-Quellen, fast alle frei zugänglich, dazu die '
     'Primärquellen von Edison {edison89} und Tesla {tesla19}.',
     '**Ein Bezug zur Schweiz.** Charles Brown, Oerlikon und die BBC in Baden {steig}: nah am Publikum in Windisch.',
@@ -296,14 +313,10 @@ ENTSCHEIDE = [
 ]
 
 OFFEN = [
-    ('Edison Papers {edpCW}: Strg+F «Brown». Steht dort, dass Harold P. Brown 1888 öffentlich Hunde tötete und Edisons '
-     'Labor half?', 'https://edison.rutgers.edu/life-of-edison/essaying-edison/essay/the-current-wars'),
-    ('Tesla 1919 {tesla19}: Heft Mai 1919, Strg+F «fifty thousand»; die gedruckte Seitenzahl notieren. Geht das PDF '
-     'nicht, den Satz bei Wikisource in Teil IV prüfen (dort ohne Seiten).',
-     'https://www.worldradiohistory.com/Archive-Electrical-Experimenter/EE-1919-05.pdf'),
-    ('Devine {devine}: Strg+F «1899»; die Tabelle mit dem Anteil der Elektromotoren (knapp 5 % 1899, rund 78 % 1929) '
-     'und ihre gedruckte Seite notieren.', 'https://gwern.net/doc/economics/automation/1983-devine.pdf'),
-    ('Video {video}: Kanal und Datum stehen unter dem Video.', 'https://youtu.be/nQBeuDoOgL8'),
+    ('Devine {devine} (freiwillig): S. 350 ist Tabelle 2 zur Produktivität, nicht die gesuchte. Gesucht ist die Tabelle '
+     'mit dem Anteil der Elektromotoren (knapp 5 % 1899, rund 78 % 1929); bis dahin bleibt der Verweis ohne Seite.',
+     'https://gwern.net/doc/economics/automation/1983-devine.pdf'),
+    ('Video {video}: Das Datum steht unter dem Video (Kanal: ARTE).', 'https://youtu.be/nQBeuDoOgL8'),
     ('US-Energieministerium {doe}: Autorin oder Autor und Datum stehen oben auf der Seite.',
      'https://www.energy.gov/articles/war-currents-ac-vs-dc-power'),
 ]

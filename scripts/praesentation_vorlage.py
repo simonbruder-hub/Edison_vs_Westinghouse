@@ -646,7 +646,7 @@ def online_video(slide, name, x, y, w, h, url, vorschau, titel):
 
 
 s = F_VIDEO
-fill(s, {2340: ('Teslas Motor: Wechselstrom für die Fabrik', TITEL_PT)}, K('video'))
+fill(s, {2340: ('Vom Erfinder des Motors zur Kultfigur', TITEL_PT)}, K('video'))
 remove_ids(s, (2341, 2342))
 sh = shapes_by_id(s)
 place(sh[2340], 0.8, sh[2340].top / 914400, SW - 1.6)
@@ -654,7 +654,7 @@ VW = 5.9
 online_video(s, 'Video Tesla', (SW - VW) / 2, 1.32, VW, VW * 9 / 16, YOUTUBE_EMBED, VIDEO_VORSCHAU,
              'Tesla: Gegen den Strom')
 unterschrift = textbox(s, 'Videonachweis', (SW - VW) / 2, 1.32 + VW * 9 / 16 + 0.05, VW, 0.25,
-                       [(T('Video: «Tesla: Gegen den Strom» {video} · abspielen 0:00 bis 0:35 · braucht Internet · '), SANS, 9,
+                       [(T('Video: «Tesla: Gegen den Strom», ARTE {video} · abspielen 0:00 bis 0:35 · braucht Internet · '), SANS, 9,
                          False, True)])
 link = unterschrift.text_frame.paragraphs[0].add_run()
 link.text = YOUTUBE_LINK.replace('https://', '')
@@ -924,7 +924,7 @@ def bildnachweis(s, mit_video):
              'Bearbeitung.' if mit_video else
              'Folien 1, 2 und 13: William Allen Rogers, Stich für «Harper’s Weekly», 1889; De Agostini/Getty Images, '
              f'{natgeo}. Kamerafahrt, Abdunkeln und Aufleuchten im Video: eigene Bearbeitung.')
-    rechts = (['Folie 6: Video «Tesla: Gegen den Strom» {video}, gezeigt 0:00–0:35.'] if mit_video else [])
+    rechts = (['Folie 6: Video «Tesla: Gegen den Strom» von ARTE {video}, gezeigt 0:00–0:35.'] if mit_video else [])
     rechts += [f'Folie 7: Auburn 1890, kolorierte Illustration; Granger/Cordon Press, {natgeo}.',
                'Folie 11: Currier & Ives, «The Electric Light», Lithografie, 1880, The Metropolitan Museum of Art; '
                f'MPI/Getty Images, {natgeo}.']

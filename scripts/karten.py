@@ -37,13 +37,12 @@ KARTEN = {
         '{edpCW}',
         'Klick: Merksatz. Fair bleiben: Edisons Sorge war echt und passte zu seinem Geschäft',
     ], weiter='«Und was trug Tesla dazu bei?»'),
-    'video': dict(folie='Video: Tesla – Gegen den Strom', zeit='2:55–3:45', punkte=[
-        '«Teslas Drehfeldmotor von 1888 machte Wechselstrom auch für Fabriken brauchbar {kaick}. Wie Filme das '
-        'erzählen, zeigen 35 Sekunden.»',
-        'Klick direkt auf das Video (nicht Leertaste): START 0:00, STOPP 0:35 {video}. Hält es nicht von selbst an: '
-        'bei 0:35 aufs Video klicken',
-        'Danach: «Filme machen aus Tesla gern einen Helden.»',
-        'Kein Internet oder Werbung vor dem Film: Video weglassen, nur den ersten Satz sagen',
+    'video': dict(folie='Video: Tesla als Kultfigur (ARTE)', zeit='2:55–3:45', punkte=[
+        '«Teslas Motor (1888) brachte Wechselstrom in die Fabrik {kaick}. Heute ist Tesla eine Kultfigur – so zeigt '
+        'ihn ARTE.»',
+        'Klick aufs Video (nicht Leertaste): START 0:00, STOPP 0:35 {video}; sonst bei 0:35 aufs Video klicken',
+        'Danach: «Radio, Röntgen, Roboter, David Bowie: Was davon Mythos ist, zeige ich später.»',
+        'Kein Internet oder Werbung: Video weglassen, nur den ersten Satz sagen',
     ], weiter='«Zurück zu den Fakten: Wie lief der Streit ab?»'),
     'verlauf1': dict(folie='1882–1890', zeit='3:45–4:30', punkte=[
         '1882 Pearl Street: knapp 90 Kunden, rund 400 Lampen {pearl}',
@@ -74,7 +73,7 @@ KARTEN = {
         'Klick: Elefant: Tierversuche machte Brown; Topsy 1903, ohne Edison {edpCW,topsy}',
         'Klick: 50’000 Dollar: Tesla (1919) nennt «den Manager» {tesla19}',
         'Klick: Tesla allein: sein Beitrag war der Motor {kaick}; Durchbruch 1891 auch in Europa {steig}',
-        'Freiwillig: «Auch Teslas Blitz-Foto von 1899 ist inszeniert: eine Doppelbelichtung.» {video}',
+        'Freiwillig: «Auch Teslas Blitz-Foto von 1899 ist inszeniert, eine Fotomontage.» {video}',
     ], weiter='«Was bleibt bis heute?»'),
     'heute': dict(folie='Und heute', zeit='7:10–7:50', punkte=[
         'Steckdose: Wechselstrom; USA 120 V / 60 Hz, Schweiz 230 V / 50 Hz',

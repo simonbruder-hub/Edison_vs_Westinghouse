@@ -31,8 +31,8 @@ FOLIEN = {
     'systeme': ('Schema: Gleichstrom vom Kraftwerk ins Quartier; per Klick Wechselstrom mit Trafo hoch, weite Strecken, '
                 'Trafo tief; per Klick der Merksatz.',
                 '«Gleichstrom war sicherer, Wechselstrom billiger.»'),
-    'video': ('YouTube-Video «Tesla: Gegen den Strom»: abspielen 0:00 bis 0:35.',
-              '«Teslas Motor machte Wechselstrom auch für Fabriken brauchbar.»'),
+    'video': ('ARTE-Video «Tesla: Gegen den Strom» (Tesla als Kultfigur): abspielen 0:00 bis 0:35.',
+              '«Teslas Motor brachte Wechselstrom in die Fabrik – heute ist Tesla eine Kultfigur.»'),
     'verlauf1': ('Zeitstrahl 1882, 1884, 1888, 1890; kleines Bild der Hinrichtung von 1890.',
                  '«1882 bis 1890: Aus Edisons Mitarbeiter wurde ein Rivale.»'),
     'verlauf2': ('Der Zeitstrahl rollt weiter: 1891, 1892, 1893 (Chicago), 1896 (Niagara–Buffalo).',
@@ -290,11 +290,10 @@ else:
 b.append(heading('7. Nachlesen und erledigen'))
 b.append(nummern([
     HANDOUT_PUNKT,
-    '**Edison Papers «The Current Wars» (5 Min.).** {edpCW}: Motive, Todesfälle 1889, Fusion 1892, Kemmler und der '
-    'Westinghouse-Generator sind bestätigt. Prüfe nur noch: Wird Harold P. Brown mit den öffentlichen Hundeversuchen '
-    'von 1888 genannt?',
-    '**Tesla 1919 {tesla19}:** Teil IV, Satz «the Manager had promised me fifty thousand dollars …», Seite notieren. '
-    'Edison 1889 {edison89} ist erledigt (S. 630).',
+    '**Erledigt:** Edison Papers {edpCW} (Motive, Todesfälle 1889, Fusion 1892, Kemmler; Brown mit seinem eigenen '
+    'Rundschreiben), Edison 1889 {edison89} (S. 630) und Tesla 1919 {tesla19} (S. 63).',
+    '**Devine {devine}, freiwillig:** S. 350 ist Tabelle 2 zur Produktivität, nicht die gesuchte. Gesucht ist die '
+    'Tabelle mit dem Anteil der Elektromotoren; bis dahin bleibt der Verweis ohne Seite.',
     '**Drei neue Online-Quellen (je 5 Min.).** US-Energieministerium {doe}: Chicago-Zahlen und Buffalo 1896; dazu '
     'Autorin oder Autor und Datum oben auf der Seite notieren. Britannica zu Edison {edisonEB} (Syndikat mit Morgan) '
     'und zu Morgan {morgan} (Fusion zu GE).',

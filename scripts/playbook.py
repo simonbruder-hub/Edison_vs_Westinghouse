@@ -61,11 +61,11 @@ b.append(punkte([
     'auf die Leertaste. Die Adresse ist auf 0:00 bis 0:35 eingestellt; manche PowerPoint-Versionen beachten das Ende '
     'nicht. Dann klickst du bei 0:35 aufs Video und gehst weiter. Startet es nicht oder kommt vorher Werbung, lässt du '
     'es weg und sagst nur den ersten Satz der Karte; die Zeit steckt in der Reserve.',
-    '**Ist das Video sinnvoll eingebunden?** Ja, als Beispiel, nicht als Beleg. Der Ausschnitt erklärt den Motor nicht, '
-    'sondern erzählt Teslas Geschichte heldenhaft. Darum sagst du die Tatsache vorher selbst (Drehfeldmotor 1888 '
-    '{kaick}), kündigst den Film an («Wie Filme das erzählen, zeigen 35 Sekunden») und ordnest ihn danach ein («Filme '
-    'machen aus Tesla gern einen Helden»). Dieser Satz führt zu den Mythen auf Folie 11. Mit zwei Sätzen passt der Clip '
-    'in das Zeitfenster 2:55–3:45. Mehr als 35 Sekunden lohnen sich nicht: Ein längerer Film frisst die Reserve.',
+    '**Ist das Video sinnvoll eingebunden?** Ja, mit der richtigen Rolle. Das ARTE-Video behandelt den Stromkrieg '
+    'nicht, sondern Tesla als Kultfigur: Der Einstieg zählt seine Erfindungen auf und zeigt Einheit, Automarke und David '
+    'Bowie. Darum sagst du die Tatsache vorher selbst (Drehfeldmotor 1888 {kaick}) und ordnest den Film danach ein '
+    '(«Was davon Mythos ist, zeige ich später»). So bereitet er Folie 11 vor. Mit zwei Sätzen passt der Clip in das '
+    'Zeitfenster 2:55–3:45; mehr als 35 Sekunden lohnen sich nicht.',
     '**Am Vortag oder früh im Raum testen:** Folie 6 am Präsentationsrechner abspielen. Startet das Video bei 0:00? '
     'Kommt Werbung? Hält es bei 0:35 an? Ist der Ton laut genug?',
     '**Falls PowerPoint das Video nicht anzeigt:** Vorschaubild löschen und neu einfügen: Einfügen → Video → '
@@ -165,10 +165,8 @@ b.append(punkte([
     (f'Seitenzahlen fehlen bei {offene_seitenzahlen()[1]} Quellen, an {offene_seitenzahlen()[0]} Stellen.'
      if offene_seitenzahlen()[0] else 'Alle Seitenzahlen sind eingetragen.'),
     'Edison Papers {edpCW}: Motive, Todesfälle 1889, Fusion 1892, Versuche in Edisons Labor und Kemmler mit dem '
-    'Westinghouse-Generator sind bestätigt. Offen ist nur, ob Brown mit den öffentlichen Hundeversuchen von 1888 '
-    'genannt wird.',
-    'Primärquellen im Original: Edison {edison89} ist geprüft (S. 630); bei Tesla {tesla19} fehlt noch die Seite '
-    '(Teil IV, 50’000 Dollar).',
+    'Westinghouse-Generator sind bestätigt; Brown belegt sein eigenes Rundschreiben in den Edison Papers.',
+    'Primärquellen im Original geprüft: Edison {edison89} auf S. 630, Tesla {tesla19} auf S. 63.',
     'Beim Video {video} fehlen Kanal und Datum, beim US-Energieministerium {doe} Autorin oder Autor und Datum.',
 ], letters=False))
 b.append(para('**3. Fazit**', after=40))

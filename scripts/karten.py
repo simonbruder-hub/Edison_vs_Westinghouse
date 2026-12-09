@@ -33,7 +33,8 @@ KARTEN = {
     'systeme': dict(folie='Sicherer gegen billiger', zeit='2:05–2:55', punkte=[
         'Gleichstrom: rund 110 V, gilt als sicher; aber ein Kraftwerk pro Quartier {pearl}, viel Kupfer {edison89}',
         'Klick: Wechselstrom: Trafo hoch, weite Strecken, Trafo tief; wenig Verlust, auch Wasserkraft {kaick}',
-        'Edison 1889: nichts rechtfertige Hochspannung; Anlass waren Todesfälle an Leitungen in New York {edison89}',
+        'Edison 1889: nichts rechtfertige Hochspannung {edison89}; Ende 1889 mind. fünf Tote an Leitungen in New York '
+        '{edpCW}',
         'Klick: Merksatz. Fair bleiben: Edisons Sorge war echt und passte zu seinem Geschäft',
     ], weiter='«Und was trug Tesla dazu bei?»'),
     'video': dict(folie='Video: Tesla – Gegen den Strom', zeit='2:55–3:45', punkte=[
@@ -173,8 +174,9 @@ FRAGEN = [
      'Wechselstrom nichts wissen.'),
     (True, 'War Edison der Bösewicht?',
      'Nein. Edison baute 1882 mit Pearl Street eines der ersten Stromnetze und hielt Hochspannung ehrlich für '
-     'gefährlich; 1889 starben tatsächlich Menschen an Leitungen über New York. Er hielt aber auch an '
-     'Gleichstrom fest, weil sein Geschäft daran hing, und sein Lager unterstützte Browns Tierversuche.'),
+     'gefährlich; Ende 1889 starben in New York mindestens fünf Menschen an Leitungen {edpCW}. Seine Motive waren '
+     'aber gemischt: Er hielt an Gleichstrom fest, weil sein Geschäft daran hing, und seine Firma nannte '
+     'Wechselstrom den «Strom des Henkers» {edpCW}.'),
     (True, 'Wer hat den Stromkrieg gewonnen?',
      'Das System: Wechselstrom. Bei den Firmen Westinghouse und General Electric, das bis 1896 ebenfalls auf '
      'Wechselstrom umstieg {doe}. Edison schied 1892 aus dem Elektrogeschäft aus, sein Name verschwand aus dem '
@@ -190,7 +192,8 @@ FRAGEN = [
     (False, 'Warum stieg Edison nicht einfach auf Wechselstrom um?',
      'Er hatte Kraftwerke, Patente und Geräte für Gleichstrom gebaut, und er hielt Hochspannung ehrlich '
      'für gefährlich. Ein Wechsel hätte sein Geschäft entwertet {edpCW}. Seine frühere Firma stieg trotzdem um: '
-     'General Electric setzte bis 1896 auf Wechselstrom {doe}.'),
+     'General Electric setzte bis 1896 auf Wechselstrom {doe}. Edison versuchte sogar eigene Wechselstrom-Bauteile, '
+     'aber zu wenig und zu spät {edpCW}.'),
     (False, 'Hat Edison selbst Tiere getötet?',
      'Die öffentlichen Vorführungen machte Harold P. Brown; Versuche mit Tieren liefen aber auch in Edisons Labor '
      '{edpCW}. Selbst die Seite des US-Energieministeriums schreibt, Edison habe öffentlich Tiere getötet {doe}: '

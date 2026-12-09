@@ -64,9 +64,6 @@ TEIL_A = [
           'Strg+F: plea'),
          ('viel Kupfer', 'Tab. 1: Gleichstrom braucht viel Kupfer',
           '«They are employed solely to reduce investment in copper wire and real estate»', 'gleiche Stelle'),
-         ('1889 starben in New York Menschen an Leitungen', 'Tab. 1: 1889 starben in New York Menschen an Leitungen',
-          'Edison nennt die Todesfälle an Freileitungen in New York als Anlass. Findest du nichts, schreib es mir: '
-          'Dann streiche ich den Verweis', 'Anfang des Aufsatzes; Strg+F: death, killed, wires'),
      ]),
     ('bairoch', 'P. Bairoch, «International industrialization levels from 1750 to 1980», Aufsatz, Journal of '
      'European Economic History 11 (1982), S. 269–333',
@@ -101,10 +98,11 @@ TEIL_A = [
 
 # ---------- Teil B: Online-Quellen und Video (Inhalt prüfen) ----------
 TEIL_B = [
-    ('edpCW', 'Bestätigt (Websuche): Fusion von Edison General Electric und Thomson-Houston zu General Electric 1892, '
-     'Edison verlässt das Elektrogeschäft; Versuche mit Tieren in Edisons Labor in Orange; Kemmler und der '
-     'Westinghouse-Generator, den Edisons Verbündete beschafften; Edisons Motive teils eigennützig, teils Überzeugung. '
-     'Prüfen: Wird Harold P. Brown mit den öffentlichen Hundeversuchen von 1888 genannt?',
+    ('edpCW', 'Bestätigt (Websuche und dein Auszug): Edisons Motive teils eigennützig, dazu zwei Überzeugungen; '
+     'mindestens fünf Tote an Hochspannungsleitungen in New York in den letzten vier Monaten von 1889; «executioner’s '
+     'current»; eigene Wechselstrom-Versuche zu spät; Fusion zu General Electric 1892; Versuche mit Tieren in Edisons '
+     'Labor; Kemmler und der Westinghouse-Generator. Prüfen: Wird Harold P. Brown mit den öffentlichen '
+     'Hundeversuchen von 1888 genannt?',
      'Fehlt Brown, schreib es mir; dann formuliere ich «Edisons Lager» statt «Brown».'),
     ('pearl', 'Bestätigt (Websuche): Start am 4. September 1882; «fewer than 90 customers», rund 400 Lampen; Gebiet '
      'von einer Viertelquadratmeile, also ein Quartier.', ''),
@@ -164,9 +162,10 @@ fehler += [
     '**Korrigiert:** Pearl Street «knapp 90 Kunden» statt «85» (so steht es auf der ETHW-Seite); Lauffen–Frankfurt ohne '
     '«AEG» und «Drehstrom», weil das HLS nur Oerlikon, 175 km und «Wechselstromtechnik» nennt; Morgan mit der '
     'Britannica belegt, weil ich ihn im Essay der Edison Papers nicht finden konnte.',
-    '**Noch offen, für dich:** Edison 1889 {edison89} (Seite der Todesfälle), Tesla 1919 {tesla19} (Teil IV), Devine '
-    '{devine} (richtige Tabelle), Bairoch {bairoch} (nur mit Zugang), Brown in den Edison Papers {edpCW}, Kanal und '
-    'Datum des Videos {video}, Autor und Datum beim Energieministerium {doe}.',
+    '**Noch offen, für dich:** Tesla 1919 {tesla19} (Teil IV, Seite), Devine {devine} (richtige Tabelle), Brown in den '
+    'Edison Papers {edpCW}, Kanal und Datum des Videos {video}, Autor und Datum beim Energieministerium {doe}. '
+    'Bairoch {bairoch} nur, wenn du Zugang hast. Edison 1889 {edison89} ist erledigt: Die Todesfälle belegt jetzt '
+    'der Essay der Edison Papers.',
     '**Zweite Doku (freiwillig):** Die BBC-Sendung nehme ich nur auf, wenn du Titel, Sender und Datum lieferst.',
     '**Technik:** Morph, Animationen und Onlinevideo konnte ich nicht in echtem PowerPoint testen. Klick die '
     'Präsentation einmal am Präsentationsrechner durch, Folie 6 mit Ton.',

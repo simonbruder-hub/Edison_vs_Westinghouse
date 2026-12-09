@@ -41,8 +41,8 @@ if command -v soffice >/dev/null; then
   for f in Praesentation_Stromkrieg_Bruder Praesentation_Stromkrieg_Bruder_mit_Diskussion; do
     soffice --headless --convert-to pdf --outdir "$PWD/abgabe" "$PWD/abgabe/$f.pptx" >/dev/null
   done
-  python3 scripts/erklaerdokument.py                            # Erklärdokument (Folienbilder aus dem PDF)
-  for f in Uebungsheft_Stromkrieg Drehbuch_Stromkrieg Quellen_Checkliste_Stromkrieg Erklaerdokument_Stromkrieg; do
+  python3 scripts/erklaerdokument.py          # Erklärdokument als LaTeX-Drehbuch (Folienbilder aus dem PDF)
+  for f in Uebungsheft_Stromkrieg Drehbuch_Stromkrieg Quellen_Checkliste_Stromkrieg; do
     soffice --headless --convert-to pdf --outdir "$PWD/vorbereitung" "$PWD/vorbereitung/$f.docx" >/dev/null
   done
 else

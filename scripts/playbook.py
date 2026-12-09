@@ -164,11 +164,11 @@ b.append(para('**2. Was noch fehlt**', after=40))
 b.append(punkte([
     (f'Seitenzahlen fehlen bei {offene_seitenzahlen()[1]} Quellen, an {offene_seitenzahlen()[0]} Stellen.'
      if offene_seitenzahlen()[0] else 'Alle Seitenzahlen sind eingetragen.'),
-    'Edison Papers {edpCW}: Fusion 1892, Versuche in Edisons Labor, Kemmler mit dem Westinghouse-Generator und '
-    'Edisons gemischte Motive sind über die Suche bestätigt. Offen ist nur, ob Brown mit den öffentlichen '
-    'Hundeversuchen von 1888 genannt wird.',
-    'Primärquellen im Original: Edison {edison89} (S. 630 geprüft; offen ist die Stelle zu den Todesfällen) und Tesla '
-    '{tesla19} (Teil IV, 50’000 Dollar).',
+    'Edison Papers {edpCW}: Motive, Todesfälle 1889, Fusion 1892, Versuche in Edisons Labor und Kemmler mit dem '
+    'Westinghouse-Generator sind bestätigt. Offen ist nur, ob Brown mit den öffentlichen Hundeversuchen von 1888 '
+    'genannt wird.',
+    'Primärquellen im Original: Edison {edison89} ist geprüft (S. 630); bei Tesla {tesla19} fehlt noch die Seite '
+    '(Teil IV, 50’000 Dollar).',
     'Beim Video {video} fehlen Kanal und Datum, beim US-Energieministerium {doe} Autorin oder Autor und Datum.',
 ], letters=False))
 b.append(para('**3. Fazit**', after=40))

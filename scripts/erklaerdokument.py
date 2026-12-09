@@ -1,25 +1,25 @@
-"""Erklärdokument zur Präsentation: pro Folie das Bild, was zu sehen ist, was du sagst und Antworten auf Fragen.
+"""Erklärdokument zur Präsentation, gesetzt mit LaTeX wie ein Drehbuch.
 
-Aufruf: python3 scripts/erklaerdokument.py   → vorbereitung/Erklaerdokument_Stromkrieg.docx
-Braucht das PDF der Folien (abgabe/Praesentation_Stromkrieg_Bruder.pdf, aus bauen.sh) und pdftoppm.
+Pro Folie: Bild der Folie, was darauf steht, was ich sage, mögliche Fragen und woher ich es weiss;
+dazu Backup, Schwachstellen, Entscheide, Stand der Unterlagen und Probeplan.
+Aufruf: python3 scripts/erklaerdokument.py   → vorbereitung/Erklaerdokument_Stromkrieg.pdf
+Braucht das PDF der Folien (abgabe/Praesentation_Stromkrieg_Bruder.pdf, aus bauen.sh), pdftoppm und latexmk.
 Der Sprechtext kommt aus drehbuch.py, Zeitfenster und Überleitungen aus karten.py.
 """
+import re
 import shutil
 import subprocess
 import tempfile
 from pathlib import Path
 
-from drehbuch import DREHBUCH, regie_fett
-from fhnw_docx import PB, ROOT, build, heading, image, items, para, references, table
+from drehbuch import DREHBUCH, sekunden
 from karten import HAUPTTEIL, KARTEN
-from quellen import gemeinsame_zitate
+from quellen import ROOT, gemeinsame_zitate, offene_seitenzahlen
 
 Z = gemeinsame_zitate()
-T = Z.text
 FOLIEN_PDF = ROOT / 'abgabe' / 'Praesentation_Stromkrieg_Bruder.pdf'
-ZIEL = ROOT / 'vorbereitung' / 'Erklaerdokument_Stromkrieg.docx'
+ZIEL = ROOT / 'vorbereitung' / 'Erklaerdokument_Stromkrieg.pdf'
 
-# Pro Folie: was zu sehen ist (mit Klicks), Klicks für die Übersicht und Fragen mit Antworten
 ERKLAERUNG = {
     'titel': dict(klicks='1 (Video)', sieht=[
         'Über den ganzen Bildschirm: ein Stich von William Allen Rogers für «Harper’s Weekly», 1889 – eine Strasse in '
@@ -74,7 +74,7 @@ ERKLAERUNG = {
          'versprochen und es dann als Scherz abgetan {tesla19}. Dazu kam: Edison wollte vom Wechselstrom nichts '
          'wissen.'),
     ]),
-    'systeme': dict(klicks='2', sieht=[
+    'systeme': dict(klicks='2', ohne=['Edisons Motive', 'Der Transformator braucht'], sieht=[
         'Schaubild in zwei Bahnen; die Porträts wandern per Morph von Folie 4 an den Anfang der Bahnen.',
         'Oben Gleichstrom (Edison): Kraftwerk → ein Quartier, rund 110 V. Darunter «+ niedrige Spannung, gilt als '
         'sicher» und «– ein Kraftwerk pro Quartier».',
@@ -86,14 +86,13 @@ ERKLAERUNG = {
         ('Warum geht der Transformator nur mit Wechselstrom?', 'Ein Transformator braucht ein Magnetfeld, das sich '
          'ständig ändert, und das liefert nur Wechselstrom. Gleichstrom liess sich um 1890 nicht einfach umspannen; '
          'heute geht das mit Leistungselektronik.'),
-        ('Was heisst der Merksatz genau?', 'Für dieselbe Leistung (P = U · I) braucht man bei 10-facher Spannung nur '
-         '1/10 des Stroms. Der Verlust in der Leitung ist I² · R, also nur noch 1/100.'),
         ('War Wechselstrom gefährlicher?', 'Teilweise ja: Bei gleicher Spannung löst Wechselstrom leichter '
          'Herzkammerflimmern aus. Gefährlich ist vor allem die Hochspannung; darum wird sie vor dem Haus wieder '
          'heruntertransformiert.'),
-        ('War Edisons Sorge nur vorgeschoben?', 'Nein. Die Edison Papers nennen seine Motive gemischt: teils '
-         'eigennützig, teils echte Überzeugung, dass Hochspannung nicht in Leitungen über öffentlichen Strassen gehört '
-         '{edpCW}. 1889 schrieb er, nichts rechtfertige Hochspannung und Wechselstrom {edison89}.'),
+        ('War Edisons Sorge nur vorgeschoben?', 'Nein. Seine Motive waren gemischt, teils eigennützig. Er glaubte aber '
+         'auch, Wechselstrom schade lebenden Zellen mehr und Hochspannung gehöre nicht über öffentliche Strassen; Ende '
+         '1889 starben in New York mindestens fünf Menschen an Hochspannungsleitungen {edpCW}. 1889 schrieb er, '
+         'nichts rechtfertige Hochspannung und Wechselstrom {edison89}.'),
     ]),
     'video': dict(klicks='Video anklicken', sieht=[
         'Vorschaubild des YouTube-Videos «Tesla: Gegen den Strom» mit Play-Knopf; darunter die Quellenzeile mit '
@@ -117,6 +116,9 @@ ERKLAERUNG = {
          'tötete, um ihn als gefährlich darzustellen. Versuche mit Tieren liefen auch in Edisons Labor {edpCW}.'),
         ('Warum ausgerechnet ein Generator von Westinghouse?', 'Edisons Verbündete beschafften ihn, damit man den Tod '
          'mit Westinghouse und Wechselstrom verband; Edison selbst beschaffte ihn nicht {edpCW}.'),
+        ('Was heisst «Strom des Henkers»?', 'So brandmarkten Edison und seine Firma den Wechselstrom von '
+         'Westinghouse («executioner’s current»). Sie spielten mit der Angst und verlangten mehr Aufsicht über die '
+         'Stromfirmen {edpCW}.'),
         ('Wer war William Kemmler?', 'Ein verurteilter Mörder. Er wurde 1890 im Gefängnis Auburn im Staat New York als '
          'erster Mensch auf dem elektrischen Stuhl hingerichtet {edpCW}.'),
     ]),
@@ -142,6 +144,8 @@ ERKLAERUNG = {
          'Wirtschaft kaum.'),
         ('Wer waren die Robber Barons?', '«Raubritter»: ein abschätziger Name für mächtige Unternehmer und Bankiers. '
          'Morgan schmiedete nicht nur General Electric, sondern auch US Steel und International Harvester {morgan}.'),
+        ('Hat Edison nie Wechselstrom versucht?', 'Doch. Er verbesserte sein System und versuchte eigene '
+         'Wechselstrom-Bauteile, aber zu wenig und zu spät, um Westinghouse einzuholen {edpCW}.'),
         ('Hat die Kampagne gar nichts bewirkt?', 'Sie machte Schlagzeilen und brachte den elektrischen Stuhl {edpCW}. '
          'Aber Städte und Firmen kauften trotzdem Wechselstrom, weil er billiger war {doe}.'),
     ]),
@@ -161,7 +165,7 @@ ERKLAERUNG = {
         ('Warum 50 Hz bei uns und 60 Hz in den USA?', 'Die Herkunft ist in der Literatur nicht ganz sicher. Sicher ist: '
          'Früh gewählte Standards bleiben, weil alles darauf gebaut ist.'),
     ]),
-    'mythen': dict(klicks='3', sieht=[
+    'mythen': dict(klicks='3', ohne=['Topsy wurde', 'Wie hartnäckig'], sieht=[
         'Links die Karikatur «The Electric Light» von 1880: Edison (links) ringt mit Charles Brush, dem Pionier der '
         'Bogenlampe; darunter die Legende und der Bildnachweis.',
         'Rechts drei Kästen mit Mythos und Befund, per Klick nacheinander: Elefant, 50’000 Dollar, Tesla allein.',
@@ -208,89 +212,383 @@ ERKLAERUNG = {
 }
 assert set(ERKLAERUNG) == set(HAUPTTEIL)
 
+# Teile des Vortrags und die Folien darin (Schlüssel wie in karten.py)
+TEILE = [
+    ('Einstieg (Folien 1 bis 3)', ['titel', 'these', 'grafik']),
+    ('Ausgangslage (Folien 4 bis 6)', ['erfinder', 'systeme', 'video']),
+    ('Verlauf (Folien 7 und 8)', ['verlauf1', 'verlauf2']),
+    ('Gründe und Vergleich (Folien 9 und 10)', ['warum', 'europa']),
+    ('Mythen und heute (Folien 11 und 12)', ['mythen', 'heute']),
+    ('Fazit (Folie 13)', ['fazit']),
+]
+assert [k for _, keys in TEILE for k in keys] == HAUPTTEIL
 
-def folienbilder(ordner):
-    """Rendert die Folien des Hauptteils aus dem PDF als JPG; gibt {Folie: Pfad} zurück."""
-    if not FOLIEN_PDF.exists():
-        raise SystemExit(f'{FOLIEN_PDF} fehlt: zuerst bauen.sh laufen lassen (PDF der Folien).')
-    subprocess.run(['pdftoppm', '-jpeg', '-jpegopt', 'quality=85', '-r', '100', '-f', '1', '-l', str(len(HAUPTTEIL)),
-                    str(FOLIEN_PDF), str(ordner / 'f')], check=True)
-    bilder = sorted(ordner.glob('f-*.jpg'))
-    assert len(bilder) == len(HAUPTTEIL), 'Das PDF der Folien hat zu wenige Seiten.'
-    return {nr: pfad for nr, pfad in enumerate(bilder, 1)}
+KURZ = {
+    'titel': 'Titelbild', 'these': 'These und Leitfrage', 'grafik': 'USA überholen Grossbritannien',
+    'erfinder': 'Erfinder und Geldgeber', 'systeme': 'Sicherer gegen billiger', 'video': 'Video',
+    'verlauf1': '1882 bis 1890', 'verlauf2': '1891 bis 1896', 'warum': 'Kosten und Kapital',
+    'europa': 'Blick nach Europa', 'mythen': 'Drei Mythen', 'heute': 'Und heute?', 'fazit': 'Fazit',
+}
+
+# Rechnungen und Tabellen unter «Woher ich das weiss» (LaTeX; @schluessel@ wird zur Quellennummer)
+EXTRA = {
+    'grafik': '\n'.join([
+        r'\begin{center}\small',
+        r'\begin{tabular}{@{}lrrrr@{}}\toprule',
+        r'Anteil an der Weltindustrie in \% & 1860 & 1880 & 1900 & 1913 \\ \midrule',
+        r'USA & 7,2 & 14,7 & 23,6 & \textbf{32,0} \\',
+        r'Grossbritannien & 19,9 & \textbf{22,9} & 18,5 & 13,6 \\',
+        r'Deutschland & 4,9 & 8,5 & 13,2 & 14,8 \\ \bottomrule',
+        r'\end{tabular}\par\smallskip',
+        r'Schätzwerte nach Bairoch @bairoch@. 1913 hatten die USA mehr als Grossbritannien und Deutschland zusammen.',
+        r'\end{center}']),
+    'systeme': '\n'.join([
+        r'\[ P = U \cdot I, \qquad P_\mathrm{V} = I^2 \cdot R \qquad\Longrightarrow\qquad',
+        r'10 \cdot U \;\rightarrow\; \tfrac{1}{10}\, I \;\rightarrow\; \tfrac{1}{100}\, P_\mathrm{V} \]',
+        r'Gleiche Leistung, gleiche Leitung: Wer die Spannung verzehnfacht, braucht einen Zehntel des Stroms und',
+        r'verliert nur einen Hundertstel in der Leitung.']),
+    'verlauf2': '\n'.join([
+        r'\[ 1 - \frac{399\,000}{554\,000} = 0{,}28 \qquad\Longrightarrow\qquad',
+        r'\text{Wechselstrom war fast 30\,\% billiger.} \]',
+        r'Nicht umgekehrt rechnen: \(554\,000 / 399\,000 = 1{,}39\), Gleichstrom wäre also 39\,\% teurer gewesen.']),
+}
+
+SCHWACHSTELLEN = [
+    ('«Die Grafik beweist doch nichts.»',
+     'Stimmt. Es sind Schätzwerte für Stichjahre {bairoch}. Ich zeige einen Zusammenhang, keinen Beweis; auch Stahl, '
+     'Bahn und der grosse Binnenmarkt zählten.'),
+    ('«Die Zahlen aus Chicago stammen von einer Regierungsseite, nicht aus einem Archiv.»',
+     'Ja, das US-Energieministerium {doe} fasst die Geschichte populär zusammen. Die Originalangebote habe ich nicht '
+     'gesehen; ich sage deshalb «laut US-Energieministerium».'),
+    ('«Dieselbe Seite schreibt, Edison habe Tiere getötet. Ist sie dann glaubwürdig?»',
+     'Gute Frage. Für die Kampagne nehme ich die Edison Papers {edpCW}, für die Zahlen das Ministerium. Eine Quelle kann '
+     'in einem Punkt vereinfachen und im anderen stimmen; das ist Quellenkritik.'),
+    ('«War Edisons Sicherheitsargument nicht berechtigt?»',
+     'Teilweise ja. Seine Motive waren gemischt {edpCW}, und Hochspannung ist gefährlich. Darum wird sie bis heute vor '
+     'dem Haus heruntertransformiert.'),
+    ('«Tesla war doch der eigentliche Held.»',
+     'Tesla lieferte den Motor {kaick}. Entschieden haben aber Kosten und Kapital; das Heldenbild gehört zu den Mythen, '
+     'das zeigt auch das Video.'),
+    ('«Lauffen–Frankfurt war doch ein deutsches Projekt.»',
+     'Ja, auch die AEG war dabei. Meine Quelle, das Historische Lexikon der Schweiz {steig}, nennt Brown und Oerlikon; '
+     'darum spreche ich nur von Oerlikon.'),
+    ('«Woher kommen 50 und 60 Hertz?»',
+     'Das ist in der Literatur nicht ganz sicher. Ich sage nur, dass früh gewählte Standards bleiben.'),
+    ('«Haben Sie Bairoch selbst gelesen?»',
+     'Nein, die Zeitschrift ist nicht frei zugänglich. Die Werte sind oft zitiert; die genaue Seite habe ich nicht '
+     'nachgeschlagen, darum steht sie im Handout ohne Seitenzahl.'),
+]
+
+ENTSCHEIDE = [
+    '**Firmen und Geld statt Duell.** Das Modul heisst «Weltmacht USA». Darum stehen Morgan, Westinghouse und General '
+    'Electric im Zentrum, nicht die Frage, wer der grössere Erfinder war.',
+    '**Eine These mit Zahlen.** Das Kostenargument belege ich mit Chicago 1893 {doe}, den Aufstieg der USA mit Bairoch '
+    '{bairoch} und Devine {devine}.',
+    '**Das Bild von 1880.** Die Karikatur Edison gegen Brush zeigt, dass das Duell-Bild älter ist als Tesla. So führe '
+    'ich zu den Mythen.',
+    '**Nur 35 Sekunden Video.** Der Film bringt Abwechslung, ist aber kein Beleg. Ich sage die Fakten vorher selbst und '
+    'ordne ihn danach ein.',
+    '**Wenige Quellen.** 14 Quellen: 1 Doku, 5 Schriften, 8 Online-Quellen, fast alle frei zugänglich, dazu die '
+    'Primärquellen von Edison {edison89} und Tesla {tesla19}.',
+    '**Ein Bezug zur Schweiz.** Charles Brown, Oerlikon und die BBC in Baden {steig}: nah am Publikum in Windisch.',
+    '**Keine Diskussion.** Der Vortrag endet mit dem Fazit und «Danke – Fragen?». Die Fassung mit Diskussion ist nur '
+    'vorbereitet. Das Handout verteile ich erst am Schluss.',
+]
+
+OFFEN = [
+    ('Edison Papers {edpCW}: Strg+F «Brown». Steht dort, dass Harold P. Brown 1888 öffentlich Hunde tötete und Edisons '
+     'Labor half?', 'https://edison.rutgers.edu/life-of-edison/essaying-edison/essay/the-current-wars'),
+    ('Tesla 1919 {tesla19}: Heft Mai 1919, Strg+F «fifty thousand»; die gedruckte Seitenzahl notieren. Geht das PDF '
+     'nicht, den Satz bei Wikisource in Teil IV prüfen (dort ohne Seiten).',
+     'https://www.worldradiohistory.com/Archive-Electrical-Experimenter/EE-1919-05.pdf'),
+    ('Devine {devine}: Strg+F «1899»; die Tabelle mit dem Anteil der Elektromotoren (knapp 5 % 1899, rund 78 % 1929) '
+     'und ihre gedruckte Seite notieren.', 'https://gwern.net/doc/economics/automation/1983-devine.pdf'),
+    ('Video {video}: Kanal und Datum stehen unter dem Video.', 'https://youtu.be/nQBeuDoOgL8'),
+    ('US-Energieministerium {doe}: Autorin oder Autor und Datum stehen oben auf der Seite.',
+     'https://www.energy.gov/articles/war-currents-ac-vs-dc-power'),
+]
+
+PROBEPLAN = [
+    (r'Mittwoch, 9.\,12., abends', 'etwa 1 Stunde',
+     ['Dieses Drehbuch einmal ganz lesen, mit den Folien daneben.',
+      'Zwei Durchläufe laut und stehend, mit Karteikarten, Klicks und Stoppuhr. Ziel: rund 8:50.',
+      'Die Boxen «Mögliche Fragen» und Teil 9 laut beantworten, je höchstens 30 Sekunden.',
+      'Karteikarten und Handout drucken; Folien auf USB-Stick, zusätzlich als PDF.']),
+    (r'Donnerstag, 10.\,12., morgens', '20 Minuten',
+     ['Einstieg (Folien 1 und 2) und Schlusssatz einmal laut.',
+      'Die Kernaussagen der 13 Folien im Kopf durchgehen (Seite «Ablauf auf einen Blick»).']),
+    (r'Donnerstag, 10.\,12., im Raum', 'vor dem Vortrag',
+     ['Folien starten; Folie 6 mit Ton testen: Startet das Video bei 0:00? Kommt Werbung? Hält es bei 0:35 an?',
+      'Geht das Video nicht: weglassen und nur den ersten Satz der Karte sagen.',
+      'Handout bereitlegen und erst nach «Danke – Fragen?» verteilen.']),
+]
+
+PRAEAMBEL = r"""\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[nswissgerman]{babel}
+\usepackage{librebaskerville}
+\usepackage[default,lf]{sourcesanspro}
+\usepackage{amsmath,amssymb}
+\usepackage[italic]{mathastext}
+\usepackage{microtype}
+\usepackage[a4paper,left=21mm,right=21mm,top=19mm,bottom=22mm]{geometry}
+\usepackage{graphicx,xcolor,enumitem,needspace,titlesec,booktabs,tabularx,fancyhdr,tikz,tocloft}
+\usepackage[most]{tcolorbox}
+\definecolor{navy}{HTML}{0A1A35}
+\definecolor{linie}{HTML}{4F5FA8}
+\definecolor{papier}{HTML}{C2CFDE}
+\usepackage[colorlinks=true,linkcolor=navy,urlcolor=navy]{hyperref}
+\hypersetup{pdftitle={Der Stromkrieg - Drehbuch zur Präsentation},pdfauthor={Simon Bruder},pdflang={de-CH}}
+\linespread{1.08}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist{itemsep=1.5pt,topsep=2pt,leftmargin=4.5mm,label={\color{linie}\textbullet}}
+\color{navy!92!black}
+% Seiten: Fusszeile wie ein Folienrand
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\footrule}{{\color{linie}\hrule width\headwidth height\footrulewidth\vskip2pt}}
+\fancyfoot[L]{\footnotesize\color{linie}Der Stromkrieg \textperiodcentered{} Drehbuch zur Präsentation}
+\fancyfoot[R]{\footnotesize\color{linie}\thepage}
+% Teile: kleine Marke, Titel in Baskerville, doppelte Linie wie der Folienrahmen
+\titleformat{\section}[display]{\rmfamily\color{navy}}
+  {\sffamily\footnotesize\bfseries\color{linie}TEIL \thesection}{1pt}{\LARGE}
+  [\vspace{2pt}{\color{linie}\titlerule[0.6pt]\vspace{1.4pt}\titlerule[0.3pt]}]
+\titlespacing*{\section}{0pt}{0pt}{10pt}
+\setcounter{secnumdepth}{1}
+\setcounter{tocdepth}{2}
+\renewcommand{\contentsname}{Inhalt}
+\renewcommand{\cfttoctitlefont}{\rmfamily\LARGE\color{navy}}
+\renewcommand{\cftsecfont}{\rmfamily\color{navy}}
+\renewcommand{\cftsecpagefont}{\rmfamily\color{navy}}
+\renewcommand{\cftsubsecfont}{\sffamily}
+\setlength{\cftbeforesecskip}{5pt}
+% Bausteine
+\newcommand{\etikett}[1]{{\sffamily\scriptsize\bfseries\color{linie}\addfontfeatures{}#1}\par\vspace{1pt}}
+\renewcommand{\etikett}[1]{{\sffamily\scriptsize\bfseries\color{linie}#1}\par\vspace{1pt}}
+\newcommand{\regie}[1]{{\color{linie}\itshape\small[#1]}}
+\newcommand{\rahmenzahl}[1]{\begin{tikzpicture}[baseline=(n.base)]
+  \draw[linie,line width=0.7pt] (0,0) -- (9mm,0) (0,8.5mm) -- (9mm,8.5mm);
+  \node[navy,font=\rmfamily\Large] (n) at (4.5mm,4mm) {#1};\end{tikzpicture}}
+\newcommand{\zeit}[1]{\colorbox{navy}{\color{white}\sffamily\small\bfseries\,#1\,}}
+\newcommand{\folienkopf}[4]{\phantomsection\addcontentsline{toc}{subsection}{Folie #1: #2}%
+  \noindent\rahmenzahl{#1}\hspace{3mm}{\rmfamily\Large\color{navy}#2}\hfill\zeit{#3}\par\vspace{2pt}
+  {\rmfamily\itshape\color{linie}#4}\par\vspace{6pt}}
+\newtcolorbox{sprechtext}{enhanced,breakable,colback=papier!30,colframe=papier!30,boxrule=0pt,arc=0pt,
+  borderline west={2.2pt}{0pt}{navy},left=4mm,right=3mm,top=2mm,bottom=2mm,before skip=6pt,after skip=6pt}
+\newtcolorbox{fragen}[1]{enhanced,breakable,colback=white,colframe=navy,coltitle=white,boxrule=0.6pt,arc=0pt,
+  fonttitle=\sffamily\scriptsize\bfseries,title=#1,left=3mm,right=3mm,top=1.5mm,bottom=1.5mm,
+  before skip=6pt,after skip=6pt}
+\newtcolorbox{einwand}{enhanced,breakable,colback=papier!25,colframe=papier!25,boxrule=0pt,arc=0pt,
+  borderline west={1.6pt}{0pt}{linie},left=3.5mm,right=3mm,top=1.5mm,bottom=1.5mm,before skip=4pt,after skip=4pt}
+\newcommand{\kasten}{\makebox[1.3em][l]{\color{linie}$\square$}}
+\begin{document}
+"""
+
+TITELBLATT = r"""\thispagestyle{empty}
+\vspace*{4mm}
+\begin{center}
+\fcolorbox{linie}{white}{\includegraphics[width=0.9\textwidth]{@BILD@}}\par
+\vspace{12mm}
+{\rmfamily\fontsize{30}{36}\selectfont\color{navy}Drehbuch zur Präsentation\par}
+\vspace{4mm}
+{\rmfamily\itshape\Large\color{linie}Was auf jeder Folie steht, was ich sage und warum\par}
+\vspace{9mm}
+{\color{linie}\rule{0.55\textwidth}{0.6pt}\par\vspace{-8.5pt}\rule{0.55\textwidth}{0.3pt}\par}
+\vspace{7mm}
+{\large Referat im Modul «Weltmacht USA» \textperiodcentered{} FHNW\par}
+\vspace{2.5mm}
+{\large Simon Bruder \textperiodcentered{} Dozent: Stephan Schwarz\par}
+\vspace{2.5mm}
+{\large Vortrag am Donnerstag, 10.\,Dezember 2026\par}
+\vfill
+{\small\color{linie}Stand: 9.\,Dezember 2026 \textperiodcentered{} Fassung mit Video (Folie 6: 0:00 bis 0:35)
+\textperiodcentered{} 14 Quellen, Nummern wie im Handout\par}
+\end{center}
+\newpage
+\tableofcontents\thispagestyle{fancy}
+\vspace{8mm}
+\etikett{SO IST DAS DREHBUCH AUFGEBAUT}
+Pro Folie eine Seite: links das Bild der Folie, wie es nach allen Klicks aussieht, rechts was darauf steht und wann ich
+klicke. Darunter der Text, den ich sage (\regie{Regie} in Klammern), die Fragen, die kommen könnten, und woher ich die
+Fakten habe. Die Nummern in eckigen Klammern sind dieselben wie im Handout und auf den Quellenfolien. Den Text sage ich
+in eigenen Worten; nur Einstieg und Schlusssatz lerne ich fast wörtlich.
+\newpage
+"""
 
 
-def abschnitt(nr, key):
+def tex(s):
+    """Text für LaTeX: Sonderzeichen schützen; [Regie] farbig, **fett**, Quellen {k} als [n]."""
+    s = re.sub(r'\[([^\]]*)\]', '\x01\\1\x02', s)  # Regie vor den Quellennummern markieren
+    s = Z.text(s)
+    for alt, neu in (('\\', r'\textbackslash{}'), ('&', r'\&'), ('%', r'\%'), ('$', r'\$'), ('#', r'\#'),
+                     ('_', r'\_'), ('{', r'\{'), ('}', r'\}'), ('~', r'\textasciitilde{}'), ('^', r'\^{}')):
+        s = s.replace(alt, neu)
+    s = s.replace('→', r'$\rightarrow$').replace('·', r'\textperiodcentered{}').replace('²', r'\textsuperscript{2}')
+    s = re.sub(r'\*\*(.+?)\*\*', r'\\textbf{\1}', s)
+    return s.replace('\x01', r'\regie{').replace('\x02', '}')
+
+
+def extra(key):
+    """LaTeX-Zusatz einer Folie; @schluessel@ wird zur Quellennummer."""
+    return re.sub(r'@(\w+)@', lambda m: Z.text('{' + m.group(1) + '}'), EXTRA[key]) if key in EXTRA else ''
+
+
+def dauer(zeit):
+    s = sekunden(zeit)
+    return f'{s // 60}:{s % 60:02d}'
+
+
+def liste(punkte):
+    return r'\begin{itemize}' + ''.join(rf'\item {tex(x)}' for x in punkte) + r'\end{itemize}'
+
+
+def folie(nr, key, bild):
     d, k, e = DREHBUCH[key], KARTEN[key], ERKLAERUNG[key]
-    out = [para(f'Folie {nr} · {d["titel"]}', b=True, sz=24, after=20, keep=True),
-           para(f'Zeitfenster {k["zeit"]} · Klicks: {e["klicks"]}', sz=17, after=0, keep=True),
-           image(f'rIdFolie{nr}', 4.6, 4.6 * 9 / 16, 100 + nr, f'Folie {nr}', f'Folie {nr}: {d["titel"]}'),
-           para('', after=60),
-           para('**Was du siehst**', sz=21, after=20, keep=True),
-           items([T(x) for x in e['sieht']], letters=False, sz=19),
-           para('**Was du sagst**', sz=21, after=20, keep=True)]
-    out += [para(T(regie_fett(t)), sz=19, after=50) for t in d['text']]
+    t = [rf'\folienkopf{{{nr}}}{{{tex(KURZ[key])}}}{{Simon \textperiodcentered{{}} {dauer(k["zeit"])}}}'
+         rf'{{«{tex(d["titel"])}»}}',
+         r'\noindent\begin{minipage}[t]{0.5\linewidth}\vspace{0pt}',
+         rf'\fcolorbox{{linie}}{{white}}{{\includegraphics[width=\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax]'
+         rf'{{{bild}}}}}',
+         r'\end{minipage}\hfill',
+         r'\begin{minipage}[t]{0.46\linewidth}\vspace{0pt}',
+         r'\etikett{AUF DER FOLIE}',
+         liste(e['sieht']),
+         r'\vspace{3pt}{\small\color{linie}Zeitfenster ' + tex(k['zeit']) + r' \textperiodcentered{} Klicks: '
+         + tex(e['klicks']) + r'}',
+         r'\end{minipage}\par',
+         r'\begin{sprechtext}\etikett{ICH SAGE}']
+    t += [tex(x) + r'\par' for x in d['text']]
     if k['weiter']:
-        out.append(para(T(regie_fett('→ Überleitung: ' + k['weiter'])), sz=19, after=50))
+        t.append(r'{\color{linie}$\rightarrow$}~\textit{Überleitung:} ' + tex(k['weiter']) + r'\par')
     if d.get('freiwillig'):
-        out.append(para('**Freiwillig, wenn Zeit bleibt:** ' + T(regie_fett(d['freiwillig'])), sz=19, after=50))
-    out.append(para('**Wenn jemand fragt**', sz=21, after=20, keep=True))
-    for frage, antwort in e['fragen']:
-        out.append(para(f'**{frage}**', sz=19, after=10, keep=True))
-        out.append(para(T(antwort), sz=19, after=70))
-    return out
+        t.append(r'{\color{linie}$+$}~\textit{Freiwillig, wenn Zeit bleibt:} ' + tex(d['freiwillig']) + r'\par')
+    t.append(r'\end{sprechtext}')
+    t.append(r'\begin{fragen}{' + ('MÖGLICHE FRAGE' if len(e['fragen']) == 1 else 'MÖGLICHE FRAGEN') + '}')
+    t.append(r'\par\smallskip '.join(rf'\textit{{«{tex(f)}»}}\newline {tex(a)}' for f, a in e['fragen']))
+    t.append(r'\end{fragen}')
+    # Hintergrund ohne Doppelungen: Fragen stehen schon in der Box, der Merksatz in der Rechnung
+    wissen = [w for w in d['wissen'] if not w.startswith('Mögliche Frage')
+              and not (key in EXTRA and w.startswith('Merksatz'))
+              and not any(w.startswith(x) for x in e.get('ohne', []))]
+    t.append(r'\etikett{WOHER ICH DAS WEISS}{\small')
+    t.append(extra(key))
+    t.append(liste(wissen) + '}')
+    return '\n'.join(t)
+
+
+def front(stellen, quellen_offen):
+    """Der rote Faden und der Ablauf auf einen Blick (vor Teil 1)."""
+    zeilen = '\n'.join(rf'{nr} & {tex(DREHBUCH[key]["titel"])} & {tex(KARTEN[key]["zeit"])} & '
+                       rf'{tex(ERKLAERUNG[key]["klicks"])} \\'
+                       for nr, key in enumerate(HAUPTTEIL, 1))
+    return '\n'.join([
+        r'\section*{Der rote Faden}\addcontentsline{toc}{section}{Der rote Faden}',
+        r'{\color{linie}\titlerule[0.6pt]\vspace{1.4pt}\titlerule[0.3pt]}\vspace{8pt}',
+        r'\begin{sprechtext}',
+        r'\etikett{LEITFRAGE}',
+        tex('Warum setzte sich Teslas Wechselstrom gegen Edisons Gleichstrom durch – und was zeigt das über den Aufstieg '
+            'der USA?') + r'\par\medskip',
+        r'\etikett{THESE}',
+        r'{\rmfamily\large ' + tex('Nicht der berühmtere Erfinder gewann, sondern das billigere System mit dem stärkeren '
+                                   'Geldgeber.') + r'\par}\medskip',
+        r'\etikett{DREI GRÜNDE}',
+        liste(['**Kosten:** Hohe Spannung, wenige grosse Kraftwerke; in Chicago 1893 fast 30 % billiger {doe}.',
+               '**Kapital:** Westinghouse investierte {kaick}; Morgan schmiedete 1892 General Electric {morgan}, das bis '
+               '1896 ebenfalls auf Wechselstrom setzte {doe}.',
+               '**Kampagne:** Tierversuche und elektrischer Stuhl machten Angst {edpCW}, hielten Wechselstrom aber nicht '
+               'auf.']),
+        r'\medskip\etikett{SCHLUSSSATZ}',
+        r'{\rmfamily\itshape\large ' + tex('«Edison hatte den Namen, Tesla die Technik. Gewonnen hat das System mit dem '
+                                           'Geld dahinter.»') + r'\par}',
+        r'\end{sprechtext}',
+        r'\vspace{6mm}',
+        r'\section*{Ablauf auf einen Blick}\addcontentsline{toc}{section}{Ablauf auf einen Blick}',
+        r'{\color{linie}\titlerule[0.6pt]\vspace{1.4pt}\titlerule[0.3pt]}\vspace{6pt}',
+        r'{\small\begin{tabularx}{\linewidth}{@{}rXll@{}}\toprule',
+        r'\textbf{Folie} & \textbf{Kernaussage (Titel der Folie)} & \textbf{Zeit} & \textbf{Klicks} \\ \midrule',
+        zeilen,
+        r'14--16 & Backup: Quellen und Bildnachweis, nur bei Nachfragen & -- & -- \\ \bottomrule',
+        r'\end{tabularx}}',
+        r'\par\medskip{\small\color{linie}' + tex(f'10 Minuten, geplant 8:50, gut eine Minute Reserve. Im Handout stehen '
+                                                  f'noch {stellen} Verweise bei {quellen_offen} Quellen ohne Seitenzahl.')
+        + r'}',
+        r'\clearpage',
+    ])
+
+
+def dokument(bilder):
+    stellen, quellen_offen, _ = offene_seitenzahlen()
+    t = [PRAEAMBEL, TITELBLATT.replace('@BILD@', bilder[1]), front(stellen, quellen_offen)]
+    nr = 0
+    for titel, keys in TEILE:
+        t.append(r'\clearpage' + rf'\section{{{tex(titel)}}}')
+        for i, key in enumerate(keys):
+            nr += 1
+            if i:
+                t.append(r'\clearpage')
+            t.append(folie(nr, key, bilder[nr]))
+    t.append(r'\clearpage\section{Backup (Folien 14 bis 16)}')
+    t.append(tex('Zwei Folien mit allen 14 Quellen im IEEE-Format und eine Folie mit dem Bildnachweis. Ich zeige sie '
+                 'nur, wenn jemand nach Quellen oder Bildern fragt; die Nummern sind dieselben wie im Handout. Die drei '
+                 'historischen Bilder (Stich von 1889, Karikatur von 1880, Hinrichtung 1890) stammen aus National '
+                 'Geographic History; dazu kommen die Porträts und der Schriftzug von Westinghouse.')
+             + r'\par\medskip')
+    t.append(r'\etikett{DIE 14 QUELLEN}{\small\begin{enumerate}[label={[\arabic*]},leftmargin=8mm,itemsep=2.5pt]')
+    t += [rf'\item {tex(text)}' for _, text in Z.eintraege()]
+    t.append(r'\end{enumerate}}')
+    t.append(r'\clearpage\section{Schwachstellen und ehrliche Antworten}')
+    t.append(tex('Diese Einwände könnten kommen. Die Antworten sind kurz und ehrlich; im Vortrag selbst muss ich nichts '
+                 'davon sagen.') + r'\par\smallskip')
+    t += [rf'\begin{{einwand}}\textit{{{tex(f)}}}\par {tex(a)}\end{{einwand}}' for f, a in SCHWACHSTELLEN]
+    t.append(r'\clearpage\section{Meine Entscheide}')
+    t.append(liste(ENTSCHEIDE))
+    t.append(r'\vspace{8mm}\section{Stand der Unterlagen am 9.\,12.}')
+    t.append(liste([
+        '**Präsentation:** 13 Folien und 3 Folien Backup, Fassung mit Video. Die Fassung mit Diskussion (17 Folien) ist '
+        'nur vorbereitet.',
+        f'**Handout:** 3 Seiten, Endfassung; {stellen} Verweise bei {quellen_offen} Quellen stehen noch ohne Seitenzahl.',
+        '**Karteikarten:** 19 Karten (13 Folien, 3 Diskussion, 3 Aussprache), dieselben Stichpunkte wie in den '
+        'Sprechernotizen.',
+        '**Weitere Unterlagen:** Drehbuch in Kurzform, Übungsheft, Playbook und Quellen-Checkliste sind auf demselben '
+        'Stand.',
+    ]))
+    t.append(r'\etikett{NOCH OFFEN (JE WENIGE MINUTEN)}')
+    t.append(r'\begin{itemize}[label={\kasten},itemsep=4pt]' + ''.join(
+        rf'\item {tex(x)}\newline{{\footnotesize\url{{{url}}}}}' for x, url in OFFEN) + r'\end{itemize}')
+    t.append(r'\clearpage\section{Probeplan bis Donnerstag}')
+    for wann, wie_lange, was in PROBEPLAN:
+        t.append(rf'\needspace{{30mm}}{{\rmfamily\large\color{{navy}}{wann}}}\hfill\zeit{{{wie_lange}}}\par'
+                 r'\vspace{2pt}')
+        t.append(r'\begin{itemize}[label={\kasten}]' + ''.join(rf'\item {tex(x)}' for x in was) + r'\end{itemize}')
+        t.append(r'\vspace{5mm}')
+    t.append(r'\end{document}')
+    return '\n'.join(t)
 
 
 def main():
-    b = []
-    b.append(para('Der Stromkrieg – Erklärdokument zur Präsentation', b=True, sz=34, jc='center', after=60))
-    b.append(para('Pro Folie: was zu sehen ist, was du sagst und wie du auf Fragen antwortest · Vortrag am 10. Dezember '
-                  '2026', jc='center', after=200))
-    b.append(heading('So benutzt du das Dokument'))
-    b.append(items([
-        'Jede Folie hat eine eigene Seite: oben das Bild der Folie (so sieht sie nach allen Klicks aus), dann «Was du '
-        'siehst», «Was du sagst» und «Wenn jemand fragt».',
-        '«Was du sagst» ist derselbe Text wie im Drehbuch. **[Fett in Klammern]** ist Regie, z. B. **[Klick]**. Sag den '
-        'Text in eigenen Worten; nur Einstieg und Schlusssatz fast wörtlich.',
-        '«Wenn jemand fragt» sind Erweiterungen für Rückfragen, nicht für den Vortrag. Die Nummern [n] sind dieselben '
-        'wie im Handout; so kannst du sagen, woher du es weisst.',
-        'Zeit: 10 Minuten, geplant sind 8:50. Video auf Folie 6: START 0:00, STOPP 0:35.',
-    ], letters=False))
-    b.append(para('', after=80))
-    b.append(heading('Der rote Faden'))
-    b.append(items([T(x) for x in [
-        '**Leitfrage:** Warum setzte sich Teslas Wechselstrom gegen Edisons Gleichstrom durch – und was zeigt das über '
-        'den Aufstieg der USA?',
-        '**These:** Nicht der berühmtere Erfinder gewann, sondern das billigere System mit dem stärkeren Geldgeber.',
-        '**Stärkste Belege:** In Chicago war Wechselstrom 1893 fast 30 % billiger (399’000 statt 554’000 Dollar) '
-        '{doe}. Morgan, Edisons Geldgeber {edisonEB}, schmiedete 1892 General Electric {morgan}, das bis 1896 ebenfalls '
-        'auf Wechselstrom setzte {doe}.',
-        '**Weltmacht USA:** In diesen Jahren überholten die USA Grossbritannien {bairoch}; Elektromotoren trieben die '
-        'Fabriken an {devine}; Grosskonzerne prägten die Wirtschaft.',
-    ]], letters=False))
-    b.append(para('', after=80))
-    b.append(heading('Die Folien auf einen Blick'))
-    b.append(table([[str(nr), DREHBUCH[key]['titel'], KARTEN[key]['zeit'], ERKLAERUNG[key]['klicks']]
-                    for nr, key in enumerate(HAUPTTEIL, 1)]
-                   + [['14–16', 'Anhang: Quellen (2 Folien) und Bildnachweis, nur bei Nachfragen', '–', '–']],
-                   [700, 5752, 1400, 1400], head=['Folie', 'Kernaussage (Titel)', 'Zeit', 'Klicks'], sz=18))
-
-    with tempfile.TemporaryDirectory() as tmp:
-        pfade = folienbilder(Path(tmp))
-        for nr, key in enumerate(HAUPTTEIL, 1):
-            b.append(PB)
-            b += abschnitt(nr, key)
-        b.append(PB)
-        b.append(heading('Anhang: Folien 14 bis 16'))
-        b.append(para('Zwei Folien mit allen Quellen im IEEE-Format und eine Folie mit dem Bildnachweis. Zeige sie nur, '
-                      'wenn jemand nach Quellen oder Bildern fragt. Die Liste unten ist dieselbe wie im Handout.',
-                      after=100))
-        b.append(heading(f'Die {len(Z.eintraege())} Quellen'))
-        b.append(references(Z.eintraege()))
-        build(ZIEL, b, 'Der Stromkrieg – Erklärdokument', bilder={f'rIdFolie{nr}': pfad for nr, pfad in pfade.items()})
+    if not FOLIEN_PDF.exists():
+        raise SystemExit(f'{FOLIEN_PDF} fehlt: zuerst bauen.sh laufen lassen (PDF der Folien).')
+    tmp = Path(tempfile.mkdtemp(prefix='erklaer_'))
+    try:
+        subprocess.run(['pdftoppm', '-jpeg', '-jpegopt', 'quality=88', '-r', '130', '-f', '1', '-l',
+                        str(len(HAUPTTEIL)), str(FOLIEN_PDF), str(tmp / 'folie')], check=True)
+        bilder = {nr: p.name for nr, p in enumerate(sorted(tmp.glob('folie-*.jpg')), 1)}
+        assert len(bilder) == len(HAUPTTEIL), 'Das PDF der Folien hat zu wenige Seiten.'
+        (tmp / 'drehbuch.tex').write_text(dokument(bilder), encoding='utf-8')
+        erg = subprocess.run(['latexmk', '-pdf', '-interaction=nonstopmode', '-halt-on-error', 'drehbuch.tex'],
+                             cwd=tmp, capture_output=True)
+        if erg.returncode != 0:
+            print((tmp / 'drehbuch.log').read_text(encoding='utf-8', errors='replace')[-3000:])
+            raise SystemExit('LaTeX-Fehler, siehe oben')
+        ZIEL.parent.mkdir(exist_ok=True)
+        shutil.copy(tmp / 'drehbuch.pdf', ZIEL)
+    finally:
+        shutil.rmtree(tmp)
+    print('OK', ZIEL)
 
 
 if __name__ == '__main__':
-    if not shutil.which('pdftoppm'):
-        raise SystemExit('pdftoppm fehlt (Paket poppler-utils).')
     main()

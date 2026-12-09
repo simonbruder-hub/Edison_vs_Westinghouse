@@ -604,7 +604,7 @@ ac = [bahn('Wechselstrom', AC_Y - 0.08, 'Wechselstrom', 'Tesla und Westinghouse'
       pfeil(s, 'AC Leitung 3', 7.6, AC_Y + 0.21, 7.85),
       kasten(s, 'AC Stadt', 7.85, AC_Y, 1.05, 0.42, 'Stadt')]
 ac_pm = [plusminus('AC Plus', 3.05, AC_Y + 0.52, '+ wenig Verlust, grosse Kraftwerke {kaick}'),
-         plusminus('AC Minus', 6.05, AC_Y + 0.52, '– Hochspannung tödlich (1889) {edison89}')]
+         plusminus('AC Minus', 6.05, AC_Y + 0.52, '– Hochspannung tödlich (1889) {edpCW}')]
 merksatz = textbox(s, 'Merksatz', 0.95, 4.2, 8.1, 0.4,
                    [('Merksatz: 10-fache Spannung → 1/10 des Stroms → 1/100 des Verlusts (P = I² · R)',
                      SANS, 13, True, False)])

@@ -42,8 +42,9 @@ Morph, Animationen und Video laufen in PowerPoint 2019 oder Microsoft 365. Die P
   verstanden haben musst, Kernsatz und Stichworte pro Folie, Hintergrundwissen (Personen, Jahreszahlen, Zahlen,
   Stolpersteine), Selbsttest, wahrscheinliche Fragen, was noch nachzulesen ist, Übungsplan bis zum 10. Dezember mit
   Zeitmarken
-- `Erklaerdokument_Stromkrieg.docx` / `.pdf` – pro Folie eine Seite: Bild der Folie, was zu sehen ist (mit Klicks),
-  was du sagst (Text aus dem Drehbuch) und Antworten auf mögliche Fragen mit Quellennummern; am Schluss alle Quellen
+- `Erklaerdokument_Stromkrieg.pdf` – Drehbuch zur Präsentation im Stil der Folien (LaTeX): Titelbild, Inhalt, roter
+  Faden und Ablauf; pro Folie eine Seite mit Bild, «Auf der Folie», «Ich sage», «Mögliche Fragen» und «Woher ich das
+  weiss»; dazu Backup mit allen Quellen, Schwachstellen und ehrliche Antworten, Entscheide, Stand und Probeplan
 - `Drehbuch_Stromkrieg.docx` / `.pdf` – ausformulierter Sprechtext pro Folie mit Regie ([Klick], [Pause]),
   Sprechzeit pro Folie und «Das musst du wissen»; Folie 6 mit START 0:00 und STOPP 0:35
 - `Quellen_Checkliste_Stromkrieg.docx` / `.pdf` – für jede Quelle: was dort stehen muss, wo (Seite, PDF-Seite,
@@ -86,7 +87,7 @@ das Video), die beiden Schriften und für die PDFs der Folien LibreOffice.
 | `scripts/playbook.py`, `fhnw_docx.py` | Playbook im FHNW-Layout (`assets/vorlage_fhnw.docx`) |
 | `scripts/uebungsheft.py` | Übungsheft im selben Layout; Stichworte und Fragen aus `karten.py` |
 | `scripts/drehbuch.py` | Drehbuch; Zeiten und Überleitungen aus `karten.py`, zählt die Wörter pro Folie |
-| `scripts/erklaerdokument.py` | Erklärdokument: pro Folie Bild (aus dem Folien-PDF), Beschreibung, Sprechtext und Fragen |
+| `scripts/erklaerdokument.py` | Erklärdokument (LaTeX, braucht latexmk und pdftoppm): pro Folie Bild aus dem Folien-PDF, Beschreibung, Sprechtext und Fragen |
 | `scripts/quellencheck.py` | Quellen-Checkliste; liest Zeilen und Stand aus `main.tex` und bricht ab, wenn eine offene Seitenzahl fehlt |
 | `scripts/handout.js` | lange Ausarbeitung |
 

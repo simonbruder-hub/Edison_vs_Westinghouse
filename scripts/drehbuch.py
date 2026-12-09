@@ -72,8 +72,8 @@ DREHBUCH = {
         'Kraftwerk pro Quartier und viel Kupfer.',
         '[Klick] Wechselstrom lässt sich mit dem Transformator hochsetzen, über weite Strecken schicken und vor der Stadt '
         'wieder heruntersetzen. Dann reichen wenige grosse Kraftwerke, auch Wasserkraft weit weg.',
-        'Edison hielt dagegen: 1889 schrieb er, nichts rechtfertige Hochspannung. Anlass waren Todesfälle an Leitungen '
-        'in New York.',
+        'Edison hielt dagegen: 1889 schrieb er, nichts rechtfertige Hochspannung. Allein Ende 1889 starben in New York '
+        'mindestens fünf Menschen an Hochspannungsleitungen.',
         '[Klick] Der Merksatz: zehnfache Spannung, ein Zehntel des Stroms, ein Hundertstel des Verlusts. Fair bleiben: '
         'Edisons Sorge war echt – und sie passte zu seinem Geschäft.',
     ], wissen=[
@@ -85,9 +85,10 @@ DREHBUCH = {
         'which will justify the use of high-tension and alternating currents … They are employed solely to reduce '
         'investment in copper wire and real estate» {edison89}. Der zweite Satz zeigt: Hochspannung spart Kupfer – '
         'genau Edisons Nachteil.',
-        'Edisons Motive waren gemischt: teils eigennützig, teils echte Überzeugung, dass Hochspannung nicht in Leitungen '
-        'über öffentlichen Strassen gehört {edpCW}. Darum sagst du: «Seine Sorge war echt – und passte zu seinem '
-        'Geschäft.»',
+        'Edisons Motive waren gemischt, teils eigennützig {edpCW}. Dazu kamen zwei Überzeugungen: Wechselstrom schade '
+        'lebenden Zellen mehr als Gleichstrom, und Hochspannung gehöre nicht in Leitungen über öffentlichen Strassen. '
+        'In den letzten vier Monaten von 1889 starben in New York mindestens fünf Menschen an Hochspannungsleitungen '
+        '{edpCW}. Darum sagst du: «Seine Sorge war echt – und passte zu seinem Geschäft.»',
         'Mögliche Frage: «War Wechselstrom gefährlicher?» Teilweise ja: Bei gleicher Spannung löst Wechselstrom mit 50 '
         'oder 60 Hz leichter Herzkammerflimmern aus. Gefährlich ist vor allem die Hochspannung; darum wird sie vor dem '
         'Haus heruntertransformiert.',
@@ -119,6 +120,8 @@ DREHBUCH = {
         'Brown führte 1888 in New York öffentlich Tierversuche vor; Versuche mit Tieren liefen auch in Edisons Labor in '
         '(West) Orange {edpCW}.',
         'Den Westinghouse-Generator für den Stuhl beschafften Edisons Verbündete, nicht Edison selbst {edpCW}.',
+        'Edison und seine Firma nannten Wechselstrom den «executioner’s current», den Strom des Henkers, und '
+        'verlangten mehr Aufsicht über die Stromfirmen {edpCW}.',
         'Die erste Hinrichtung: William Kemmler, 1890 im Gefängnis Auburn im Staat New York {edpCW}.',
         'Edison selbst hielt sich im Hintergrund, aber sein Labor half Brown. Sag also nicht, Edison habe nichts damit '
         'zu tun gehabt.',
@@ -155,6 +158,8 @@ DREHBUCH = {
         'abschätziger Name für mächtige Unternehmer und Bankiers.',
         'Morgan schmiedete auch andere Grosskonzerne, etwa US Steel und International Harvester {morgan}: typisch für '
         'das Gilded Age.',
+        'Edison war nicht blind für die Vorteile von Wechselstrom: Er verbesserte sein System und versuchte eigene '
+        'Wechselstrom-Bauteile, aber zu wenig und zu spät, um Westinghouse einzuholen {edpCW}.',
         'Mögliche Frage: «Hat die Kampagne gar nichts bewirkt?» Sie machte Schlagzeilen und brachte den elektrischen '
         'Stuhl {edpCW}, aber Städte und Firmen kauften trotzdem Wechselstrom, weil er billiger war {doe}.',
     ]),

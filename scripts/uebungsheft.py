@@ -184,7 +184,8 @@ b.append(table(zeilen([
     ['**1884**', 'Tesla kommt nach New York und arbeitet sechs Monate für Edison {kaick}.'],
     ['**1888**', 'Teslas Patente für den Drehfeldmotor; im Juli kauft Westinghouse sie {kaick}. Brown beginnt die '
      'Kampagne mit öffentlichen Tierversuchen {edpCW}.'],
-    ['1889', 'Edison schreibt gegen Hochspannung; Anlass sind Todesfälle an Leitungen in New York {edison89}.'],
+    ['1889', 'Edison schreibt gegen Hochspannung {edison89}; Ende 1889 sterben in New York mindestens fünf Menschen an '
+     'Leitungen {edpCW}.'],
     ['**1890**', 'Auburn: William Kemmler, erste Hinrichtung auf dem elektrischen Stuhl, mit einem Generator von '
      'Westinghouse {edpCW}.'],
     ['**1891**', 'Lauffen–Frankfurt: Strom über 175 km, Durchbruch der Wechselstromtechnik; Charles Brown gründet in '
@@ -289,12 +290,11 @@ else:
 b.append(heading('7. Nachlesen und erledigen'))
 b.append(nummern([
     HANDOUT_PUNKT,
-    '**Edison Papers «The Current Wars» (20 Min.).** {edpCW}: Fusion zu GE 1892, Versuche in Edisons Labor, '
-    'Kemmler und der Westinghouse-Generator sowie Edisons gemischte Motive habe ich über die Suche bestätigt. Prüfe '
-    'nur noch: Wird Harold P. Brown mit den öffentlichen Hundeversuchen von 1888 genannt?',
-    '**Zwei Primärquellen.** Edison 1889 {edison89}: S. 630 hast du; suche im PDF nach «deaths» und notiere die Seite '
-    '(Todesfälle an Leitungen). Tesla 1919 {tesla19}: Teil IV, Satz «the Manager had promised me fifty thousand '
-    'dollars …», Seite notieren.',
+    '**Edison Papers «The Current Wars» (5 Min.).** {edpCW}: Motive, Todesfälle 1889, Fusion 1892, Kemmler und der '
+    'Westinghouse-Generator sind bestätigt. Prüfe nur noch: Wird Harold P. Brown mit den öffentlichen Hundeversuchen '
+    'von 1888 genannt?',
+    '**Tesla 1919 {tesla19}:** Teil IV, Satz «the Manager had promised me fifty thousand dollars …», Seite notieren. '
+    'Edison 1889 {edison89} ist erledigt (S. 630).',
     '**Drei neue Online-Quellen (je 5 Min.).** US-Energieministerium {doe}: Chicago-Zahlen und Buffalo 1896; dazu '
     'Autorin oder Autor und Datum oben auf der Seite notieren. Britannica zu Edison {edisonEB} (Syndikat mit Morgan) '
     'und zu Morgan {morgan} (Fusion zu GE).',
